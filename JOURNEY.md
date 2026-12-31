@@ -305,8 +305,19 @@ past 1, left as is.
 checked, but not a real wheel or pinch); `prefers-reduced-motion`; the dark theme; Enter on a dot in a real browser (my
 Tab presses landed on the Brain tab link because a live redraw reset the focus order, and Enter there went to `#/brain`
 with the positions unchanged; the click on a pattern dot was checked, and Enter on a link is the same browser path);
-graphs much bigger than six dots in a browser. **Pending the user's run:** `server.test.mjs` (3 tests; here all 3
-fail with `listen EPERM`, the sandbox blocking listening sockets) and the sync suite (not run in this stretch).
+graphs much bigger than six dots in a browser.
+
+**The user's terminal run** (`server.test.mjs` and the sync suite cannot run in my sandbox: all 3 socket tests fail
+here with `listen EPERM`). First full run of the UI and sync suites together: `tests 316, pass 315, fail 1`. The
+failure was `touching progress.json produces a stream event for the progress area` in `server.test.mjs`, "no stream
+event within 4 s". No server code, `lib/` file or that test file had changed since b65d3b5, where the earlier full run
+passed, so I treated it as the same watcher timing problem as the two tests fixed first: the test touched
+`progress.json` once, the moment the first stream chunk arrived, and one touch is lost if the OS watcher is not live yet.
+I could not reproduce it myself. The A/B I handed over (`/tmp/lcj-ab.sh`: 8 full-suite runs of the old test in a scratch
+copy, then 8 of the fixed repo) printed: old test, that one test failed in 2 of 8 runs (4007 ms and 4003 ms, the
+4 s timeout), nothing else failed; fixed test, 316 of 316 in all 8 runs. The fix keeps touching the file every 400 ms
+until the first event arrives, with an 8 s limit. Zero failures in 8 runs is suggestive, not proof, because the old
+test failed only 2 times in 8. The sync suite was part of those runs and passed every time.
 
 **Out of scope, noticed:** every live redraw drops keyboard focus from whatever element has it, on all tabs (this is
 why the Enter check above failed); `/favicon.ico` returns 404.

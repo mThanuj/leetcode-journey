@@ -67,14 +67,21 @@ test('a bad Host header gets 421 and HEAD returns no body', async () => {
 
 test('touching progress.json produces a stream event for the progress area', async () => {
   const { port, put, stop } = await start();
+  let toucher = null;
   try {
     const seen = await new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error('no stream event within 4 s')), 4000);
+      const timer = setTimeout(() => reject(new Error('no stream event within 8 s')), 8000);
       http.get({ host: '127.0.0.1', port, path: '/api/stream' }, (res) => {
         let text = '';
         res.on('data', (chunk) => {
           text += chunk;
-          if (text.includes('"hello"') && !text.includes('"progress"')) put('progress.json', { topics: [], touched: Date.now() });
+          if (text.includes('"hello"') && !toucher) {
+            // The OS needs a moment before it reports file changes, so one touch can be lost. Touch the file again every
+            // 400 ms (longer than the 150 ms debounce) until the first event shows the watcher is live.
+            let n = 0;
+            put('progress.json', { topics: [], touched: n });
+            toucher = setInterval(() => put('progress.json', { topics: [], touched: (n += 1) }), 400);
+          }
           if (text.includes('"area":"progress"')) {
             clearTimeout(timer);
             resolve(text);
@@ -84,6 +91,8 @@ test('touching progress.json produces a stream event for the progress area', asy
     });
     assert.match(seen, /"type":"changed"/);
   } finally {
+    clearInterval(toucher);
     await stop();
   }
 });
+
