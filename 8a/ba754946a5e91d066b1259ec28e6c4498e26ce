@@ -1,0 +1,35 @@
+CLAUDE.md
+  s_6c30ed76f0a4c9::t_0724c78e059ecd 80,83-88
+JOURNEY.md
+  s_6c30ed76f0a4c9::t_9cf17f5b609296 195-219
+tools/ui/lib/stream.mjs
+  s_6c30ed76f0a4c9::t_92dd6c27bde0f5 1,18-20,23,35-36,38,40-41,46-48,63-74,80,88,97
+tools/ui/public/app.mjs
+  s_6c30ed76f0a4c9::t_71a804961580fe 1,14,67,69,71,73-76
+tools/ui/public/live.mjs
+  s_6c30ed76f0a4c9::t_49abeb630e8ff5 1-13
+tools/ui/server.mjs
+  s_6c30ed76f0a4c9::t_851facaa963055 17
+tools/ui/test/live.test.mjs
+  s_6c30ed76f0a4c9::t_73fc7364638ee3 1-36
+tools/ui/test/server-reload.test.mjs
+  s_6c30ed76f0a4c9::t_d885959b104000 1-40
+tools/ui/test/stream.test.mjs
+  s_6c30ed76f0a4c9::t_8faa5bbc13f10f 4,114-192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "8aba754946a5e91d066b1259ec28e6c4498e26ce",
+  "prompts": {},
+  "sessions": {
+    "s_6c30ed76f0a4c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1e4c62e5-288d-4392-b44a-ef94d54732f8",
+        "model": "unknown"
+      },
+      "human_author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
