@@ -63,10 +63,10 @@ test('the graph is a labelled group of links: patterns to their notes, problems 
   assert.match(html, /<a class="node node-pattern" href="#\/brain\/hash-table"/);
   assert.match(html, /<a class="node node-problem" href="#\/problems\/two-sum"/);
   assert.match(html, /aria-label="array pattern, 2 problems"/);
-  assert.match(html, /aria-label="✔ 1\. Two Sum, solved"/);
-  assert.match(html, /aria-label="3942\. Min &lt;b&gt;Ops&lt;\/b&gt;, not solved"/);
-  assert.match(html, />✔ 1<\/text>/);
-  assert.match(html, />3942<\/text>/);
+  assert.match(html, /aria-label="✔ 1 Two Sum, solved"/);
+  assert.match(html, /aria-label="3942 Min &lt;b&gt;Ops&lt;\/b&gt;, not solved"/);
+  assert.match(html, /<tspan class="label-short">✔ 1<\/tspan>/);
+  assert.match(html, /<tspan class="label-short">3942<\/tspan>/);
 });
 
 test('approved and drafted prerequisites are drawn differently, and each tag is a plain line', () => {
@@ -154,14 +154,78 @@ test('the Brain page sits in the frame with the Brain tab current', () => {
   assert.match(renderTabs('brain'), /<a href="#\/brain" aria-current="page">Brain<\/a>/);
 });
 
-test('each problem node names itself with the text drawn on it (label-content-name-mismatch)', () => {
+test('each node names itself with the text drawn on it, at rest and while its full title shows (label-content-name-mismatch)', () => {
   const html = renderBrainView({ brain, selected: null });
-  const nodes = [...html.matchAll(/<a class="node node-problem" href="[^"]*" aria-label="([^"]*)">[^]*?<text [^>]*>([^<]*)<\/text><\/a>/g)];
-  assert.equal(nodes.length, 2);
-  for (const [, label, drawn] of nodes) assert.ok(label.includes(drawn), `"${drawn}" is not in "${label}"`);
+  const problems = [...html.matchAll(/<a class="node node-problem" href="[^"]*" aria-label="([^"]*)"[^>]*>[^]*?<tspan class="label-short">([^<]*)<\/tspan><tspan class="label-full">([^<]*)<\/tspan>/g)];
+  assert.equal(problems.length, 2);
+  for (const [, label, short, full] of problems) {
+    assert.ok(label.includes(short), `"${short}" is not in "${label}"`);
+    assert.ok(label.includes(short + full), `"${short + full}" is not in "${label}"`);
+  }
+  const patterns = [...html.matchAll(/<a class="node node-pattern" href="[^"]*" aria-label="([^"]*)"[^>]*>[^]*?<text class="label"[^>]*>([^<]*)<\/text>/g)];
+  assert.equal(patterns.length, 3); // array, hash-table, and two-pointers from the draft
+  for (const [, label, drawn] of patterns) assert.ok(label.includes(drawn), `"${drawn}" is not in "${label}"`);
 });
 
 test('problem nodes carry no <title> child, so their visible text is only the number they draw', () => {
   const html = renderBrainView({ brain, selected: null });
   assert.doesNotMatch(html, /<a class="node node-problem"[^>]*>(?:(?!<\/a>)[^])*<title>/);
+});
+
+test('every node has a 44 px hit area, and a dot that grows with its links', () => {
+  const html = renderBrainView({ brain, selected: null });
+  assert.equal(html.split('<circle class="hit" r="22"/>').length - 1, 5); // 3 patterns (one from a draft) and 2 problems
+  const radius = (id) => Number(html.match(new RegExp(`data-id="${id}" data-r="([0-9.]+)"`))[1]);
+  assert.ok(radius('pattern:array') > radius('problem:min-ops'));
+  assert.ok(radius('pattern:array') > radius('pattern:hash-table') - 0.001);
+  assert.ok(radius('problem:two-sum') > radius('problem:min-ops'));
+});
+
+test('each node lists the ids of its neighbours for the hover spotlight', () => {
+  const html = renderBrainView({ brain, selected: null });
+  assert.match(html, /data-id="problem:two-sum" data-r="[0-9.]+" data-near="pattern:array pattern:hash-table"/);
+  assert.match(html, /data-id="problem:min-ops" data-r="[0-9.]+" data-near="pattern:array"/);
+});
+
+test('links name their two ends, and only prerequisite links carry an arrow', () => {
+  const html = renderBrainView({ brain, selected: null });
+  assert.equal(html.split('<line class="edge ').length - 1, 5);
+  assert.match(html, /<line class="edge edge-tag" data-a="problem:two-sum" data-b="pattern:array"/);
+  assert.equal(html.split('marker-end="url(#arrow)"').length - 1, 2);
+  assert.doesNotMatch(html, /edge-tag"[^>]*marker-end/);
+});
+
+test('positions and the view come from the graph state the page passes in', () => {
+  const positions = new Map([['pattern:array', { x: 100, y: 50 }]]);
+  const graph = { positions, view: { k: 2, tx: 10, ty: 20 }, size: { w: 640, h: 400 } };
+  const html = renderBrainView({ brain, selected: null, graph });
+  assert.match(html, /<svg class="graph" viewBox="0 0 640 400"/);
+  assert.match(html, /data-id="pattern:array"[^>]*transform="translate\(210\.0 120\.0\)"/);
+  assert.doesNotMatch(html, /data-id="pattern:hash-table"/);
+});
+
+test('without a graph state the same graph always renders the same markup', () => {
+  assert.equal(renderBrainView({ brain, selected: null }), renderBrainView({ brain, selected: null }));
+});
+
+test('the zoom and pan controls are real buttons with visible text, in a labelled group', () => {
+  const html = renderBrainView({ brain, selected: null });
+  assert.match(html, /<div class="graph-tools" role="group" aria-label="Graph view">/);
+  for (const [action, text] of [['zoom-in', 'Zoom in'], ['zoom-out', 'Zoom out'], ['reset', 'Reset view']]) {
+    assert.match(html, new RegExp(`<button type="button" data-graph="${action}">${text}</button>`));
+  }
+});
+
+test('the full problem title is visible text only inside the hover and focus label, never a title child', () => {
+  const html = renderBrainView({ brain, selected: null });
+  assert.equal(html.split('class="label-full"').length - 1, 2);
+  assert.match(html, /<tspan class="label-full"> Two Sum<\/tspan>/);
+  assert.doesNotMatch(html, /<title>/);
+});
+
+test('a graph with no nodes says how problems get there instead of drawing an empty canvas', () => {
+  const empty = { ...brain, graph: { ok: true, nodes: [], edges: [] }, prerequisites: { ok: true, approved: [], drafts: [] } };
+  const html = renderBrainView({ brain: empty, selected: null });
+  assert.match(html, /No problems synced yet\. Solve one on leetcode\.com and it appears here\./);
+  assert.doesNotMatch(html, /<svg/);
 });

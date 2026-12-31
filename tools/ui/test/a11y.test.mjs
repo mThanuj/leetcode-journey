@@ -196,3 +196,10 @@ test('the strip no longer sticks to the top; only the warn and bad tones pin to 
   assert.match(ruleBody('html'), /scroll-padding-bottom:/);
   assert.doesNotMatch(css, /scroll-margin-top:\s*4\.5rem/);
 });
+
+test('the graph tools are buttons at least 44px high, the spotlight dims everything else, and motion can be turned off', () => {
+  assert.match(css, /\.graph-tools button \{[^}]*min-height: 44px/);
+  assert.match(css, /\.graph\.has-focus \.node:not\(\.is-near\), \.graph\.has-focus \.edge:not\(\.is-near\) \{ opacity: 0\.2; \}/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[^}]*\.graph \.node, \.graph \.edge \{ transition: none; \}/);
+  assert.match(css, /\.graph \.hit \{ fill: transparent; \}/);
+});

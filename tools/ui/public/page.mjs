@@ -12,7 +12,7 @@ export function renderPage(state, route, { live = true } = {}) {
     const detail = state.detail?.ok && state.detail.problem.slug !== route.slug ? null : state.detail;
     return renderProblemPage({ overview, detail, wantedId: route.attempt, selected: state.selected, previous: state.previous, live });
   }
-  if (route.view === 'brain') return renderBrainPage({ overview, brain: state.brain, selected: route.pattern, live });
+  if (route.view === 'brain') return renderBrainPage({ overview, brain: state.brain, selected: route.pattern, live, graph: state.graph });
   return renderOverview(overview, { live });
 }
 

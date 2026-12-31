@@ -192,17 +192,62 @@ thead th { border-top: 0; color: var(--muted); font-weight: 600; }
 .notes p, .notes ul, .notes ol { margin: 0.4rem 0; }
 .notes pre { padding: 0.5rem; border: 1px solid var(--line); border-radius: 6px; overflow: auto; }
 
-.graph { width: 100%; height: auto; }
+.graph-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.5rem; }
+.graph-tools button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.graph-tools button:hover { border-color: var(--text); }
+
+.graph {
+  display: block;
+  width: 100%;
+  height: clamp(360px, 70vh, 640px);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.graph:active { cursor: grabbing; }
 .graph .edge { stroke: var(--muted); stroke-width: 1; fill: none; }
-.graph .edge-prereq { stroke: var(--text); stroke-width: 2.5; }
-.graph .edge-draft { stroke: var(--text); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.graph .edge-prereq { stroke: var(--text); stroke-width: 1.5; }
+.graph .edge-draft { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .graph .arrow { fill: var(--text); }
-.graph .node rect { fill: var(--panel); stroke: var(--text); stroke-width: 1.5; }
-.graph .node-problem rect { stroke-width: 1; }
-.graph .node text { fill: var(--text); font-size: 13px; text-anchor: middle; dominant-baseline: central; }
-.graph a:hover rect { stroke-width: 3; }
+.graph .hit { fill: transparent; }
+.graph .dot { fill: var(--text); stroke: var(--bg); stroke-width: 2; }
+.graph .node-problem .dot { fill: var(--muted); }
+.graph .node-problem[data-solved="false"] .dot { fill: var(--bg); stroke: var(--muted); }
+.graph .label {
+  fill: var(--text);
+  font-size: 13px;
+  dominant-baseline: central;
+  text-anchor: start;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.graph .node-pattern .label { font-size: 14px; font-weight: 600; }
+.graph .label-full { display: none; }
+.graph .node:hover .label-full, .graph .node:focus-visible .label-full { display: inline; }
+.graph a:hover .dot { stroke: var(--accent); stroke-width: 3; }
 .graph a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.graph a[aria-current="true"] rect { stroke-width: 4; }
+.graph a:focus-visible .dot { stroke: var(--accent); stroke-width: 4; }
+.graph a[aria-current="true"] .dot { stroke: var(--accent); stroke-width: 4; }
+.graph .node, .graph .edge { transition: opacity 0.15s; }
+.graph.has-focus .node:not(.is-near), .graph.has-focus .edge:not(.is-near) { opacity: 0.2; }
+@media (prefers-reduced-motion: reduce) {
+  .graph .node, .graph .edge { transition: none; }
+}
 
 .patterns, .prereqs { list-style: none; margin: 0; padding: 0; }
 .patterns li, .prereqs li { padding: 0.3rem 0; border-top: 1px solid var(--line); }
