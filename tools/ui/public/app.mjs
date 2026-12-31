@@ -5,7 +5,7 @@ import { parseRoute, routeKey } from './route.mjs';
 
 const root = document.getElementById('app');
 const announcer = document.getElementById('status-announce');
-const state = { overview: null, problems: null, detail: null, selected: null, previous: null };
+const state = { overview: null, problems: null, detail: null, selected: null, previous: null, brain: null };
 let route = parseRoute(location.hash) ?? { view: 'progress' };
 let live = false;
 let settled = false; // stays false until the stream has opened or failed once, so the first paint is not announced twice
@@ -48,6 +48,7 @@ async function load() {
     state.selected = pick ? await getJson(`/api/submissions/${pick.attempt.id}`) : null;
     state.previous = pick?.previous ? await getJson(`/api/submissions/${pick.previous.id}`) : null;
   }
+  if (wanted.view === 'brain') state.brain = await getJson('/api/brain');
   if (wanted !== route) return false;
   draw();
   return true;
