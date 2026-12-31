@@ -1,0 +1,22 @@
+CLAUDE.md
+  h_2d5efb96d9194b 26,76-82,85
+JOURNEY.md
+  h_2d5efb96d9194b 99-120
+progress.json
+  h_2d5efb96d9194b 1-66
+tools/docs/plans/2026-12-31-folder-ui-stage-1.md
+  h_2d5efb96d9194b 2182-2184
+tools/docs/specs/2026-12-31-folder-ui-design.md
+  h_2d5efb96d9194b 104-105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "d43067cb055158930ff34ffdefe7950842422bfd",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
