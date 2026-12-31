@@ -1,0 +1,14 @@
+JOURNEY.md
+  h_2d5efb96d9194b 120-121,130-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "7bf1e38cc6d38520ffd6b54581d8045eae2f0a8b",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
