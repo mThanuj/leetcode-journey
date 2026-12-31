@@ -1,0 +1,16 @@
+tools/ui/test/server-reload.test.mjs
+  h_2d5efb96d9194b 33-39
+tools/ui/test/stream.test.mjs
+  h_2d5efb96d9194b 156-165,169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "42717aa882954327b13131befbd11051e8be3369",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
