@@ -10,6 +10,8 @@
   --warn: #8a5200;
   --bad: #9c1f19;
   --track: #e3e5e8;
+  --add: #e1f3e5;
+  --del: #fbe4e2;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,6 +26,8 @@
     --warn: #f0b04a;
     --bad: #ff8a80;
     --track: #2c3036;
+    --add: #1c3a27;
+    --del: #4b2724;
   }
 }
 

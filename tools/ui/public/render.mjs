@@ -7,7 +7,7 @@ export function escapeHtml(value) {
 }
 
 const e = escapeHtml;
-const panelError = (name, reason) => `<p class="panel-error">Couldn't read ${e(name)}: ${e(reason)}</p>`;
+export const panelError = (name, reason) => `<p class="panel-error">Couldn't read ${e(name)}: ${e(reason)}</p>`;
 
 export function statusSummary(status, alerts, live) {
   if (!status || !status.ok) {
@@ -123,7 +123,7 @@ export function renderTimeline(journey) {
   return `<ol class="timeline">${items.join('')}</ol>`;
 }
 
-const symbolFor = (verdict) => (verdict === 'Accepted' ? '✔' : verdict === 'Pending' ? '…' : '✖');
+export const symbolFor = (verdict) => (verdict === 'Accepted' ? '✔' : verdict === 'Pending' ? '…' : '✖');
 
 export function renderRecent(recent) {
   if (!recent || !recent.ok) return panelError('the submissions', recent?.reason ?? 'no data');
@@ -138,17 +138,29 @@ export function renderRecent(recent) {
   return `<ul class="recent">${items.join('')}</ul>`;
 }
 
+const MAIN_OPEN = '<main id="main" tabindex="-1"><h1>LeetCode journey</h1>';
+const TABS = [['progress', 'Progress', '#/'], ['problems', 'Problems', '#/problems']];
+
+export function renderTabs(view) {
+  const active = view === 'problem' ? 'problems' : view;
+  const links = TABS.map(([id, name, href]) => `<li><a href="${href}"${id === active ? ' aria-current="page"' : ''}>${e(name)}</a></li>`).join('');
+  return `<nav aria-label="Views"><ul>${links}</ul></nav>`;
+}
+
+// The status strip, the tab bar, `before`, then one main landmark around the view's panels.
+export function renderFrame({ overview, live = true, view, before = '', body }) {
+  if (!overview) return `${MAIN_OPEN}<p class="panel-error">Could not reach the server. Is it still running?</p></main>`;
+  return [renderStatusStrip(overview, live), renderTabs(view), before, MAIN_OPEN, body, '</main>'].join('');
+}
+
 export function renderOverview(overview, { live = true } = {}) {
-  const mainOpen = '<main id="main" tabindex="-1"><h1>LeetCode journey</h1>';
-  if (!overview) return `${mainOpen}<p class="panel-error">Could not reach the server. Is it still running?</p></main>`;
-  return [
-    renderStatusStrip(overview, live),
-    renderSectionNav(),
-    mainOpen,
-    `<section class="panel wide" aria-labelledby="h-progress"><h2 id="h-progress">Progress</h2>${renderProgress(overview.progress)}</section>`,
-    `<section class="panel" aria-labelledby="h-review"><h2 id="h-review">Review queue</h2>${renderReviewQueue(overview.progress, overview.today)}</section>`,
-    `<section class="panel" aria-labelledby="h-recent"><h2 id="h-recent">Recent submissions</h2>${renderRecent(overview.recent)}</section>`,
-    `<section class="panel wide" aria-labelledby="h-journey"><h2 id="h-journey">Journey</h2>${renderTimeline(overview.journey)}</section>`,
-    '</main>',
-  ].join('');
+  const body = overview
+    ? [
+      `<section class="panel wide" aria-labelledby="h-progress"><h2 id="h-progress">Progress</h2>${renderProgress(overview.progress)}</section>`,
+      `<section class="panel" aria-labelledby="h-review"><h2 id="h-review">Review queue</h2>${renderReviewQueue(overview.progress, overview.today)}</section>`,
+      `<section class="panel" aria-labelledby="h-recent"><h2 id="h-recent">Recent submissions</h2>${renderRecent(overview.recent)}</section>`,
+      `<section class="panel wide" aria-labelledby="h-journey"><h2 id="h-journey">Journey</h2>${renderTimeline(overview.journey)}</section>`,
+    ].join('')
+    : '';
+  return renderFrame({ overview, live, view: 'progress', before: renderSectionNav(), body });
 }

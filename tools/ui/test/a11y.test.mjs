@@ -91,9 +91,10 @@ const FULL = {
   recent: { ok: true, items: [] },
 };
 
-test('one labelled nav landmark links to every section, and every link target exists', () => {
+test('the Sections nav links to every section, and every link target exists', () => {
   const html = renderOverview(FULL);
-  assert.equal(html.split('<nav').length - 1, 1);
+  assert.equal(html.split('<nav').length - 1, 2);
+  assert.ok(html.includes('<nav aria-label="Views">'));
   const nav = html.match(/<nav aria-label="Sections">([^]*?)<\/nav>/);
   assert.ok(nav, 'no <nav aria-label="Sections">');
   const hrefs = [...nav[1].matchAll(/<a href="#([a-z-]+)">/g)].map((m) => m[1]);
@@ -127,4 +128,14 @@ test('the announcement ignores the poll age but changes when the situation does'
   assert.equal(calm({}, { ok: true, alerts: [{ at: 'a', type: 'BRAIN_ERROR', detail: 'd' }] }), 'sync ok · 0 pending · 1 alert');
   assert.equal(calm({}, NO_ALERTS, false), 'sync ok · 0 pending · live updates paused');
   assert.match(statusSummary({ ok: false, reason: 'file not found' }, NO_ALERTS, true).announce, /file not found/);
+});
+
+test('code-line tints keep the text at 7:1 in both themes', () => {
+  for (const [label, theme] of [['light', light], ['dark', dark]]) {
+    for (const bg of ['add', 'del']) {
+      assert.match(theme[bg] ?? '', /^#[0-9a-f]{6}$/i, `${label} --${bg}`);
+      const ratio = contrast(theme.text, theme[bg]);
+      assert.ok(ratio >= 7, `${label}: --text on --${bg} is ${ratio.toFixed(2)}:1`);
+    }
+  }
 });
