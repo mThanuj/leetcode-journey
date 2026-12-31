@@ -42,3 +42,15 @@ test('prerequisite edges link pattern nodes, creating them if needed', () => {
   assert.ok(g.nodes.some((n) => n.id === 'pattern:two-pointers'));
   assert.deepEqual(g.edges, [{ from: 'pattern:two-pointers', to: 'pattern:sliding-window', kind: 'prerequisite' }]);
 });
+
+test('parsePrerequisites ignores drafted edges, so a draft can never become an edge', () => {
+  const text = [
+    '- array -> hash-table',
+    '- draft: hash-table -> two-pointers',
+    '  - draft: array -> sliding-window  ',
+    '- Draft: x -> y',
+    '- draft:  a -> b',
+    'draft: c -> d',
+  ].join('\n');
+  assert.deepEqual(parsePrerequisites(text), [{ from: 'array', to: 'hash-table' }]);
+});
