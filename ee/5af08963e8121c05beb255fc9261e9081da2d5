@@ -1,0 +1,16 @@
+tools/ui/public/app.mjs
+  h_2d5efb96d9194b 8,51
+tools/ui/public/styles.css
+  h_2d5efb96d9194b 188-204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "ee5af08963e8121c05beb255fc9261e9081da2d5",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
