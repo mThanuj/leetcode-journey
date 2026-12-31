@@ -1,0 +1,18 @@
+tools/ui/public/levels.mjs
+  h_2d5efb96d9194b 1-24
+tools/ui/test/levels.test.mjs
+  h_2d5efb96d9194b 1-30
+tools/ui/test/support/journey-fixture.mjs
+  h_2d5efb96d9194b 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "0f2eb48fb66c5b915eeaa739c21c03ee507effeb",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
