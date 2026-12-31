@@ -72,7 +72,13 @@ Spec: `tools/docs/specs/2026-12-31-leetcode-sync-design.md`. Verified API shapes
   2026-12-31). The server-backed ones need a local listen the sandbox blocks, so ask the user to
   run it in their terminal and paste the `ℹ tests/pass/fail` lines. Never claim they pass unrun.
 - Git: local repo, no remote. `data/` is git-ignored on purpose (it holds the user's code and
-  submission history), so git does not back it up.
+  submission history), so git does not back it up. At the end of each session, after updating
+  `JOURNEY.md`, `skill-map.md` and `NOTES.md`, commit those changes locally so git records the
+  journey. Never commit anything under `data/` or the credentials file.
+- Pipeline tests: submissions 2228746110 (LeetCode's empty template, Compile Error) and
+  2228746397 (hard-coded `{-1,-1}`, Wrong Answer) were sent on 2026-12-31 only to test the sync.
+  When the catch-up lists them, record them in the Two Sum `NOTES.md` as pipeline tests with no
+  learning signal. Don't tutor on them.
 
 ### Cookie refresh (on `AUTH_EXPIRED`)
 
