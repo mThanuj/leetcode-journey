@@ -1,0 +1,16 @@
+tools/docs/plans/2026-12-31-folder-ui-stage-2.md
+  h_2d5efb96d9194b 1-1859
+tools/docs/plans/2026-12-31-folder-ui-stage-3.md
+  h_2d5efb96d9194b 1-1185
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "ad723c6a4cb73b22b3f05293929f77fe2c42e934",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
