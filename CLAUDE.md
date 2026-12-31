@@ -99,4 +99,6 @@ One step per message, with a Done / Not done check after each. Cookie values nev
   compiling and running it, not by reading it.
 - Run command pattern (absolute paths, output to a temp dir):
   `OUT=$(mktemp -d) && javac -d "$OUT" <dir>/Solution.java <dir>/<Name>Test.java && java -cp "$OUT" <Name>Test`
-- Starting level / goals: not set yet (reset 2026-12-31). Record after the first diagnostic.
+- Goal (set 2026-12-31): pattern mastery, no deadline. Work through the patterns in prerequisite
+  order at the user's pace, each to 4/5 before moving on. No timeline pressure.
+- Starting level: placed by the first diagnostic (Two Sum, 2026-12-31). See `skill-map.md`.

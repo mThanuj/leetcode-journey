@@ -59,9 +59,13 @@ Target level: 4/5 on every subskill (default). Final mixed assessment not run ye
   type's limits.
 - Per-operation HashMap cost and what has to be true for it (keys spread across buckets).
 
+## Goal
+
+- Set 2026-12-31: pattern mastery, no deadline. Patterns go in prerequisite order, each to 4/5 before
+  moving on. Starting placement is the diagnostic map above.
+
 ## Not yet decided
 
-- Next problem: not chosen. Candidates that build on this one: contains-duplicate (hash set), Two Sum II on a
-  sorted array (two pointers, as a contrast).
-- Starting level and goals: starting placement from the diagnostic is the map above. The user has not stated
-  a goal yet; the Preferences line in `CLAUDE.md` is unchanged.
+- Next problem: not chosen. Under the goal, stay in the arrays/hashing pattern until its subskills reach
+  4/5. Candidates: contains-duplicate (hash set), valid-anagram (counting with a map). Two Sum II on a
+  sorted array (two pointers) belongs to the next pattern.
