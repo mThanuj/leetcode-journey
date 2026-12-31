@@ -6,7 +6,7 @@ import { problemHref } from './route.mjs';
 const e = escapeHtml;
 const when = (iso) => (iso ? `${iso.slice(0, 16).replace('T', ' ')} UTC` : '');
 const BACK = '<p><a href="#/problems">← All problems</a></p>';
-const GUTTER = { same: ' ', add: '+', del: '-' };
+const GUTTER = { same: '', add: '+', del: '-' };
 
 export function renderProblemsTable(problems) {
   if (!problems || !problems.ok) return panelError('the problems', problems?.reason ?? 'no data');

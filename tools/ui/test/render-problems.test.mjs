@@ -94,7 +94,7 @@ test('the selected attempt offers links to its neighbours', () => {
 
 test('the code is a diff against the previous attempt, with a gutter symbol on every changed line', () => {
   const html = renderProblemView({ detail, wantedId: '102', selected: sub('102', 'keep\nreturn b;'), previous: sub('101', 'keep\nreturn a;') });
-  assert.match(html, /<span class="line line-same"><span class="gutter"> <\/span>keep<\/span>/);
+  assert.match(html, /<span class="line line-same"><span class="gutter"><\/span>keep<\/span>/);
   assert.match(html, /<span class="line line-del"><span class="gutter">-<\/span>return a;<\/span>/);
   assert.match(html, /<span class="line line-add"><span class="gutter">\+<\/span>return b;<\/span>/);
   assert.match(html, /role="region" aria-label="Code for attempt 3, changes since attempt 2" tabindex="0"/);

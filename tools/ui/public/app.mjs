@@ -1,14 +1,19 @@
-import { renderOverview, statusSummary } from './render.mjs';
+import { pageTitle, renderPage } from './page.mjs';
+import { statusSummary } from './render.mjs';
+import { pickAttempt } from './render-problems.mjs';
+import { parseRoute, routeKey } from './route.mjs';
 
 const root = document.getElementById('app');
 const announcer = document.getElementById('status-announce');
-let overview = null;
+const state = { overview: null, problems: null, detail: null, selected: null, previous: null };
+let route = parseRoute(location.hash) ?? { view: 'progress' };
 let live = false;
 let settled = false; // stays false until the stream has opened or failed once, so the first paint is not announced twice
 let announced = '';
 
 function announce() {
   if (!settled) return;
+  const { overview } = state;
   const text = overview ? statusSummary(overview.status, overview.alerts, live).announce : 'could not reach the server';
   if (text === announced) return;
   announced = text;
@@ -16,18 +21,36 @@ function announce() {
 }
 
 function draw() {
-  root.innerHTML = renderOverview(overview, { live });
+  root.innerHTML = renderPage(state, route, { live });
+  document.title = pageTitle(route, state);
   announce();
 }
 
-async function load() {
+// A 404 still carries a JSON reason the page can show; any other failure is "no data".
+async function getJson(url) {
   try {
-    const res = await fetch('/api/overview', { cache: 'no-store' });
-    overview = res.ok ? await res.json() : null;
+    const res = await fetch(url, { cache: 'no-store' });
+    const body = await res.json();
+    return res.ok || res.status === 404 ? body : null;
   } catch {
-    overview = null;
+    return null;
   }
+}
+
+// Fetches what the current route needs and draws it. Returns false when the user moved on meanwhile.
+async function load() {
+  const wanted = route;
+  state.overview = await getJson('/api/overview');
+  if (wanted.view === 'problems') state.problems = await getJson('/api/problems');
+  if (wanted.view === 'problem') {
+    state.detail = await getJson(`/api/problems/${wanted.slug}`);
+    const pick = state.detail?.ok ? pickAttempt(state.detail.attempts, wanted.attempt) : null;
+    state.selected = pick ? await getJson(`/api/submissions/${pick.attempt.id}`) : null;
+    state.previous = pick?.previous ? await getJson(`/api/submissions/${pick.previous.id}`) : null;
+  }
+  if (wanted !== route) return false;
   draw();
+  return true;
 }
 
 function connect() {
@@ -50,6 +73,33 @@ function connect() {
     draw();
   };
 }
+
+window.addEventListener('hashchange', async () => {
+  const next = parseRoute(location.hash);
+  if (next === null || JSON.stringify(next) === JSON.stringify(route)) return;
+  const viewChanged = routeKey(next) !== routeKey(route);
+  route = next;
+  if ((await load()) && viewChanged) document.getElementById('main')?.focus();
+});
+
+// The skip link moves focus itself, so the hash (and with it the current view) is left alone.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest?.('a.skip-link');
+  if (!link) return;
+  event.preventDefault();
+  document.getElementById('main')?.focus();
+});
+
+// Left and right arrows step through attempts, except while a scrollable code region has focus.
+document.addEventListener('keydown', (event) => {
+  if (route.view !== 'problem' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (event.target.closest?.('.code-region, .table-wrap')) return;
+  const link = document.querySelector(event.key === 'ArrowLeft' ? 'a[rel="prev"]' : 'a[rel="next"]');
+  if (!link) return;
+  event.preventDefault();
+  location.hash = link.getAttribute('href');
+});
 
 window.addEventListener('focus', load);
 load();

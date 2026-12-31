@@ -63,7 +63,7 @@ export function renderStatusStrip(overview, live) {
   return `<header class="strip strip-${s.tone}"><p><span aria-hidden="true">${s.symbol}</span> ${e(s.text)}</p>${list}</header>`;
 }
 
-const SECTIONS = [['h-progress', 'Progress'], ['h-review', 'Review queue'], ['h-recent', 'Recent submissions'], ['h-journey', 'Journey']];
+const SECTIONS = [['h-progress', 'Skill levels'], ['h-review', 'Review queue'], ['h-recent', 'Recent submissions'], ['h-journey', 'Journey']];
 
 function renderSectionNav() {
   const links = SECTIONS.map(([id, name]) => `<li><a href="#${id}">${e(name)}</a></li>`).join('');

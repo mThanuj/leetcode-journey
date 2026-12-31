@@ -147,3 +147,41 @@ summary { cursor: pointer; color: var(--muted); }
   main { grid-template-columns: 1fr; }
   .skill { grid-template-columns: 1fr; }
 }
+
+nav[aria-label="Views"] { padding: 0.5rem 1.25rem 0; }
+nav[aria-label="Views"] ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+nav[aria-label="Views"] a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.1rem; color: var(--text); text-decoration: none; border-bottom: 3px solid transparent; }
+nav[aria-label="Views"] a:hover { text-decoration: underline; }
+nav[aria-label="Views"] a[aria-current="page"] { font-weight: 600; border-bottom-color: var(--text); }
+
+main a { color: var(--text); text-decoration: underline; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.4rem 0.6rem; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+
+.attempts { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; margin: 0.5rem 0; padding: 0; }
+.attempts a { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; min-height: 44px; padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
+.attempts a:hover { border-color: var(--text); }
+.attempts a[aria-current="true"] { border: 2px solid var(--text); font-weight: 600; }
+.passbar { width: 6rem; flex: none; }
+.stepper { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+
+.failure { margin: 0.5rem 0; }
+.failure dt { margin-top: 0.4rem; font-weight: 600; }
+.failure dd { margin: 0; }
+
+.code-region { overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+.code { margin: 0; padding: 0.5rem 0; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
+.line { display: block; min-height: 1.45em; padding: 0 0.75rem; }
+.line-add { background: var(--add); }
+.line-del { background: var(--del); }
+.gutter { display: inline-block; width: 1.5ch; user-select: none; }
+
+.notes h4, .notes h5, .notes h6 { margin: 1rem 0 0.4rem; }
+.notes h4 { font-size: 1.05rem; }
+.notes h5 { font-size: 1rem; }
+.notes h6 { font-size: 0.95rem; }
+.notes p, .notes ul, .notes ol { margin: 0.4rem 0; }
+.notes pre { padding: 0.5rem; border: 1px solid var(--line); border-radius: 6px; overflow: auto; }

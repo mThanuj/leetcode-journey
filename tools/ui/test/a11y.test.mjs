@@ -139,3 +139,27 @@ test('code-line tints keep the text at 7:1 in both themes', () => {
     }
   }
 });
+
+test('no font size in the stylesheet falls below 12px, and the note headings are sized explicitly', () => {
+  const px = (value, unit) => (unit === 'px' ? Number(value) : Number(value) * (unit === 'rem' ? 16 : 15));
+  for (const m of css.matchAll(/font-size:\s*([\d.]+)(px|rem|em)/g)) {
+    assert.ok(px(m[1], m[2]) >= 12, `font-size ${m[1]}${m[2]} is under 12px`);
+  }
+  for (const level of [4, 5, 6]) assert.match(css, new RegExp(`\\.notes h${level}\\s*\\{[^}]*font-size:`), `.notes h${level}`);
+});
+
+test('tab links and attempt rows are at least 44px tall', () => {
+  assert.match(css, /nav\[aria-label="Views"\] a \{[^}]*min-height: 44px/);
+  assert.match(css, /\.attempts a \{[^}]*min-height: 44px/);
+});
+
+test('no two links on the Progress page share their text while going to different places', () => {
+  const html = renderOverview(FULL);
+  const seen = new Map();
+  for (const m of html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g)) {
+    const [, href, text] = m;
+    if (seen.has(text) && seen.get(text) !== href) assert.fail(`"${text}" links to both ${seen.get(text)} and ${href}`);
+    seen.set(text, href);
+  }
+  assert.ok(seen.size >= 6);
+});
