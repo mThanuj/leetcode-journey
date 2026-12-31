@@ -1,0 +1,22 @@
+JOURNEY.md
+  h_2d5efb96d9194b 109-116,125
+tools/ui/public/index.html
+  h_2d5efb96d9194b 10-11
+tools/ui/public/render.mjs
+  h_2d5efb96d9194b 123-124,127
+tools/ui/public/styles.css
+  h_2d5efb96d9194b 6,11,39,50-62,94,96,105
+tools/ui/test/a11y.test.mjs
+  h_2d5efb96d9194b 1-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "2fe8bc59e197d24bdbd0e72a5b71fec45028c780",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
