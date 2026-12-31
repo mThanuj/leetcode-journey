@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderOverview, statusSummary } from '../public/render.mjs';
+import { renderFrame, renderOverview, statusSummary } from '../public/render.mjs';
 
 const PUBLIC = new URL('../public/', import.meta.url);
 const css = readFileSync(new URL('styles.css', PUBLIC), 'utf8');
@@ -100,7 +100,7 @@ test('the Sections nav links to every section, and every link target exists', ()
   const hrefs = [...nav[1].matchAll(/<a href="#([a-z-]+)">/g)].map((m) => m[1]);
   assert.deepEqual(hrefs, ['h-progress', 'h-review', 'h-recent', 'h-journey']);
   for (const id of hrefs) assert.ok(html.includes(`id="${id}"`), `no element with id ${id}`);
-  assert.ok(html.indexOf('</header>') < html.indexOf('<nav'));
+  assert.ok(html.indexOf('<nav') < html.indexOf('<main'));
   assert.ok(html.indexOf('</nav>') < html.indexOf('<main'));
 });
 
@@ -162,4 +162,37 @@ test('no two links on the Progress page share their text while going to differen
     seen.set(text, href);
   }
   assert.ok(seen.size >= 6);
+});
+
+const ruleBody = (selector) => {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const m = css.match(new RegExp(`(?:^|\\n)${escaped}\\s*\\{([^}]*)\\}`));
+  assert.ok(m, `no CSS rule for ${selector}`);
+  return m[1];
+};
+
+test('the status strip is the page footer: exactly one <footer>, after </main>, never inside it', () => {
+  const pages = [renderOverview(FULL), renderFrame({ overview: FULL, live: true, view: 'brain', body: '<p>BODY</p>' })];
+  for (const html of pages) {
+    assert.equal(html.split('<footer').length - 1, 1);
+    assert.equal(html.split('</footer>').length - 1, 1);
+    assert.match(html, /<footer class="strip strip-(ok|warn|bad)">/);
+    assert.ok(html.indexOf('</main>') < html.indexOf('<footer'), 'footer is not after </main>');
+    assert.doesNotMatch(html, /<header class="strip/);
+  }
+});
+
+test('when the server cannot be reached there is no footer to show', () => {
+  assert.doesNotMatch(renderFrame({ overview: null, live: true, view: 'progress', body: '' }), /<footer/);
+});
+
+test('the strip no longer sticks to the top; only the warn and bad tones pin to the bottom edge', () => {
+  assert.doesNotMatch(ruleBody('.strip'), /position/);
+  assert.doesNotMatch(css, /position:\s*sticky[^}]*top:/);
+  const pinned = ruleBody('.strip-warn, .strip-bad');
+  assert.match(pinned, /position:\s*sticky/);
+  assert.match(pinned, /bottom:\s*0/);
+  assert.doesNotMatch(ruleBody('.strip-ok'), /position/);
+  assert.match(ruleBody('html'), /scroll-padding-bottom:/);
+  assert.doesNotMatch(css, /scroll-margin-top:\s*4\.5rem/);
 });

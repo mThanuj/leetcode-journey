@@ -60,7 +60,7 @@ export function renderStatusStrip(overview, live) {
   const list = alerts.length
     ? `<ul class="alerts">${alerts.map((a) => `<li><strong>${e(a.type)}</strong> <time>${e(a.at)}</time> ${e(a.detail)}</li>`).join('')}</ul>`
     : '';
-  return `<header class="strip strip-${s.tone}"><p><span aria-hidden="true">${s.symbol}</span> ${e(s.text)}</p>${list}</header>`;
+  return `<footer class="strip strip-${s.tone}"><p><span aria-hidden="true">${s.symbol}</span> ${e(s.text)}</p>${list}</footer>`;
 }
 
 const SECTIONS = [['h-progress', 'Skill levels'], ['h-review', 'Review queue'], ['h-recent', 'Recent submissions'], ['h-journey', 'Journey']];
@@ -147,10 +147,10 @@ export function renderTabs(view) {
   return `<nav aria-label="Views"><ul>${links}</ul></nav>`;
 }
 
-// The status strip, the tab bar, `before`, then one main landmark around the view's panels.
+// The tab bar, `before`, one main landmark around the view's panels, then the status strip as the page footer.
 export function renderFrame({ overview, live = true, view, before = '', body }) {
   if (!overview) return `${MAIN_OPEN}<p class="panel-error">Could not reach the server. Is it still running?</p></main>`;
-  return [renderStatusStrip(overview, live), renderTabs(view), before, MAIN_OPEN, body, '</main>'].join('');
+  return [renderTabs(view), before, MAIN_OPEN, body, '</main>', renderStatusStrip(overview, live)].join('');
 }
 
 export function renderOverview(overview, { live = true } = {}) {

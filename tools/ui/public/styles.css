@@ -33,6 +33,9 @@
 
 * { box-sizing: border-box; }
 
+/* Keeps a focused element clear of the status footer when it is pinned to the bottom edge. */
+html { scroll-padding-bottom: 4rem; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -41,7 +44,7 @@ body {
 }
 
 h1 { margin: 0; font-size: 1.25rem; }
-h2 { margin: 0 0 0.75rem; font-size: 1.05rem; scroll-margin-top: 4.5rem; }
+h2 { margin: 0 0 0.75rem; font-size: 1.05rem; scroll-margin-top: 1rem; }
 h3 { margin: 0; font-size: 1rem; }
 ul, ol { margin: 0; padding-left: 1.1rem; }
 time { font-variant-numeric: tabular-nums; }
@@ -81,13 +84,16 @@ nav[aria-label="Sections"] a { color: var(--text); text-decoration: underline; }
 .skip-link:focus { left: 0.5rem; }
 
 .strip {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   padding: 0.5rem 1.25rem;
   background: var(--panel);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
   border-left: 6px solid var(--line);
+}
+/* Quiet at the end of the page while sync is fine; stuck to the bottom edge when it needs attention. */
+.strip-warn, .strip-bad {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
 }
 .strip p { margin: 0; font-weight: 600; }
 .strip-ok { border-left-color: var(--ok); }

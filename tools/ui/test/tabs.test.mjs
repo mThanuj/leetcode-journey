@@ -26,10 +26,10 @@ test('a single problem belongs to the Problems tab', () => {
   assert.match(renderTabs('problems'), /<a href="#\/problems" aria-current="page">Problems<\/a>/);
 });
 
-test('the Progress page carries the tab bar between the strip and main', () => {
+test('the Progress page puts the tab bar before main and the status footer after it', () => {
   const html = renderOverview(OVERVIEW);
-  assert.ok(html.indexOf('</header>') < html.indexOf('<nav aria-label="Views">'));
   assert.ok(html.indexOf('<nav aria-label="Views">') < html.indexOf('<main'));
+  assert.ok(html.indexOf('</main>') < html.indexOf('<footer'));
 });
 
 test('renderFrame wraps a body in the strip, tabs and one main with one h1', () => {
