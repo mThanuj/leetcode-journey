@@ -101,6 +101,8 @@ have to parse them. Instead, whenever Claude saves state it also writes `progres
 }
 ```
 
+`due` is a `YYYY-MM-DD` date, or `null` when no date was set (shown as "no date", never overdue).
+
 Overall percentage is computed by the UI from the levels (sum of levels over 5 times the number of
 subskills), never stored, so there is one source of truth. The weakest subskill is the lowest level.
 

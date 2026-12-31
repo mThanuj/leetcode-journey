@@ -2179,7 +2179,9 @@ const fs = require('fs');
 function swap(path, before, after) {
   const s = fs.readFileSync(path, 'utf8');
   if (s.split(before).length !== 2) { console.error('missing or not unique in', path, ':', before.slice(0, 70)); process.exit(1); }
-  fs.writeFileSync(path, s.replace(before, after));
+  // Slice instead of s.replace(before, after): replace() expands "$`" and "$&" inside the replacement text.
+  const at = s.indexOf(before);
+  fs.writeFileSync(path, s.slice(0, at) + after + s.slice(at + before.length));
   console.log('ok', path);
 }
 swap('tools/docs/specs/2026-12-31-folder-ui-design.md',

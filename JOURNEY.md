@@ -96,3 +96,25 @@ weakest is turning the rules into code (2/5). Details in `skill-map.md`.
 - Hand-written pattern notes and prerequisite edges in `brain/` are still empty and are the user's to approve.
 
 **Pending on the user:** nothing.
+
+## 2026-12-31 (tooling): folder UI, stage 1
+
+**Built** on branch `folder-ui-stage-1` (not merged): a read-only, live, localhost-only web UI for this folder
+under `tools/ui/` (zero dependencies). Stage 1 is the server, the readers, the sync status strip, the live
+stream and the Progress tab, plus a first `progress.json` at the repo root that holds the levels, evidence,
+misconceptions and review queue in machine-readable form. Spec: `tools/docs/specs/2026-12-31-folder-ui-design.md`.
+Plan: `tools/docs/plans/2026-12-31-folder-ui-stage-1.md`. Stages 2 (Problems replay) and 3 (Brain explorer) are
+planned in the spec and not built.
+
+**Verified here:** 52 of 55 UI tests pass in the sandbox. The 3 socket tests (`server.test.mjs`) hit
+`listen EPERM` and are unrun. The real folder renders through the page code with no panel errors. Not yet
+checked: the page in a browser, and an accessibility scan.
+
+**A mistake worth keeping:** a scripted spec edit used `String.replace` with a replacement containing a dollar
+sign and a backtick, which JavaScript expands to "the text before the match". It pasted the spec's opening
+(4849 characters) into the middle of a paragraph, and I committed that (6d99483) after only grepping for TBD.
+It surfaced when the next edit found an anchor twice. Fixed in 17f222a after confirming the pasted chunk was
+byte-identical to the real opening. Edit scripts now slice strings instead of calling `replace`, and I check a
+diff by reading it.
+
+**Pending on the user:** run `server.test.mjs` and look at the page (commands in `CLAUDE.md`).

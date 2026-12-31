@@ -1,0 +1,66 @@
+{
+  "savedAt": "2026-12-31",
+  "goal": "pattern mastery, no deadline",
+  "topics": [
+    {
+      "id": "3942",
+      "slug": "minimum-operations-to-sort-a-permutation",
+      "title": "Minimum Operations to Sort a Permutation",
+      "target": 4,
+      "subskills": [
+        { "name": "Effect of the two operations", "level": 4, "note": "independent" },
+        { "name": "What never changes / -1 test", "level": 4, "note": "independent" },
+        { "name": "Counting the minimum operations", "level": 3, "note": null },
+        { "name": "Edge cases (n=1, n=2, sorted)", "level": 3, "note": null },
+        { "name": "Cost for n up to 10^5", "level": 3, "note": null },
+        { "name": "Rules to code (guards, constants)", "level": 2, "note": "3 of 4 submissions failed on slips" }
+      ],
+      "evidence": [
+        "Applied rotation and reversal correctly across many hand traces without help.",
+        "The neighbouring-pairs rule for the -1 test was the user's own, restated unprompted, including the last-to-first pair.",
+        "The ascending cost formula was derived by the user; the descending one needed a correction and then held on four cases.",
+        "Accepted on the fourth submission (1001/1001); the first three failed on guards and a constant already covered in discussion."
+      ],
+      "misconceptions": [
+        "Believed a reverse depends on where the 0 sits; it is the direction of the circle that decides.",
+        "Argued impossibility with a 'mountain' and 'pivots' before the neighbour-pairs idea.",
+        "Wrote the descending cost as n - i - 1, leaving out the reverse itself, after testing on one example.",
+        "Often answers a neighbouring question or skips the requested derivation until asked again."
+      ]
+    },
+    {
+      "id": "1",
+      "slug": "two-sum",
+      "title": "Two Sum",
+      "target": 4,
+      "subskills": [
+        { "name": "Complexity analysis (time/space)", "level": 3, "note": null },
+        { "name": "Brute force (all pairs)", "level": 3, "note": null },
+        { "name": "Hash-map complement idea", "level": 4, "note": "independent" },
+        { "name": "Edge cases (dupes, reuse, order)", "level": 3, "note": null },
+        { "name": "Constraint / overflow analysis", "level": 2, "note": "needed an explanation" },
+        { "name": "Java implementation", "level": 4, "note": "independent" }
+      ],
+      "evidence": [
+        "Proposed the hash-map complement idea unprompted when asked to beat O(n^2), traced it correctly and costed it.",
+        "Accepted first try, then refactored to one lookup per iteration with a justified sentinel.",
+        "The duplicate-overwrite argument needed an explanation and two narrowing questions in the spaced review."
+      ],
+      "misconceptions": [
+        "Called a HashSet the cheapest way to check one value; the plain loop ties on time and wins on space.",
+        "Thought a hash-map insert costs O(log n); it is O(1) on average.",
+        "Duplicate overwrite: argued only that the values sum correctly, missing that the later index is still below the current one.",
+        "Reached for Integer.MIN_VALUE and MAX_VALUE instead of computing the worst case inside the stated constraints."
+      ]
+    }
+  ],
+  "reviewQueue": [
+    { "due": "2027-01-03", "topic": "3942", "item": "Re-derive both cost formulas without notes, including where the + 2 comes from." },
+    { "due": "2027-01-03", "topic": "1", "item": "Duplicate-overwrite argument, unprompted, with both halves (same value, index still below i)." },
+    { "due": null, "topic": "3942", "item": "Before submitting, run a formula against every small case or a brute force." },
+    { "due": null, "topic": "3942", "item": "Re-check the n <= 2 guard and the pair that ends in 0 on a fresh variant." },
+    { "due": null, "topic": "3942", "item": "Large-n arithmetic: worst-case count times cost per step against the constraint." },
+    { "due": null, "topic": "1", "item": "Overflow / constraint check on a fresh example." },
+    { "due": null, "topic": "1", "item": "Per-operation HashMap cost and what has to be true for it." }
+  ]
+}

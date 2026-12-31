@@ -23,7 +23,7 @@ This folder exists only to record the evolution of my LeetCode journey. Nothing 
       only. Run extra edge cases separately (e.g. from /tmp) so the harness doesn't hint.
     - `NOTES.md`: link, difficulty, pattern, attempts, hints needed, final approach,
       time/space complexity, and what to revisit and when.
-- Only journey material goes here. No unrelated projects or scratch repos. The exception is `tools/`: the LeetCode sync poller and brain builder, specified in `tools/docs/specs/`.
+- Only journey material goes here. No unrelated projects or scratch repos. The exception is `tools/`: the LeetCode sync poller, the brain builder, and the read-only folder UI (`tools/ui/`), specified in `tools/docs/specs/`.
 
 ## Session start (do this first, every session in this folder)
 
@@ -73,9 +73,16 @@ Spec: `tools/docs/specs/2026-12-31-leetcode-sync-design.md`. Verified API shapes
 - Tests: `node --test "/Users/mullaguri.thanuj/leetcode/tools/sync/test/*.test.mjs"` (76 tests on
   2026-12-31). The server-backed ones need a local listen the sandbox blocks, so ask the user to
   run it in their terminal and paste the `ℹ tests/pass/fail` lines. Never claim they pass unrun.
+- Folder UI (read-only, live, localhost only): the user starts it in a terminal with
+  `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/ui/server.mjs` and opens
+  `http://127.0.0.1:4173/` (`UI_PORT` overrides the port). It reads `progress.json` at the repo root, which
+  holds the same levels, evidence, misconceptions and review queue as `skill-map.md` in the shape given in
+  `tools/docs/specs/2026-12-31-folder-ui-design.md`. Whenever state is saved, write `progress.json` too.
+  Tests: `node --test "/Users/mullaguri.thanuj/leetcode/tools/ui/test/*.test.mjs"`; `server.test.mjs` opens a
+  port, which the sandbox blocks, so ask the user to run it and paste the `ℹ tests/pass/fail` lines.
 - Git: local repo, no remote. `data/` is git-ignored on purpose (it holds the user's code and
   submission history), so git does not back it up. At the end of each session, after updating
-  `JOURNEY.md`, `skill-map.md` and `NOTES.md`, rebuild the second brain (the watcher already does it when
+  `JOURNEY.md`, `skill-map.md`, `progress.json` and `NOTES.md`, rebuild the second brain (the watcher already does it when
   it syncs a problem for the first time, but it runs only while a session is open and `backfill` does not
   trigger it, so do it here as well; it is idempotent) with
   `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/sync/brain/build-brain.mjs` (no network;
