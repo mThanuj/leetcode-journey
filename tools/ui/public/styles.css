@@ -218,6 +218,7 @@ thead th { border-top: 0; color: var(--muted); font-weight: 600; }
   user-select: none;
 }
 .graph:active { cursor: grabbing; }
+.graph a { text-decoration: none; }
 .graph .edge { stroke: var(--muted); stroke-width: 1; fill: none; }
 .graph .edge-prereq { stroke: var(--text); stroke-width: 1.5; }
 .graph .edge-draft { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 6 4; }

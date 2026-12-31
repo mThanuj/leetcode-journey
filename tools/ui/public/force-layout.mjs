@@ -1,12 +1,12 @@
 import { degrees, linksOf, radiusOf } from './graph-math.mjs';
 
-const TAG_LENGTH = 70;
-const PREREQ_LENGTH = 110;
+const TAG_LENGTH = 130;
+const PREREQ_LENGTH = 170;
 const SPRING = 0.08;
-const REPEL = 1500;
-const REPEL_RANGE = 240;
+const REPEL = 9000;
+const REPEL_RANGE = 500;
 const REPEL_MIN = 10; // closer than this the push stops growing, so two dots that start almost on top of each other are not flung apart
-const CENTER = 0.02;
+const CENTER = 0.01;
 const GAP = 6;
 const COLLIDE = 0.7;
 const DAMPING = 0.6;

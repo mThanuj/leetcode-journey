@@ -71,6 +71,26 @@ test('after settling no two dots overlap', () => {
   }
 });
 
+test('on a small graph no dot sits under another dot\'s label', () => {
+  // Labels are drawn to the right of their dot: patterns by name, problems as "✔ <number>".
+  const labelOf = (id) => (id.startsWith('pattern:') ? id.slice(8) : `✔ ${id.slice(8)}`);
+  const deg = degrees(real);
+  const layout = settled(real);
+  const items = real.nodes.map((n) => {
+    const p = layout.positions.get(n.id);
+    const r = radiusOf(n.type, deg.get(n.id));
+    const width = labelOf(n.id).length * (n.type === 'pattern' ? 8 : 7.2);
+    return { id: n.id, p, r, box: { x0: p.x + r + 6, x1: p.x + r + 6 + width, y0: p.y - 9, y1: p.y + 9 } };
+  });
+  for (const a of items) {
+    for (const b of items) {
+      if (a === b) continue;
+      const clear = a.box.x1 <= b.p.x - b.r || a.box.x0 >= b.p.x + b.r || a.box.y1 <= b.p.y - b.r || a.box.y0 >= b.p.y + b.r;
+      assert.ok(clear, `the label of ${a.id} runs over the dot of ${b.id}`);
+    }
+  }
+});
+
 test('linked dots end up nearer each other than unlinked ones, on average', () => {
   const model = grid(8, 6);
   const layout = settled(model);
