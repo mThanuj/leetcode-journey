@@ -63,7 +63,7 @@ test('the graph is a labelled group of links: patterns to their notes, problems 
   assert.match(html, /<a class="node node-pattern" href="#\/brain\/hash-table"/);
   assert.match(html, /<a class="node node-problem" href="#\/problems\/two-sum"/);
   assert.match(html, /aria-label="array pattern, 2 problems"/);
-  assert.match(html, /aria-label="1\. Two Sum, solved"/);
+  assert.match(html, /aria-label="✔ 1\. Two Sum, solved"/);
   assert.match(html, /aria-label="3942\. Min &lt;b&gt;Ops&lt;\/b&gt;, not solved"/);
   assert.match(html, />✔ 1<\/text>/);
   assert.match(html, />3942<\/text>/);
@@ -152,4 +152,16 @@ test('the Brain page sits in the frame with the Brain tab current', () => {
   assert.equal(html.split('<main').length - 1, 1);
   assert.match(html, /<a href="#\/brain" aria-current="page">Brain<\/a>/);
   assert.match(renderTabs('brain'), /<a href="#\/brain" aria-current="page">Brain<\/a>/);
+});
+
+test('each problem node names itself with the text drawn on it (label-content-name-mismatch)', () => {
+  const html = renderBrainView({ brain, selected: null });
+  const nodes = [...html.matchAll(/<a class="node node-problem" href="[^"]*" aria-label="([^"]*)">[^]*?<text [^>]*>([^<]*)<\/text><\/a>/g)];
+  assert.equal(nodes.length, 2);
+  for (const [, label, drawn] of nodes) assert.ok(label.includes(drawn), `"${drawn}" is not in "${label}"`);
+});
+
+test('problem nodes carry no <title> child, so their visible text is only the number they draw', () => {
+  const html = renderBrainView({ brain, selected: null });
+  assert.doesNotMatch(html, /<a class="node node-problem"[^>]*>(?:(?!<\/a>)[^])*<title>/);
 });

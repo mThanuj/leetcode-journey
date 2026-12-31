@@ -60,8 +60,9 @@ function renderGraph(model, selected, solved) {
       return `<a class="node node-pattern" href="${e(brainHref(n.name))}" aria-label="${e(label)}"${current}><rect x="${x - PATTERN.w / 2}" y="${y - PATTERN.h / 2}" width="${PATTERN.w}" height="${PATTERN.h}" rx="8"/><text x="${x}" y="${y}">${e(shorten(n.name, 18))}</text></a>`;
     }
     const done = solved.has(n.titleSlug);
-    const label = `${n.frontendId}. ${n.title}, ${done ? 'solved' : 'not solved'}`;
-    return `<a class="node node-problem" href="${e(problemHref(n.titleSlug))}" aria-label="${e(label)}"><title>${e(n.title)}</title><rect x="${x - PROBLEM.w / 2}" y="${y - PROBLEM.h / 2}" width="${PROBLEM.w}" height="${PROBLEM.h}" rx="4"/><text x="${x}" y="${y}">${done ? '✔ ' : ''}${e(n.frontendId)}</text></a>`;
+    const drawn = `${done ? '✔ ' : ''}${n.frontendId}`;
+    const label = `${drawn}. ${n.title}, ${done ? 'solved' : 'not solved'}`;
+    return `<a class="node node-problem" href="${e(problemHref(n.titleSlug))}" aria-label="${e(label)}"><rect x="${x - PROBLEM.w / 2}" y="${y - PROBLEM.h / 2}" width="${PROBLEM.w}" height="${PROBLEM.h}" rx="4"/><text x="${x}" y="${y}">${done ? '✔ ' : ''}${e(n.frontendId)}</text></a>`;
   });
   const defs = '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>';
   return `<svg class="graph" viewBox="0 0 ${layout.width} ${layout.height}" role="group" aria-label="Graph of problems and patterns">${defs}${edges.join('')}${nodes.join('')}</svg>`;
