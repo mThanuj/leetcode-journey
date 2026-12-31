@@ -1,0 +1,16 @@
+tools/ui/public/markdown.mjs
+  h_2d5efb96d9194b 1-122
+tools/ui/test/markdown.test.mjs
+  h_2d5efb96d9194b 1-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "75d78c5a57bd3bee13a8cb088677cf1cb6507b26",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
