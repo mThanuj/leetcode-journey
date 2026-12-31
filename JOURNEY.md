@@ -217,3 +217,37 @@ the missing summary and reran it with `xargs`.
 
 **Not verified:** a real restart under `--watch` with the port rebinding, and the page reloading in a browser. The
 sandbox blocks listening, so both need the user's terminal. `server.test.mjs` also needs the user's run.
+
+## 2026-12-31 (tooling): status strip moved to a footer, and the Brain tab no longer scrolls the page
+
+**Asked for** by the user: the "sync ok" strip was disturbing the view (it was a bar stuck to the top of the window).
+Design approved in chat: a `<footer>` after `<main>`, at the end of the page while sync is `ok`, stuck to the bottom
+edge only when the tone is warn or bad. The other options offered were always pinned and never pinned.
+
+**Built:** `renderStatusStrip` outputs a `<footer>` and `renderFrame` puts it after `</main>` (tab bar first, then
+the view, then the footer); `.strip` lost `position: sticky; top: 0`; `.strip-warn, .strip-bad` are `position: sticky;
+bottom: 0`; `html` has `scroll-padding-bottom: 4rem` so a focused element stays clear of a pinned footer; the `h2`
+jump-link offset went from 4.5rem (it existed to clear the old top bar) to 1rem.
+
+**Second report, same session:** clicking Brain scrolled the page down and the tab bar went out of sight. Reproduced
+first (hash change to `#/brain`, viewport screenshot: heading at the top, no tab bar, `main` focused). Cause: the view
+switch called `main.focus()` with no options; `main` is taller than the window, so the browser scrolled its top edge to
+the top of the window. Fix: `public/focus.mjs` `focusMain()` focuses with `{ preventScroll: true }`, used by the
+hashchange handler. Focus still lands on `main`. The skip link keeps the plain `focus()` on purpose, because jumping to
+main is its job. The same code path covered the Problems tab, which was affected too. The bug dates from the Problems tab
+stage, not from this session's footer change.
+
+**Verified here:** the new tests failed first, then passed; 190 of 190 non-socket UI tests pass (188 after the footer,
+plus 2). In the browser against the running server: the page snapshot shows the footer as `contentinfo` after `main`;
+accessibility scan 100/100 with 0 violations (3 warnings for manual review: the `●` symbol, which two contrast rules cannot test, and
+the Brain tab link at 38px wide, under the 44px recommendation); the viewport screenshot after the fix shows the tab bar in view with `main`
+still focused; keyboard audit on a fresh load: skip link found at step 1 and activated, no focus trap, no focus
+jumps, no visibility issues. My first keyboard audit reported "skip link not found" because the audit started with
+focus already on it from earlier browser steps; the report listed the skip link at step 12, and a fresh load fixed it.
+
+**Not verified:** the pinned (warn/bad) state in a real browser. The browser tool refuses `file://` pages, and I did
+not stop the poller to force a warning. It is covered by CSS unit tests only. A pinned footer with five alerts is
+taller (up to about five extra lines); that is accepted as the "needs attention" case.
+
+**Mistake worth noting:** the screenshot tool wrote into `/Users/mullaguri.thanuj/leetcode/.playwright-mcp/` and
+re-created the old folder path. I removed only my own five files and the two empty folders.
