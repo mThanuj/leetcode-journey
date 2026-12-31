@@ -51,5 +51,12 @@ implementation (4/5), weakest constraint / overflow analysis (2/5). Details in `
   end-of-session Git step now says to rebuild it before committing. Still empty: the hand-written pattern
   sections (recognition cues, template, mistakes, mastery) and the prerequisite edges, which the user owns
   and approves.
+- Second brain now rebuilds itself: `watch` calls the builder whenever a poll saves a problem for the first
+  time (`onNewProblems` hook, wired in `sync.mjs`), even if that poll then fails, and a failing rebuild is
+  recorded as `BRAIN_ERROR` without failing the poll. The signal is collected by a callback that outlives
+  `withRetry`, because a retried ingest skips what an earlier attempt already saved (a test proves it, and
+  fails when the accumulator is reset). 6 new tests in `brain-trigger.test.mjs`; the in-process fake client
+  moved to `test/support/inprocess-client.mjs`. `backfill` does not trigger a rebuild. The user ran the
+  full sync suite: 76 tests, 76 pass, 0 fail. Committed.
 
 **Pending on the user:** nothing for this fix.

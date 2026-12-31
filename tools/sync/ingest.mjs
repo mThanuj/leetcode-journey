@@ -12,7 +12,9 @@ const listShowsNoVerdict = (item) => item.statusDisplay !== undefined && !item.s
 // A pending entry keeps the list fields it was seen with, so a verdict survives the retry even when the
 // id never shows up on a later page (backfill walks older pages only).
 // Idempotent: seen ids are skipped, so a retried page never duplicates a file.
-export async function ingestItems({ client, dataDir, items }) {
+// onNewProblem(titleSlug) is called each time a problem is saved for the first time. The caller keeps its
+// own record: a retried call skips what an earlier attempt already saved, so a return value would lose it.
+export async function ingestItems({ client, dataDir, items, onNewProblem }) {
   const saved = [];
   const pending = [];
   for (const item of items) {
@@ -28,6 +30,7 @@ export async function ingestItems({ client, dataDir, items }) {
     }
     if (!problemExists(dataDir, item.titleSlug)) {
       saveProblem(dataDir, await questionMeta(client, item.titleSlug));
+      onNewProblem?.(item.titleSlug);
     }
     const merged = { ...item, ...res.detail };
     saveSubmission(dataDir, merged);

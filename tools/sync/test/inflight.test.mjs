@@ -6,8 +6,9 @@ import { runBackfill } from '../backfill.mjs';
 import { dedupeById, ingestItems } from '../ingest.mjs';
 import { runWatchOnce } from '../watch.mjs';
 import { defaultState, readState, writeState } from '../store.mjs';
+import { fakeClient } from './support/inprocess-client.mjs';
 import {
-  finalDetail, listItem, makeDetails, makeSubmissions, noSleep, PENDING_DETAIL, QUESTION, tmpData,
+  finalDetail, listItem, makeDetails, makeSubmissions, noSleep, PENDING_DETAIL, tmpData,
 } from './support/common.mjs';
 
 // A submission still being judged, as saved live on 2026-12-31 (id 2228814467, caught 1.2 s after
@@ -30,36 +31,6 @@ const INFLIGHT_DETAIL = {
   totalCorrect: null,
   totalTestcases: 0,
 };
-
-// In-process stand-in for the HTTP client (the sandbox blocks the fake HTTP server).
-// `state.list` and `state.details` are read on every call, so a test can change them between polls.
-// A details value is either one body or an array of bodies returned in order (the last one repeats).
-function fakeClient(state) {
-  const calls = { detail: [] };
-  const served = {};
-  return {
-    calls,
-    async request(_path, { body } = {}) {
-      const { query, variables = {} } = body;
-      if (query.includes('submissionList')) {
-        const { offset = 0, limit = 20 } = variables;
-        const submissions = state.list.slice(offset, offset + limit);
-        return { data: { submissionList: { hasNext: offset + limit < state.list.length, submissions } } };
-      }
-      if (query.includes('submissionDetails(')) {
-        const id = String(variables.submissionId);
-        calls.detail.push(id);
-        const value = state.details[id];
-        const seq = Array.isArray(value) ? value : [value];
-        const n = served[id] ?? 0;
-        served[id] = n + 1;
-        return { data: { submissionDetails: seq[Math.min(n, seq.length - 1)] } };
-      }
-      if (query.includes('question(')) return { data: { question: QUESTION } };
-      throw new Error(`unexpected query: ${query.slice(0, 40)}`);
-    },
-  };
-}
 
 // listSubmissions adds lang (null when the list has none), so a list entry as stored looks like this.
 const asListed = (item) => ({ ...item, lang: null });

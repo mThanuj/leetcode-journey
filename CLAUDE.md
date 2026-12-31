@@ -63,17 +63,21 @@ Spec: `tools/docs/specs/2026-12-31-leetcode-sync-design.md`. Verified API shapes
   `NOTES.md`.
 - `AUTH_EXPIRED`: tell the user, then walk the cookie refresh below one step at a time.
   `SHAPE_ERROR`: stop and report the `errors/` file, don't guess a fix. `POLL_ERROR`: record only.
+  `BRAIN_ERROR`: the watcher's automatic `brain/` rebuild failed (polling is unaffected): record it,
+  tell the user, and rebuild by hand at wrap-up.
 - New problems: create `<topic>/<difficulty>/<NNNN>-<slug>/NOTES.md` on first analysis. Synced
   problems get no `Solution.java` stub; the stub flow above is only for problems solved locally.
 - The user allowlisted `sync.mjs smoke|backfill|watch` as exact commands. Run them exactly as
   `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/sync/sync.mjs <mode>`, with no
   extra pipes or flags, or they run in the no-network sandbox and appear to hang.
-- Tests: `node --test "/Users/mullaguri.thanuj/leetcode/tools/sync/test/*.test.mjs"` (63 tests on
+- Tests: `node --test "/Users/mullaguri.thanuj/leetcode/tools/sync/test/*.test.mjs"` (76 tests on
   2026-12-31). The server-backed ones need a local listen the sandbox blocks, so ask the user to
   run it in their terminal and paste the `ℹ tests/pass/fail` lines. Never claim they pass unrun.
 - Git: local repo, no remote. `data/` is git-ignored on purpose (it holds the user's code and
   submission history), so git does not back it up. At the end of each session, after updating
-  `JOURNEY.md`, `skill-map.md` and `NOTES.md`, rebuild the second brain with
+  `JOURNEY.md`, `skill-map.md` and `NOTES.md`, rebuild the second brain (the watcher already does it when
+  it syncs a problem for the first time, but it runs only while a session is open and `backfill` does not
+  trigger it, so do it here as well; it is idempotent) with
   `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/sync/brain/build-brain.mjs` (no network;
   writes only `brain/`, and never overwrites hand-written sections or `prerequisites.md`). Then commit
   those changes locally, `brain/` included, so git records the journey. Never commit anything under

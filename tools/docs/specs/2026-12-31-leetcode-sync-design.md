@@ -100,7 +100,7 @@ half-write.
 
 **`events.log`.** Append-only, one tab-separated line per event:
 `<ISO8601>  <TYPE>  <submissionId or ->  <slug or ->  <verdict or detail>`.
-Types: `SUBMISSION`, `BACKFILL_DONE`, `AUTH_EXPIRED`, `POLL_ERROR`, `SHAPE_ERROR`.
+Types: `SUBMISSION`, `BACKFILL_DONE`, `AUTH_EXPIRED`, `POLL_ERROR`, `SHAPE_ERROR`, `BRAIN_ERROR`.
 
 ## Tutoring loop (Claude)
 
@@ -122,7 +122,10 @@ seconds are handled together.
 
 ## Second brain (`brain/`)
 
-Derived and rebuildable, except the hand-maintained parts.
+Derived and rebuildable, except the hand-maintained parts. `watch` rebuilds it whenever a poll saves a
+problem for the first time (also when that poll later fails, since the files are on disk). A failing rebuild
+emits `BRAIN_ERROR` and never fails the poll. `backfill` does not trigger a rebuild; run `build-brain.mjs`
+after it.
 
 - `graph.json`: nodes are problems and patterns. Edges: problem -> pattern (from tags),
   problem <-> problem (from LeetCode's similar questions), pattern -> pattern (prerequisite,

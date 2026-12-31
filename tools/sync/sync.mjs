@@ -7,6 +7,7 @@ import { createClient, createThrottle } from './client.mjs';
 import { redact, registerSecret } from './store.mjs';
 import { runBackfill } from './backfill.mjs';
 import { runWatch } from './watch.mjs';
+import { buildBrain } from './brain/build-brain.mjs';
 import { runSmoke } from './smoke.mjs';
 import { defaultSleep } from './policy.mjs';
 
@@ -43,7 +44,13 @@ export async function main(argv, env = process.env) {
       const state = await runBackfill({ client, dataDir: config.dataDir, sleep: defaultSleep });
       return state.backfill.complete ? 0 : 1;
     }
-    const outcome = await runWatch({ client, dataDir: config.dataDir, sleep: defaultSleep });
+    const outcome = await runWatch({
+      client,
+      dataDir: config.dataDir,
+      sleep: defaultSleep,
+      // Keep brain/ current: rebuild it whenever a problem is synced for the first time.
+      onNewProblems: () => buildBrain({ journeyRoot: config.journeyRoot, dataDir: config.dataDir }),
+    });
     return outcome === 'auth_expired' ? 1 : 0;
   } catch (err) {
     console.error(`error: ${redact(err.message)}`);
