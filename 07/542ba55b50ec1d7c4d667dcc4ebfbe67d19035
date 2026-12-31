@@ -1,0 +1,20 @@
+CLAUDE.md
+  h_2d5efb96d9194b 47
+tools/docs/specs/2026-12-31-leetcode-sync-design.md
+  h_2d5efb96d9194b 74
+tools/sync/test/watch.test.mjs
+  h_2d5efb96d9194b 70,82
+tools/sync/watch.mjs
+  h_2d5efb96d9194b 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "07542ba55b50ec1d7c4d667dcc4ebfbe67d19035",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
