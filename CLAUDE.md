@@ -44,7 +44,7 @@ This folder exists only to record the evolution of my LeetCode journey. Nothing 
 4. Health: run
    `node -e "const s=JSON.parse(require('fs').readFileSync('/Users/mullaguri.thanuj/leetcode/data/state.json','utf8')); const age=s.lastPollAt?Math.round((Date.now()-Date.parse(s.lastPollAt))/1000):null; console.log('status='+s.status,'lastPollAgeSec='+age,'lastError='+(s.lastError?s.lastError.kind:'none'))"`.
    Report to the user before tutoring if `status` is not `ok`, `lastError` is not `none`, or
-   `lastPollAgeSec` is over 300 (a poll runs every ~90 s). A network outage shows up here as
+   `lastPollAgeSec` is over 300 (a poll runs every ~45 s). A network outage shows up here as
    `lastError=network`: the poller retries silently (90 s, doubling to 15 min) and prints
    nothing. Right after starting `watch`, `lastPollAgeSec` is `null` for a few seconds.
 

@@ -67,7 +67,7 @@ test('a pending submission is kept and emitted only once it is final', async () 
   }
 });
 
-test('the poll interval is 90 s plus up to 20% jitter', async () => {
+test('the poll interval is 45 s plus up to 20% jitter', async () => {
   const { fake, data } = await backfilled(2);
   try {
     const randoms = [0, 0.999];
@@ -79,7 +79,7 @@ test('the poll interval is 90 s plus up to 20% jitter', async () => {
       random: () => randoms.shift(),
       maxPolls: 2,
     });
-    assert.deepEqual(sleeps, [90000, 107982]);
+    assert.deepEqual(sleeps, [45000, 53991]);
   } finally {
     await fake.close();
   }

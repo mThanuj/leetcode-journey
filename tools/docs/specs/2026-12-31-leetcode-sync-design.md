@@ -71,7 +71,7 @@ command-line arguments, and never writes them to logs. Requests carry a generic 
 - `backfill`: pages through the full submission list, newest to oldest, saving details for
   every final-state submission. Throttled to at most 1 request per second. Resumable via a
   cursor in `state.json`. Emits no per-submission events, only `BACKFILL_DONE` and errors.
-- `watch`: started only after `BACKFILL_DONE`. Every 90 seconds with up to 20% jitter, reads
+- `watch`: started only after `BACKFILL_DONE`. Every 45 seconds with up to 20% jitter, reads
   the newest page of the list and fetches details for ids that have no file yet. Emits one
   `SUBMISSION` event per new final-state submission. A submission still pending is retried
   on the next poll.

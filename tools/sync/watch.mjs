@@ -4,7 +4,7 @@ import { dedupeById, ingestItems } from './ingest.mjs';
 import { appendEvent, readState, writeState } from './store.mjs';
 import { defaultSleep, makeRetryHandler, recordFailure, withRetry } from './policy.mjs';
 
-export const WATCH_INTERVAL_MS = 90_000;
+export const WATCH_INTERVAL_MS = 45_000;
 export const JITTER_RATIO = 0.2;
 
 export async function runWatchOnce({ client, dataDir, sleep = defaultSleep, pageSize = 20 }) {
