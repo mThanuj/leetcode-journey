@@ -1,0 +1,16 @@
+tools/ui/lib/progress.mjs
+  h_2d5efb96d9194b 1-62
+tools/ui/test/progress.test.mjs
+  h_2d5efb96d9194b 1-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "e49edbfaeb157579a41ab4d17eb3d99a1c150ac0",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
