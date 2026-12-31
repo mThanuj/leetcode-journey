@@ -153,10 +153,20 @@ test('a change inside publicDir sends one debounced reload event to every client
     const b = new FakeRes();
     stream.add(a);
     stream.add(b);
+    // The OS needs a moment before it reports file changes, so touch the file until the first reload shows the watcher is live.
+    const end = Date.now() + 5000;
+    for (let n = 0; Date.now() < end && !(a.text.includes('"type":"reload"') && b.text.includes('"type":"reload"')); n += 1) {
+      put('public/styles.css', `a { color: #${n} }`);
+      await sleep(100);
+    }
+    assert.ok(a.text.includes('"type":"reload"') && b.text.includes('"type":"reload"'), 'reload reached both clients');
+    await sleep(300); // let trailing events and the debounce flush, then count a fresh burst
+    a.chunks.length = 0;
+    b.chunks.length = 0;
     put('public/styles.css', 'a { color: red }');
     put('public/app.mjs', 'export {};');
     put('public/styles.css', 'a { color: blue }');
-    assert.ok(await until(() => a.text.includes('"type":"reload"') && b.text.includes('"type":"reload"')), 'reload reached both clients');
+    assert.ok(await until(() => a.text.includes('"type":"reload"') && b.text.includes('"type":"reload"')), 'the burst reached both clients');
     await sleep(200);
     for (const res of [a, b]) assert.equal(res.text.split('"type":"reload"').length - 1, 1);
   } finally {

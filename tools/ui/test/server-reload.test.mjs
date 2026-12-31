@@ -30,9 +30,13 @@ test('the default stream watches the server\'s publicDir, so editing a page file
     const res = new FakeRes();
     stream.add(res);
     assert.match(res.text, /"type":"hello","boot":"/);
-    put('public/index.html', '<!doctype html><title>changed</title>');
-    const end = Date.now() + 3000;
-    while (Date.now() < end && !res.text.includes('"type":"reload"')) await new Promise((resolve) => setTimeout(resolve, 25));
+    // The OS needs a moment before it reports file changes, so touch the file until the first reload shows it is live.
+    // The pause is longer than the stream's 150 ms debounce, so each touch can produce its own reload.
+    const end = Date.now() + 8000;
+    for (let n = 0; Date.now() < end && !res.text.includes('"type":"reload"'); n += 1) {
+      put('public/index.html', `<!doctype html><title>changed ${n}</title>`);
+      await new Promise((resolve) => setTimeout(resolve, 400));
+    }
     assert.match(res.text, /"type":"reload"/);
   } finally {
     stream.close();
