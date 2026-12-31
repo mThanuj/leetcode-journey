@@ -1,0 +1,20 @@
+tools/ui/public/render.mjs
+  h_2d5efb96d9194b 63,150,153
+tools/ui/public/styles.css
+  h_2d5efb96d9194b 36-38,47,89,92-97
+tools/ui/test/a11y.test.mjs
+  h_2d5efb96d9194b 4,103,166-198
+tools/ui/test/tabs.test.mjs
+  h_2d5efb96d9194b 29,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "6650cbf88a4ef382d0dac97bb9812f23e40e11b4",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
