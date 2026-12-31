@@ -1,4 +1,5 @@
 import { focusMain } from './focus.mjs';
+import { attachGraph, createGraphState, prepareGraph, resumeGraph } from './graph-view.mjs';
 import { nextAction } from './live.mjs';
 import { pageTitle, renderPage } from './page.mjs';
 import { statusSummary } from './render.mjs';
@@ -7,7 +8,9 @@ import { parseRoute, routeKey } from './route.mjs';
 
 const root = document.getElementById('app');
 const announcer = document.getElementById('status-announce');
-const state = { overview: null, problems: null, detail: null, selected: null, previous: null, brain: null };
+const state = { overview: null, problems: null, detail: null, selected: null, previous: null, brain: null, graph: null };
+const graphState = createGraphState();
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let route = parseRoute(location.hash) ?? { view: 'progress' };
 let live = false;
 let settled = false; // stays false until the stream has opened or failed once, so the first paint is not announced twice
@@ -24,7 +27,9 @@ function announce() {
 }
 
 function draw() {
+  state.graph = route.view === 'brain' ? prepareGraph(graphState, state.brain, { reduceMotion: reducedMotion() }) : null;
   root.innerHTML = renderPage(state, route, { live });
+  if (route.view === 'brain') resumeGraph(graphState, root);
   document.title = pageTitle(route, state);
   announce();
 }
@@ -111,5 +116,6 @@ document.addEventListener('keydown', (event) => {
 });
 
 window.addEventListener('focus', load);
+attachGraph(graphState, root);
 load();
 connect();
