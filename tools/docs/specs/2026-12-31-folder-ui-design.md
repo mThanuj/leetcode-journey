@@ -127,7 +127,8 @@ recent `BRAIN_ERROR`, or a dropped live stream ("live updates paused").
 2. **Problems.** A table of problems. Opening one shows a replay: an attempt strip (verdict, a passed-tests
    bar, and for failures the input, actual output and expected output), a code viewer with a line diff
    against the previous attempt stepped with the arrow keys, and the rendered `NOTES.md` below.
-3. **Brain.** An SVG graph of problems and patterns. Clicking a pattern opens its note. Prerequisite edges
+3. **Brain.** An SVG graph of problems and patterns (revised 2026-12-31 to an Obsidian-style force-directed graph;
+   see `2026-12-31-brain-graph-obsidian-design.md`). Clicking a pattern opens its note. Prerequisite edges
    are shown read-only, with a "drafted, awaiting your approval" marker for edges Claude has proposed.
 
 Cross-cutting rules:

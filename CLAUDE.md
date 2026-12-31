@@ -79,8 +79,8 @@ Spec: `tools/docs/specs/2026-12-31-leetcode-sync-design.md`. Verified API shapes
 - Folder UI (read-only, live, localhost only): the user starts it in a terminal with
   `/opt/homebrew/bin/node --watch /Users/mullaguri.thanuj/leetcode-journey/tools/ui/server.mjs` and opens
   `http://127.0.0.1:4173/` (`UI_PORT` overrides the port). It has three tabs: Progress, Problems (the problem
-  list, and per problem the attempt replay with line diffs and the rendered `NOTES.md`) and Brain (the pattern graph,
-  pattern notes and prerequisite edges). Hot reload: with `--watch`, Node restarts the server by itself when
+  list, and per problem the attempt replay with line diffs and the rendered `NOTES.md`) and Brain (an Obsidian-style force-directed graph of
+  problems and patterns that you can drag, pan and zoom, with a hover spotlight, plus pattern notes and prerequisite edges). Hot reload: with `--watch`, Node restarts the server by itself when
   `server.mjs`, anything under `tools/ui/lib/` or the `tools/sync/` modules it imports change (a syntax error
   makes it wait and recover once fixed), and the open page reloads itself after the restart (the SSE hello carries a
   boot id) and on any edit under `tools/ui/public/` (a `reload` event). Without `--watch` the page still reloads

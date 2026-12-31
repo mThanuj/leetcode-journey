@@ -251,3 +251,66 @@ taller (up to about five extra lines); that is accepted as the "needs attention"
 
 **Mistake worth noting:** the screenshot tool wrote into `/Users/mullaguri.thanuj/leetcode/.playwright-mcp/` and
 re-created the old folder path. I removed only my own five files and the two empty folders.
+
+## 2026-12-31 (tooling): Obsidian-style Brain graph
+
+**Asked for** by the user: the first Brain graph (layered boxes in fixed rows) was rejected on sight; they wanted
+Obsidian's look. Approved in chat: the graph follows the page theme (light or dark) rather than an always-dark canvas,
+and a plain mouse wheel zooms. Spec `tools/docs/specs/2026-12-31-brain-graph-obsidian-design.md`, plan
+`tools/docs/plans/2026-12-31-brain-graph-obsidian.md`, built inline on `main` in six tasks.
+
+**Built:** a deterministic force layout in plain JS, no dependencies (`public/force-layout.mjs`); dot size grows with
+the number of links; labels sit beside the dots; thin links; hovering or keyboard-focusing a dot dims everything except
+it and its neighbours; drag a dot, drag the background to pan, wheel or pinch to zoom, plus Zoom in, Zoom out and Reset
+view buttons; positions, zoom and pan survive the page redrawing itself on a live poll and survive switching to a
+pattern note. Every dot is still a real link with a text name, and the full problem title shows as visible text on
+hover or focus. That is the tooltip the user lost when the earlier graph was reworked, back as text. The layered layout
+(`graph-layout.mjs` and its test) is deleted. Setting `prefers-reduced-motion` makes the layout settle at once.
+
+**First, two flaky watcher tests** from the hot-reload work (`stream.test.mjs`, `server-reload.test.mjs`): the plan's
+whole-suite run failed about 2 of 3 times under load while the file passed alone. They now keep touching the file until
+the first reload shows the watcher is live. After that, eight whole-suite runs in a row printed `tests 190 pass 190
+fail 0`.
+
+**Verified here (test counts as printed):** non-socket UI suite after each task: 190, 203, 214, 215, 234. After the
+look tuning below: 235 of 235 (command: every `test/*.test.mjs` except `server.test.mjs`). The Task 4 red step failed
+as expected (42 tests, 32 pass, 10 fail) before the renderer existed. Five deliberate breakages of `graph-view.mjs`
+(click after a drag, wheel not cancelled, spotlight on links, pan-into-view, kicking a settled layout) were each caught
+by a test, and the file was restored byte for byte. The 300-node layout settles in 92 to 108 ms in Node, spread over
+about 1080 by 1084 units; the test allows 3 seconds and a 1000-unit radius.
+
+**Browser checks that passed** (the user's running server, six dots): the graph animates and settles centred; hover on
+`array` lights it and its three problems and dims the rest; dragging a dot moves it, the others re-settle, the URL
+stays `#/brain`; a plain click on a pattern dot goes to `#/brain/<pattern>` with the dots exactly where they were; Zoom
+in twice spaces the dots out while dots and text keep their size; dragging the background pans; Reset view re-centres;
+a live-poll redraw in the middle of this kept the zoom and the dragged positions. Keyboard: Tab reaches a dot, which
+shows a focus ring, the same spotlight and the full title. Keyboard audit on a fresh load: 16 focus stops, skip link at
+step 1, no focus trap, no focus jumps, 0 focus-visibility issues. Accessibility scan 100/100 with 0 violations on
+`#/brain` and `#/brain/array`, and again on `#/brain` after the tuning. Warnings to review by hand (same on every scan):
+the `●` symbol in the status footer (two contrast rules cannot test a symbol); seven graph labels, whose background
+axe cannot work out under SVG text (labels carry a halo in the page background and use the theme colours); three hidden
+`label-full` titles (hidden until hover or focus, by design); the Brain tab link, 40 px wide against the 44 px
+recommendation.
+
+**Look problem found and fixed:** the first settled graph was a cramped group in the middle of a large canvas, labels
+ran across other dots and links (the `hash-table` label crossed the `array` dot), and labels were underlined by the
+site-wide link style. Fix, as its own commit: longer links (130 for problem to pattern, 170 for prerequisites, were 70
+and 110), stronger and wider repulsion (9000 over 500 units, were 1500 over 240), weaker pull to the centre (0.01, was
+0.02), and `.graph a { text-decoration: none }`. A new test (no dot sits under another dot's label on the real six-dot
+graph) failed against the old constants and passes now. In the browser afterwards the six dots are spaced out, labels
+are clear of other dots, nothing is underlined. The group is still compact in a wide canvas: fit-to-view never zooms in
+past 1, left as is.
+
+**Not verified:** wheel and trackpad-pinch zoom by hand (the browser tool can drag and click, and the zoom buttons were
+checked, but not a real wheel or pinch); `prefers-reduced-motion`; the dark theme; Enter on a dot in a real browser (my
+Tab presses landed on the Brain tab link because a live redraw reset the focus order, and Enter there went to `#/brain`
+with the positions unchanged; the click on a pattern dot was checked, and Enter on a link is the same browser path);
+graphs much bigger than six dots in a browser. **Pending the user's run:** `server.test.mjs` (3 tests; here all 3
+fail with `listen EPERM`, the sandbox blocking listening sockets) and the sync suite (not run in this stretch).
+
+**Out of scope, noticed:** every live redraw drops keyboard focus from whatever element has it, on all tabs (this is
+why the Enter check above failed); `/favicon.ico` returns 404.
+
+**Mistake worth noting:** the screenshot tools again wrote into `/Users/mullaguri.thanuj/leetcode/.playwright-mcp/`
+and re-created the old folder. I removed my own files and the empty `.playwright-mcp` folder; the safety check blocked
+removing the empty `leetcode` folder itself, so that `rmdir` is left to the user.
