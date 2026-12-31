@@ -70,12 +70,11 @@ test('path tricks never reach files outside public/', () => {
   }
 });
 
-test('unknown routes, disallowed extensions and the stage-2 routes answer 404', () => {
+test('unknown routes, disallowed extensions and the stage-3 route answer 404', () => {
   const { handle } = setup();
   assert.equal(get(handle, '/nope.css').status, 404);
   assert.equal(get(handle, '/notes.txt').status, 404);
   assert.equal(get(handle, '/api/submissions/1').status, 404);
-  assert.equal(get(handle, '/api/problems').status, 404);
   assert.equal(get(handle, '/api/brain').status, 404);
 });
 
