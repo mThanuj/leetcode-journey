@@ -1,0 +1,16 @@
+tools/ui/public/render-brain.mjs
+  h_2d5efb96d9194b 63-65
+tools/ui/test/render-brain.test.mjs
+  h_2d5efb96d9194b 66,156-167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "0833dc741d75f73a01ef7689a8abc7b59af08edd",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
