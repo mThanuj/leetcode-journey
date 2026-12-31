@@ -1,0 +1,88 @@
+.gitignore
+  h_2d5efb96d9194b 1-3
+CLAUDE.md
+  h_2d5efb96d9194b 1-96
+tools/docs/plans/2026-12-31-leetcode-sync-verification.md
+  h_2d5efb96d9194b 1-41
+tools/docs/plans/2026-12-31-leetcode-sync.md
+  h_2d5efb96d9194b 1-2693
+tools/docs/specs/2026-12-31-leetcode-sync-design.md
+  h_2d5efb96d9194b 1-190
+tools/sync/backfill.mjs
+  h_2d5efb96d9194b 1-33
+tools/sync/baseline.mjs
+  h_2d5efb96d9194b 1-74
+tools/sync/brain/build-brain.mjs
+  h_2d5efb96d9194b 1-61
+tools/sync/brain/graph.mjs
+  h_2d5efb96d9194b 1-45
+tools/sync/brain/patterns.mjs
+  h_2d5efb96d9194b 1-29
+tools/sync/client.mjs
+  h_2d5efb96d9194b 1-68
+tools/sync/config.mjs
+  h_2d5efb96d9194b 1-48
+tools/sync/ingest.mjs
+  h_2d5efb96d9194b 1-30
+tools/sync/leetcode.mjs
+  h_2d5efb96d9194b 1-138
+tools/sync/policy.mjs
+  h_2d5efb96d9194b 1-61
+tools/sync/smoke.mjs
+  h_2d5efb96d9194b 1-17
+tools/sync/store.mjs
+  h_2d5efb96d9194b 1-107
+tools/sync/sync.mjs
+  h_2d5efb96d9194b 1-58
+tools/sync/test/backfill.test.mjs
+  h_2d5efb96d9194b 1-146
+tools/sync/test/baseline.test.mjs
+  h_2d5efb96d9194b 1-30
+tools/sync/test/brain-build.test.mjs
+  h_2d5efb96d9194b 1-56
+tools/sync/test/brain-graph.test.mjs
+  h_2d5efb96d9194b 1-44
+tools/sync/test/cli.test.mjs
+  h_2d5efb96d9194b 1-94
+tools/sync/test/client.test.mjs
+  h_2d5efb96d9194b 1-83
+tools/sync/test/config.test.mjs
+  h_2d5efb96d9194b 1-47
+tools/sync/test/detail.test.mjs
+  h_2d5efb96d9194b 1-83
+tools/sync/test/fake-leetcode.test.mjs
+  h_2d5efb96d9194b 1-13
+tools/sync/test/leetcode.test.mjs
+  h_2d5efb96d9194b 1-75
+tools/sync/test/policy.test.mjs
+  h_2d5efb96d9194b 1-67
+tools/sync/test/store.test.mjs
+  h_2d5efb96d9194b 1-55
+tools/sync/test/support/common.mjs
+  h_2d5efb96d9194b 1-62
+tools/sync/test/support/fake-leetcode.mjs
+  h_2d5efb96d9194b 1-95
+tools/sync/test/topics.test.mjs
+  h_2d5efb96d9194b 1-9
+tools/sync/test/watch.test.mjs
+  h_2d5efb96d9194b 1-98
+tools/sync/test/write-credentials.test.mjs
+  h_2d5efb96d9194b 1-21
+tools/sync/watch.mjs
+  h_2d5efb96d9194b 1-54
+tools/sync/write-credentials.mjs
+  h_2d5efb96d9194b 1-38
+tools/topics.json
+  h_2d5efb96d9194b 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "7136090e4abf4fd311dd47dcbea9498c3741115f",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
