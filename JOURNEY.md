@@ -158,5 +158,35 @@ plan now includes the edit for that test, so the real build did not hit it.
 Also, for the first browser check the page was stale (same-document navigation keeps the old script); a fresh
 query string fixed it. Future checks should load a fresh URL.
 
-**Pending on the user:** whether to merge `folder-ui-stage-2` into `main` (stage 3 is planned on top of it).
+**Merged:** `folder-ui-stage-2` was fast-forwarded into `main` at the user's request, before stage 3 started.
 
+## 2026-12-31 (tooling): folder UI, stage 3 (Brain tab)
+
+**Built** on branch `folder-ui-stage-3` from `tools/docs/plans/2026-12-31-folder-ui-stage-3.md`: a `/api/brain` route and
+reader (the graph, the pattern notes, the approved prerequisite edges and the drafts, kept apart), a deterministic
+layered graph layout, and the Brain tab: an SVG graph of problems and patterns (✔ on solved problems), a pattern
+list with counts, the prerequisites with drafts marked "drafted, awaiting your approval", and the selected pattern's
+note. The sync suite gained one test that pins the rule that a `- draft:` line is never an edge.
+
+**Verified here:** 173 non-socket UI tests pass (the 133 from stage 2 plus 40). The pinning test passes, and a
+mutation that makes the parser accept drafts fails it. In the browser, against the restarted server, the Brain page
+renders from the real `brain/` folder: two patterns, two solved problems, the empty prerequisites state, and the
+`array` note with its problem links and no generated-block comments. Keyboard audit: every graph node is reachable
+with a visible focus ring, the skip link works, no focus trap.
+
+**Scans:** the first scan of the Brain page was 94/100 with one serious violation, `label-content-name-mismatch`:
+the problem nodes' accessible names did not contain the text drawn on them (`✔ 1`). Fixed by building the label
+from the drawn text, with a test. A second scan still failed, because each problem node also had a `<title>`
+child, which put the title into the visible text. The title child is gone, and the scan went to 100/100 with 0
+violations. The title still reaches screen readers through the accessible name and the problems table; the hover
+tooltip with the title is gone. That is a visible change to tell the user about.
+
+**Not verified:** the approved (solid) and drafted (dashed) arrows in the browser. No draft line exists in the
+user's `brain/prerequisites.md`, and adding one is the user's to do; the arrow styles are covered by unit tests
+only. Also left as warnings for manual review: the `▲` symbol (the contrast check cannot test symbols), text
+over graph lines that the scanner could not resolve, and the Brain tab's 40px width, below the 44px recommendation.
+The last scan reported "Not saved", so it is not in the trend history. The socket tests and the sync suite need the
+user's run.
+
+**Pending on the user:** run the UI suite (expect 176 pass) and the sync suite (expect 77 pass), paste the
+`ℹ tests/pass/fail` lines, then decide whether to merge `folder-ui-stage-3` into `main`.

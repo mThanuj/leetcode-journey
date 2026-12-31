@@ -12,7 +12,7 @@
 
 **Builds on:** stages 1 and 2, merged into `main`. Stage 2's plan is `/Users/mullaguri.thanuj/leetcode/tools/docs/plans/2026-12-31-folder-ui-stage-2.md`; this plan uses its `lib/problems.mjs` (`solvedSlugs`), `public/markdown.mjs`, `public/route.mjs`, `public/render.mjs` (`renderFrame`, `renderTabs`, `panelError`) and `public/page.mjs`. Do not start this plan until stage 2 is merged.
 
-**Dry run:** every code block in tasks 1-6 was extracted into a scratch git worktree that already had stage 2 applied, and run before this plan was offered for approval. The counts below are from that run: 168 non-socket UI tests (171 with the 3 socket tests). Mutations of the edge styles, the draft parser, the graph cleaning and the layout's self-edge guard are each caught by a test (two weak tests were found that way and strengthened), and the Brain page rendered from the real `brain/` folder with no panel errors. The browser steps (Task 6) and the user's socket-test run have not happened yet.
+**Dry run:** every code block in tasks 1-6 was extracted into a scratch git worktree that already had stage 2 applied, and run before this plan was offered for approval. That run had a base of 130 tests from stage 2, and predicted 168 non-socket UI tests (171 with the 3 socket tests). The real build, on the true stage 2 base of 133, measured 173 (176 with the 3 socket tests). Mutations of the edge styles, the draft parser, the graph cleaning and the layout's self-edge guard are each caught by a test (two weak tests were found that way and strengthened), and the Brain page rendered from the real `brain/` folder with no panel errors. The browser steps (Task 6) and the user's socket-test run have not happened yet.
 
 ## Scope of this plan
 
@@ -1053,7 +1053,7 @@ Insert in `pageTitle`, immediately before `return BASE;`:
 - [ ] **Step 7: Run the whole non-socket suite**
 
 Run: `node --test $(ls /Users/mullaguri.thanuj/leetcode/tools/ui/test/*.test.mjs | grep -v server.test.mjs)`
-Expected: `ℹ tests 168`, `ℹ pass 168`, `ℹ fail 0`; every stage 1 and stage 2 test still passes (the tab bar gains one link, which no earlier test counts).
+Expected: `ℹ tests 173`, `ℹ pass 173`, `ℹ fail 0`; every stage 1 and stage 2 test still passes (the tab bar gains one link, which no earlier test counts).
 
 - [ ] **Step 8: Commit**
 
@@ -1119,7 +1119,7 @@ Append to `/Users/mullaguri.thanuj/leetcode/tools/ui/public/styles.css`:
 - [ ] **Step 3: Run the suite and syntax-check the page script**
 
 Run: `node --test $(ls /Users/mullaguri.thanuj/leetcode/tools/ui/test/*.test.mjs | grep -v server.test.mjs)` and `node --check /Users/mullaguri.thanuj/leetcode/tools/ui/public/app.mjs`
-Expected: `ℹ tests 168`, `ℹ pass 168`, `ℹ fail 0`, and `--check` prints nothing.
+Expected: `ℹ tests 173`, `ℹ pass 173`, `ℹ fail 0`, and `--check` prints nothing.
 
 - [ ] **Step 4: Ask the user to restart the server (the new route lives in `lib/`, which is loaded once at start)**
 
@@ -1168,7 +1168,7 @@ Add a `## 2026-12-31 (tooling): folder UI, stage 3 (Brain tab)` section: what wa
 
 Run in the sandbox: `node --test $(ls /Users/mullaguri.thanuj/leetcode/tools/ui/test/*.test.mjs | grep -v server.test.mjs)` and report the three `ℹ` lines.
 
-Ask the user to run, in their own terminal, and paste the `ℹ tests/pass/fail` lines (expect `ℹ tests 171`, `ℹ pass 171`, `ℹ fail 0` for the UI command, which is the 168 above plus the 3 socket tests, and `ℹ tests 77`, `ℹ pass 77`, `ℹ fail 0` for the sync command, which was 76 before Task 1):
+Ask the user to run, in their own terminal, and paste the `ℹ tests/pass/fail` lines (expect `ℹ tests 176`, `ℹ pass 176`, `ℹ fail 0` for the UI command, which is the 173 above plus the 3 socket tests, and `ℹ tests 77`, `ℹ pass 77`, `ℹ fail 0` for the sync command, which was 76 before Task 1):
 
 `node --test "/Users/mullaguri.thanuj/leetcode/tools/ui/test/*.test.mjs"`
 

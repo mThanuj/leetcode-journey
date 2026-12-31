@@ -1,7 +1,7 @@
 # Folder UI: design
 
 Date: 2026-12-31
-Status: draft, awaiting user review
+Status: approved on 2026-12-31; built in three stages (Progress, Problems, Brain)
 
 ## Goal
 

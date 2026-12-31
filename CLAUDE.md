@@ -56,7 +56,10 @@ Spec: `tools/docs/specs/2026-12-31-leetcode-sync-design.md`. Verified API shapes
 - `data/` is written only by `tools/sync/sync.mjs`. Never hand-edit it.
 - `brain/graph.json` and the generated blocks in `brain/patterns/*.md` come from
   `tools/sync/brain/build-brain.mjs`. `brain/prerequisites.md` and the hand-written sections are
-  the user's; add a prerequisite edge only after the user approves that line.
+  the user's; add a prerequisite edge only after the user approves that line. To propose one before approval, write
+  `- draft: <prerequisite> -> <pattern>`: the builder ignores such a line, and the Brain tab shows it as "drafted,
+  awaiting your approval". When the user approves it in chat, rewrite it as `- <prerequisite> -> <pattern>` and
+  rebuild the brain.
 - A `Monitor` on `data/events.log` wakes the session. On `SUBMISSION`: follow the spec's tutoring
   loop. Failure: reproduce it on `lastTestcase`, ask one narrow question, never reveal the root
   cause. Accepted: one check question, no praise. Record each submission in the problem's
@@ -70,13 +73,14 @@ Spec: `tools/docs/specs/2026-12-31-leetcode-sync-design.md`. Verified API shapes
 - The user allowlisted `sync.mjs smoke|backfill|watch` as exact commands. Run them exactly as
   `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/sync/sync.mjs <mode>`, with no
   extra pipes or flags, or they run in the no-network sandbox and appear to hang.
-- Tests: `node --test "/Users/mullaguri.thanuj/leetcode/tools/sync/test/*.test.mjs"` (76 tests on
+- Tests: `node --test "/Users/mullaguri.thanuj/leetcode/tools/sync/test/*.test.mjs"` (77 tests after the Brain stage; 76 on
   2026-12-31). The server-backed ones need a local listen the sandbox blocks, so ask the user to
   run it in their terminal and paste the `ℹ tests/pass/fail` lines. Never claim they pass unrun.
 - Folder UI (read-only, live, localhost only): the user starts it in a terminal with
   `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/ui/server.mjs` and opens
-  `http://127.0.0.1:4173/` (`UI_PORT` overrides the port). It has a Progress tab and a Problems tab (the problem
-  list, and per problem the attempt replay with line diffs and the rendered `NOTES.md`). After changing anything
+  `http://127.0.0.1:4173/` (`UI_PORT` overrides the port). It has three tabs: Progress, Problems (the problem
+  list, and per problem the attempt replay with line diffs and the rendered `NOTES.md`) and Brain (the pattern graph,
+  pattern notes and prerequisite edges). After changing anything
   under `tools/ui/lib/`, the user restarts the server, because those modules load once at start. It reads
   `progress.json` at the repo root, which holds the same levels, evidence, misconceptions and review queue as
   `skill-map.md` in the shape given in
