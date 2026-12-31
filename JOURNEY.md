@@ -28,11 +28,11 @@ implementation (4/5), weakest constraint / overflow analysis (2/5). Details in `
 
 **Tooling changes this session:**
 - Poll interval changed from 90 s to 45 s (`WATCH_INTERVAL_MS` in `tools/sync/watch.mjs`, the matching test,
-  the `CLAUDE.md` line, and the spec line). Measured gaps between polls were 46.8 s and 46.5 s. NOT
-  committed: it waits for the user to run the test suite and paste the `ℹ tests/pass/fail` lines.
+  the `CLAUDE.md` line, and the spec line). Measured gaps between polls were 46.8 s and 46.5 s. The user ran
+  the sync test suite afterwards: 63 tests, 63 pass, 0 fail (including the 45 s interval test). Committed.
 - Poller gap found, not fixed: submission 2228814467 was saved with an empty verdict and `statusCode` 16,
   emitted as `SUBMISSION ... -`, and will not be re-fetched. Suggested follow-up: treat an empty
   `statusDisplay` as not final in `tools/sync/leetcode.mjs`, add a test, and remove the stale files so they
   are fetched again. Waiting on the user's go-ahead.
 
-**Pending on the user:** run the sync test suite; go-ahead on the poller follow-up.
+**Pending on the user:** go-ahead on the poller follow-up (empty-verdict submissions treated as not final).
