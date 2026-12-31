@@ -1,7 +1,57 @@
 # Skill map (latest)
 
-Saved: 2026-12-31, after the second problem (LeetCode 3942). To resume, start a session in this folder and say
-`resume from:` followed by the block below. The Two Sum block further down is the earlier problem.
+Saved: 2026-12-31, after the third problem (LeetCode 2848). To resume, start a session in this folder and say
+`resume from:` followed by the block below. The 3942 and Two Sum blocks further down are the earlier problems.
+
+```
+resume from:
+Topic: LeetCode 2848, Points That Intersect With Cars, saved 2026-12-31   overall: ████░░░░░░ 43%
+-----------------------------------------------------------------
+Inclusive endpoint counting       [██████░░░░]  3/5  needed the [4,4] probe
+Marking points (set / array)      [████████░░]  4/5  * independent, proposed unprompted
+Sort and merge intervals          [██████░░░░]  3/5  <- current focus
+Complexity with the constraints   [██████░░░░]  3/5  two misses, each fixed after one probe
+Difference array / prefix sum     [░░░░░░░░░░]  --   not probed yet (counts as 0 in the overall)
+Edge cases (touch/nest/dup/point) [░░░░░░░░░░]  --   not probed yet (counts as 0 in the overall)
+-----------------------------------------------------------------
+Target level: 4/5 on every subskill. Final mixed assessment not run yet.
+```
+
+## 2848: evidence behind each level
+
+- Inclusive endpoint counting, 3/5: the first answer found the lost points ("we are losing 2 points in total ...
+  inclusive on one end and we lose 1") but was vague; the single-car probe `[4,4]` was needed before "one point,
+  so 4 - 4 gives 0, wrong".
+- Marking points, 4/5: the HashSet-of-every-point idea came unprompted in the diagnostic, and after the first
+  Accepted the `boolean[101]` version was proposed unprompted ("since each element is under 100 ...") and described
+  correctly on Example 2. Submitted and Accepted (2228971848), 3 ms.
+- Sort and merge, 3/5: the two-pointer merge was described unprompted and its code was Accepted on the first try
+  (2228965595, 6 ms). Held at 3: the trace was never given in words ("too big to type"), and the check question
+  about the `Math.max` in the merge step got "idk" twice. It was closed at the user's request and is not counted as
+  a pass.
+- Complexity with the constraints, 3/5: the array version was first costed O(N * 2) (endpoints, not points visited),
+  corrected to O(N * 100) after "100 cars, all [1,100]". For coordinates up to 10^9 the first choice was marking with
+  a hashset "if space wasnt an issue"; after "one car [1, 10^9], how many insertions?" the user switched back to sort
+  and merge. The "less steps but faster" comparison was never made with numbers.
+- Difference array / prefix sum and edge cases: not probed yet.
+
+## 2848: misconceptions and habits seen
+
+- Counted the work of the array version from the input's shape (two numbers per car) and not from the points it
+  visits.
+- Compared two solutions as "less steps" and "faster" without counting steps at the limits.
+- Could not say what the `Math.max` in the merge step is for, or trace `[[1,10],[2,3]]`.
+- Replaced a requested trace with a submission (the code was the trace). Same habit as in 3942: a requested
+  derivation is skipped or answered with "idk" until it is narrowed.
+
+## 2848: review queue
+
+- Around 2027-01-03: re-solve without notes, say the merge trace in words, and re-ask the `Math.max` question (an
+  input where using only the second car's end gives a wrong answer).
+- Difference array / prefix sum over 1..100, and edge cases (touching, nested, duplicate, single-point cars).
+- Cost from what the loop visits (every point of every car), checked against the largest input.
+
+## Earlier problem: 3942, saved 2026-12-31
 
 ```
 resume from:

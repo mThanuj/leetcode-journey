@@ -15,11 +15,11 @@
       "name": "array"
     },
     {
-      "id": "problem:two-sum",
+      "id": "problem:points-that-intersect-with-cars",
       "type": "problem",
-      "titleSlug": "two-sum",
-      "title": "Two Sum",
-      "frontendId": "1",
+      "titleSlug": "points-that-intersect-with-cars",
+      "title": "Points That Intersect With Cars",
+      "frontendId": "2848",
       "difficulty": "Easy",
       "topic": "arrays"
     },
@@ -27,12 +27,41 @@
       "id": "pattern:hash-table",
       "type": "pattern",
       "name": "hash-table"
+    },
+    {
+      "id": "pattern:prefix-sum",
+      "type": "pattern",
+      "name": "prefix-sum"
+    },
+    {
+      "id": "problem:two-sum",
+      "type": "problem",
+      "titleSlug": "two-sum",
+      "title": "Two Sum",
+      "frontendId": "1",
+      "difficulty": "Easy",
+      "topic": "arrays"
     }
   ],
   "edges": [
     {
       "from": "problem:minimum-operations-to-sort-a-permutation",
       "to": "pattern:array",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:points-that-intersect-with-cars",
+      "to": "pattern:array",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:points-that-intersect-with-cars",
+      "to": "pattern:hash-table",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:points-that-intersect-with-cars",
+      "to": "pattern:prefix-sum",
       "kind": "tag"
     },
     {

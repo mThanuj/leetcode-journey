@@ -3,6 +3,32 @@
   "goal": "pattern mastery, no deadline",
   "topics": [
     {
+      "id": "2848",
+      "slug": "points-that-intersect-with-cars",
+      "title": "Points That Intersect With Cars",
+      "target": 4,
+      "subskills": [
+        { "name": "Inclusive endpoint counting", "level": 3, "note": "needed the [4,4] probe" },
+        { "name": "Marking points (set / boolean array)", "level": 4, "note": "independent, proposed unprompted" },
+        { "name": "Sort and merge intervals", "level": 3, "note": null },
+        { "name": "Complexity with the constraints", "level": 3, "note": "two misses, each fixed after one probe" },
+        { "name": "Difference array / prefix sum", "level": 0, "note": "not probed yet" },
+        { "name": "Edge cases (touching, nested, duplicate, single point)", "level": 0, "note": "not probed yet" }
+      ],
+      "evidence": [
+        "Counted the inclusive endpoints correctly after one narrowing probe ([4,4]).",
+        "Proposed the boolean-array marking idea unprompted after the first Accepted, and described it correctly on Example 2.",
+        "After the probe 'one car [1, 10^9]' saw that marking every point does not scale and would go back to sort and merge for large coordinates.",
+        "Two Accepted submissions (sort and merge 2228965595, boolean array 2228971848); both agreed with a brute force on 200,000 random cases."
+      ],
+      "misconceptions": [
+        "First cost of the array version was O(N * 2), counting the endpoints instead of the points visited; corrected to O(N * 100) after a probe.",
+        "Said the array version has 'less steps' and is faster without comparing step counts.",
+        "Could not say what the Math.max in the merge step is for, or trace [[1,10],[2,3]]; the question was closed at the user's request and is not counted as a pass.",
+        "Replaced a requested trace with a submission instead of giving it in words."
+      ]
+    },
+    {
       "id": "3942",
       "slug": "minimum-operations-to-sort-a-permutation",
       "title": "Minimum Operations to Sort a Permutation",
@@ -61,6 +87,9 @@
     { "due": null, "topic": "3942", "item": "Re-check the n <= 2 guard and the pair that ends in 0 on a fresh variant." },
     { "due": null, "topic": "3942", "item": "Large-n arithmetic: worst-case count times cost per step against the constraint." },
     { "due": null, "topic": "1", "item": "Overflow / constraint check on a fresh example." },
-    { "due": null, "topic": "1", "item": "Per-operation HashMap cost and what has to be true for it." }
+    { "due": null, "topic": "1", "item": "Per-operation HashMap cost and what has to be true for it." },
+    { "due": "2027-01-03", "topic": "2848", "item": "Re-solve without notes and say the merge trace in words; re-ask the Math.max question (an input where using only the second car's end is wrong)." },
+    { "due": null, "topic": "2848", "item": "Difference array / prefix sum over 1..100, and edge cases: touching, nested, duplicate and single-point cars." },
+    { "due": null, "topic": "2848", "item": "Cost from what the loop actually visits (every point of every car), checked against the largest input, not from the input's shape." }
   ]
 }

@@ -193,6 +193,46 @@ included) plus the 77 sync tests, so it covers both suites.
 
 **Pending on the user:** whether to merge `folder-ui-stage-3` into `main`.
 
+## 2026-12-31 (third problem): LeetCode 2848, Points That Intersect With Cars
+
+**Worked on:** `arrays/easy/2848-points-that-intersect-with-cars`. The user started it while the repo was being
+pushed to GitHub in the background. As with 3942, the statement came from the mirror `leetcode.doocs.org` and the
+user confirmed it matched leetcode.com before any tutoring. A short diagnostic (five questions), then the user coded on
+leetcode.com (synced), then a discussion of the second idea and its cost.
+
+**Outcome:** 2 submissions, both Accepted, no wrong ones. 2228965595: sort and merge, 807/807, 6 ms (29th
+percentile). 2228971848: a `boolean[101]` marking every point, 807/807, 3 ms (63rd percentile), submitted about 13
+minutes later after the user's own idea ("since each element is under 100, we can use a frequency array"). I
+compiled both and checked them against a brute force on 200,000 random cases plus named edge cases (single `[4,4]`,
+touching, nested, duplicates, full range): 0 mismatches. The brute force in that check is itself a boolean array, so
+it confirms the two solutions agree more than it proves independence. Skill map: overall 43%; strongest is marking
+points (4/5, proposed unprompted); difference array / prefix sum and edge cases were not probed. Details in
+`skill-map.md` and `progress.json`.
+
+**What was hard:**
+- Inclusive endpoints: the first answer found the lost points but vaguely; the single-car probe `[4,4]` was needed.
+- The merge trace was never given in words ("we get 7", then "its too big to type here"); the code stood in for it.
+- Cost of the array version: first O(N * 2) (the endpoints), corrected to O(N * 100) after "100 cars, all [1,100]".
+- "Less steps but faster" for the array version, with no step counts. Not resolved.
+- Coordinates up to 10^9: first "a hashset if space wasnt an issue"; after "one car [1, 10^9], how many insertions?"
+  the user went back to sort and merge.
+- The check question about the `Math.max` in the merge step got "idk" twice and the trace on `[[1,10],[2,3]]` got
+  "idk"; the user asked to mark the problem complete. I closed it and did **not** count it as a pass.
+
+**Revisit:**
+- Around 2027-01-03: re-solve without notes, say the merge trace in words, and re-ask the `Math.max` question.
+- Difference array / prefix sum over 1..100 (the third tag, not discussed yet) and the edge cases.
+
+**Tooling and setup this block:**
+- The second-brain hook worked live again: before any manual rebuild, `brain/graph.json` and a new
+  `brain/patterns/prefix-sum.md` already held 2848 and its edges. A rebuild at the end of the session shows 3 problems,
+  3 patterns (array, hash-table, prefix-sum, the last one new) and 6 tag edges, and `data/events.log` has no
+  `BRAIN_ERROR`.
+- The prefix-sum, hash-table and array pattern notes and the prerequisite edges in `brain/` are still the user's to write
+  and approve.
+
+**Pending on the user:** nothing.
+
 ## 2026-12-31 (tooling): hot reload for the folder UI
 
 **Asked for** by the user: the UI server should be hot reloadable. Design approved in chat (launch with `--watch`;
