@@ -203,3 +203,12 @@ test('the graph tools are buttons at least 44px high, the spotlight dims everyth
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[^}]*\.graph \.node, \.graph \.edge \{ transition: none; \}/);
   assert.match(css, /\.graph \.hit \{ fill: transparent; \}/);
 });
+
+test('main takes focus from script without a ring round the whole page, while every other focusable keeps its ring', () => {
+  // main has tabindex="-1" and focusMain() focuses it after each view switch. A browser that has nothing focused before
+  // that (Safari does not focus a link on a mouse click) treats the script focus as keyboard focus and would draw the
+  // global ring round all of main. main is not a control and is not in the tab order, so it gets no ring.
+  assert.match(renderFrame({ overview: null, live: true, view: 'progress', body: '' }), /<main id="main" tabindex="-1">/);
+  assert.match(css, /^main:focus, main:focus-visible \{ outline: none; \}$/m);
+  assert.match(css, /^:focus-visible \{ outline: 2px solid var\(--accent\); outline-offset: 2px; \}$/m);
+});

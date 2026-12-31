@@ -325,3 +325,22 @@ why the Enter check above failed); `/favicon.ico` returns 404.
 **Mistake worth noting:** the screenshot tools again wrote into `/Users/mullaguri.thanuj/leetcode/.playwright-mcp/`
 and re-created the old folder. I removed my own files and the empty `.playwright-mcp` folder; the safety check blocked
 removing the empty `leetcode` folder itself, so that `rmdir` is left to the user.
+
+## 2026-12-31 (tooling): blue outline round the page after using the tab links
+
+**Reported** by the user with a Safari screenshot: after using the header links (Progress, Problems, Brain) a blue line
+was drawn at the top and bottom edge of the page content, "some issue with accessibility".
+
+**Cause:** the global rule `:focus-visible { outline: 2px solid var(--accent) }` also applies to `<main tabindex="-1">`,
+which `focusMain()` focuses after every view switch (added for the Brain scroll fix). When nothing was focused before
+(Safari does not focus a link on a mouse click), the browser treats that script focus as keyboard focus and draws the
+ring round all of `main`. I reproduced it in my own browser (Chromium) with a hash change on a freshly loaded page: the
+snapshot showed `main` active and the screenshot had the same blue line under the tab bar.
+
+**Fix:** `main:focus, main:focus-visible { outline: none; }` in `styles.css`. `main` is not a control and is not in the
+tab order, so it gets no ring; focus still lands on it, and every control keeps the global ring. The new test in
+`a11y.test.mjs` failed first (missing rule), then passed. Same reproduction afterwards: `main` still active, no blue
+line. Accessibility scan 100/100 with 0 violations (same 4 warnings as before); keyboard audit on a fresh load: skip link
+at step 1 and activated, 0 focus-visibility issues, no trap. Non-socket UI suite: 236 of 236.
+
+**Not verified:** Safari itself (I only have Chromium). Pending the user's check in Safari.

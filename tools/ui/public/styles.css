@@ -50,6 +50,7 @@ ul, ol { margin: 0; padding-left: 1.1rem; }
 time { font-variant-numeric: tabular-nums; }
 pre { margin: 0.5rem 0 0; white-space: pre-wrap; font-size: 0.85rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main:focus, main:focus-visible { outline: none; }
 
 .muted { color: var(--muted); }
 .flag { font-weight: 600; }
