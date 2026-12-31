@@ -39,5 +39,11 @@ implementation (4/5), weakest constraint / overflow analysis (2/5). Details in `
   in `tools/sync/test/inflight.test.mjs` (4, red before the fix, green after; they use an in-process
   client). The stale files were moved to a backup and the submission re-fetched: now Accepted, 10, 66/66.
   The user then ran the full sync suite: 67 tests, 67 pass, 0 fail. Committed.
+- Backfill edge case fixed: a pending entry kept only `{id, titleSlug}`, and backfill never meets that id
+  again on later pages. So a submission in flight during backfill could be saved as final from `statusCode`
+  16, and one whose detail was merely late lost its verdict and timestamp. Fix in `tools/sync/ingest.mjs`:
+  a pending entry keeps the list fields it was seen with, so an empty verdict stays pending (the first
+  `watch` poll records it) and a known verdict survives the retry. 3 new tests in `inflight.test.mjs` (red
+  before, green after); one assertion in `watch.test.mjs` updated to the new pending shape.
 
 **Pending on the user:** nothing for this fix.

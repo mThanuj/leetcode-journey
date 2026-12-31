@@ -55,7 +55,7 @@ test('a pending submission is kept and emitted only once it is final', async () 
     const client = clientFor(fake);
 
     assert.deepEqual(await runWatchOnce({ client, dataDir: data, sleep: noSleep }), []);
-    assert.deepEqual(readState(data).pending, [{ id: '3', titleSlug: 'two-sum' }]);
+    assert.deepEqual(readState(data).pending, [{ ...listItem('3'), lang: null }]);
     assert.doesNotMatch(events(data), /SUBMISSION/);
 
     const saved = await runWatchOnce({ client, dataDir: data, sleep: noSleep });

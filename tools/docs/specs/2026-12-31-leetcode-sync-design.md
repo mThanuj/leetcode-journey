@@ -75,8 +75,10 @@ command-line arguments, and never writes them to logs. Requests carry a generic 
   the newest page of the list and fetches details for ids that have no file yet. Emits one
   `SUBMISSION` event per new final-state submission. A submission is pending while the list
   shows no verdict text (live 2026-12-31: numeric `statusCode` 16, null runtime and memory, empty
-  verdict) or `submissionDetails` has no numeric `statusCode`. A pending submission is retried
-  on the next poll, and the fresh list entry supplies its verdict when it is final.
+  verdict) or `submissionDetails` has no numeric `statusCode`. A pending submission keeps the list
+  fields it was seen with and is retried on the next poll; a fresh list entry, when there is one, supplies
+  its verdict. Backfill walks older pages only, so an entry it saw without a verdict stays pending and the
+  first `watch` poll records it.
 
 **Problem metadata.** On first sight of a slug, fetches the question and saves
 `data/problems/<slug>.json`: `frontendId`, `title`, `difficulty`, `topicTags[{name,slug}]`,
