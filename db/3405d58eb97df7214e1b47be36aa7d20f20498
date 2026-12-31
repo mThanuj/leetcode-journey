@@ -1,0 +1,26 @@
+tools/ui/public/page.mjs
+  h_2d5efb96d9194b 2,15,25
+tools/ui/public/render-brain.mjs
+  h_2d5efb96d9194b 1-126
+tools/ui/public/render.mjs
+  h_2d5efb96d9194b 142
+tools/ui/public/route.mjs
+  h_2d5efb96d9194b 13,20-21
+tools/ui/test/page-brain.test.mjs
+  h_2d5efb96d9194b 1-36
+tools/ui/test/render-brain.test.mjs
+  h_2d5efb96d9194b 1-155
+tools/ui/test/route-brain.test.mjs
+  h_2d5efb96d9194b 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "db3405d58eb97df7214e1b47be36aa7d20f20498",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
