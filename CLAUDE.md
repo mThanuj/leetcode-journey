@@ -77,11 +77,15 @@ Spec: `tools/docs/specs/2026-12-31-leetcode-sync-design.md`. Verified API shapes
   2026-12-31). The server-backed ones need a local listen the sandbox blocks, so ask the user to
   run it in their terminal and paste the `ℹ tests/pass/fail` lines. Never claim they pass unrun.
 - Folder UI (read-only, live, localhost only): the user starts it in a terminal with
-  `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/ui/server.mjs` and opens
+  `/opt/homebrew/bin/node --watch /Users/mullaguri.thanuj/leetcode/tools/ui/server.mjs` and opens
   `http://127.0.0.1:4173/` (`UI_PORT` overrides the port). It has three tabs: Progress, Problems (the problem
   list, and per problem the attempt replay with line diffs and the rendered `NOTES.md`) and Brain (the pattern graph,
-  pattern notes and prerequisite edges). After changing anything
-  under `tools/ui/lib/`, the user restarts the server, because those modules load once at start. It reads
+  pattern notes and prerequisite edges). Hot reload: with `--watch`, Node restarts the server by itself when
+  `server.mjs`, anything under `tools/ui/lib/` or the `tools/sync/` modules it imports change (a syntax error
+  makes it wait and recover once fixed), and the open page reloads itself after the restart (the SSE hello carries a
+  boot id) and on any edit under `tools/ui/public/` (a `reload` event). Without `--watch` the page still reloads
+  for `public/` edits, but changes under `lib/` need a manual restart, because those modules load once at start.
+  Do not use `--watch-path`: it replaces the import-graph watching. It reads
   `progress.json` at the repo root, which holds the same levels, evidence, misconceptions and review queue as
   `skill-map.md` in the shape given in
   `tools/docs/specs/2026-12-31-folder-ui-design.md`. Whenever state is saved, write `progress.json` too.

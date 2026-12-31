@@ -14,7 +14,7 @@ export function createServer({
   journeyRoot,
   publicDir = join(HERE, 'public'),
   now = Date.now,
-  stream = createStream({ journeyRoot }),
+  stream = createStream({ journeyRoot, publicDir }),
 }) {
   const handle = createHandler({ journeyRoot, publicDir, now });
   const server = http.createServer((req, res) => {

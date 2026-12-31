@@ -1,3 +1,4 @@
+import { nextAction } from './live.mjs';
 import { pageTitle, renderPage } from './page.mjs';
 import { statusSummary } from './render.mjs';
 import { pickAttempt } from './render-problems.mjs';
@@ -10,6 +11,7 @@ let route = parseRoute(location.hash) ?? { view: 'progress' };
 let live = false;
 let settled = false; // stays false until the stream has opened or failed once, so the first paint is not announced twice
 let announced = '';
+let boot = null; // the server process id from the first hello; a different one later means the server restarted
 
 function announce() {
   if (!settled) return;
@@ -62,11 +64,16 @@ function connect() {
     load();
   };
   source.onmessage = (event) => {
+    let message;
     try {
-      if (JSON.parse(event.data).type === 'changed') load();
+      message = JSON.parse(event.data);
     } catch {
-      // ignore a malformed message
+      return; // ignore a malformed message
     }
+    const next = nextAction(message, boot);
+    boot = next.boot;
+    if (next.action === 'reload') location.reload();
+    else if (next.action === 'load') load();
   };
   source.onerror = () => {
     live = false;

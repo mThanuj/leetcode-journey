@@ -192,3 +192,28 @@ user's run.
 included) plus the 77 sync tests, so it covers both suites.
 
 **Pending on the user:** whether to merge `folder-ui-stage-3` into `main`.
+
+## 2026-12-31 (tooling): hot reload for the folder UI
+
+**Asked for** by the user: the UI server should be hot reloadable. Design approved in chat (launch with `--watch`;
+the other options offered were a server that relaunches itself under `--watch`, or a different design).
+
+**Checked first, in a scratch directory:** `node --watch main.mjs` restarts when a module the entry point imports
+changes and does not restart for a file in a `public/` folder; on a syntax error it prints the error, waits, and
+restarts by itself once the file is fixed; `--watch-path` replaces the import-graph watching (a `lib/` edit did not
+restart it), so it is not used.
+
+**Built:** `lib/stream.mjs` gained a per-process boot id in the `hello` event, an optional `publicDir` whose changes
+send one debounced `{"type":"reload"}` event, and a public `reload()`; `server.mjs` passes its `publicDir` to the
+stream; `public/live.mjs` holds the pure `nextAction(message, boot)` the page uses (`reload` / `load` / `none`);
+`public/app.mjs` calls it, and a different boot id after a reconnect reloads the page. Start command is now
+`/opt/homebrew/bin/node --watch /Users/mullaguri.thanuj/leetcode/tools/ui/server.mjs`; `CLAUDE.md` says so.
+
+**Verified here:** the new tests failed first (module missing, no `boot`, no `reload`), then passed. 185 of 185
+non-socket UI tests pass (173 before, plus 12: 4 in `stream.test.mjs`, 7 in `live.test.mjs`, 1 in
+`server-reload.test.mjs`, which builds the server without listening and checks the `publicDir` wiring). My first
+run of the full suite printed no summary, because the shell did not split the file list into arguments; I noticed
+the missing summary and reran it with `xargs`.
+
+**Not verified:** a real restart under `--watch` with the port rebinding, and the page reloading in a browser. The
+sandbox blocks listening, so both need the user's terminal. `server.test.mjs` also needs the user's run.

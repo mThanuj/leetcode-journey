@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
+import { join } from 'node:path';
 import { areaFor, createStream } from '../lib/stream.mjs';
 import { makeJourney } from './support/journey-fixture.mjs';
 
@@ -109,4 +110,83 @@ test('close() ends the clients and a closed client is dropped', async () => {
   assert.match(kept.text, /"area":"journey"/);
   stream.close();
   assert.equal(kept.ended, true);
+});
+
+const hello = (res) => JSON.parse(res.text.match(/data: (\{"type":"hello"[^\n]*\})/)[1]);
+
+async function until(check, ms = 3000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    if (check()) return true;
+    await sleep(25);
+  }
+  return check();
+}
+
+test('the hello event carries a boot id that is the same for every client of one stream and differs between streams', () => {
+  const { root } = makeJourney();
+  const first = createStream({ journeyRoot: root });
+  const second = createStream({ journeyRoot: root });
+  try {
+    const a = new FakeRes();
+    const b = new FakeRes();
+    const c = new FakeRes();
+    first.add(a);
+    first.add(b);
+    second.add(c);
+    assert.equal(typeof hello(a).boot, 'string');
+    assert.ok(hello(a).boot.length > 0);
+    assert.equal(hello(a).boot, hello(b).boot);
+    assert.notEqual(hello(a).boot, hello(c).boot);
+  } finally {
+    first.close();
+    second.close();
+  }
+});
+
+test('a change inside publicDir sends one debounced reload event to every client', async () => {
+  const { root, put } = makeJourney();
+  put('public/styles.css', 'a {}');
+  const stream = createStream({ journeyRoot: root, publicDir: join(root, 'public'), debounceMs: 40 });
+  try {
+    const a = new FakeRes();
+    const b = new FakeRes();
+    stream.add(a);
+    stream.add(b);
+    put('public/styles.css', 'a { color: red }');
+    put('public/app.mjs', 'export {};');
+    put('public/styles.css', 'a { color: blue }');
+    assert.ok(await until(() => a.text.includes('"type":"reload"') && b.text.includes('"type":"reload"')), 'reload reached both clients');
+    await sleep(200);
+    for (const res of [a, b]) assert.equal(res.text.split('"type":"reload"').length - 1, 1);
+  } finally {
+    stream.close();
+  }
+});
+
+test('without publicDir a file change under public/ sends no reload', async () => {
+  const { root, put } = makeJourney();
+  put('public/styles.css', 'a {}');
+  const stream = createStream({ journeyRoot: root, debounceMs: 20 });
+  try {
+    const res = new FakeRes();
+    stream.add(res);
+    put('public/styles.css', 'a { color: red }');
+    await sleep(300);
+    assert.doesNotMatch(res.text, /"type":"reload"/);
+  } finally {
+    stream.close();
+  }
+});
+
+test('a missing publicDir does not stop the stream from starting', () => {
+  const { root } = makeJourney();
+  const stream = createStream({ journeyRoot: root, publicDir: join(root, 'does-not-exist') });
+  try {
+    const res = new FakeRes();
+    stream.add(res);
+    assert.match(res.text, /"type":"hello"/);
+  } finally {
+    stream.close();
+  }
 });
