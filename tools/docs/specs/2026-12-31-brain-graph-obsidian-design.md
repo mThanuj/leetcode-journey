@@ -49,10 +49,10 @@ All under `tools/ui/public/` unless noted. Pure modules import in Node and in th
 
 | Module | Kind | Responsibility |
 | --- | --- | --- |
-| `graph-math.mjs` | pure | `radiusOf(type, degree)`, `degrees(model)`, `neighbours(model, id)`, `clampZoom(k)`, `zoomAt(view, factor, cx, cy)`, `panIntoView(view, point, size, margin)`, `fitView(positions, size)`, `toScreen(view, p)`, `toWorld(view, p)` |
+| `graph-math.mjs` | pure | `radiusOf(type, degree)`, `degrees(model)`, `neighbours(model, id)`, `clampZoom(k)`, `zoomAt(view, factor, cx, cy)`, `panIntoView(view, point, size, margin)`, `fitView(points, size)`, `toScreen(view, p)`, `toWorld(view, p)`, `linksOf(model)`, `edgeEnds(a, b, ra, rb)` (where a link starts and ends so it stops at the dots' edges) |
 | `force-layout.mjs` | pure | `createLayout(model, { previous, seed })` returns `{ positions, step(), settle(maxTicks), pin(id, x, y), release(id), reheat(alpha), isSettled() }`. Deterministic: seeded generator, nodes processed in sorted-id order |
 | `render-brain.mjs` | pure strings | `renderGraph(model, selected, solved, graph)` where `graph = { positions, view, size }` is optional; without it the renderer settles a throwaway layout so tests and first paint work. `renderBrainView` and `renderBrainPage` take the same optional `graph` and pass it down; `page.mjs` passes `state.graph` |
-| `graph-view.mjs` | DOM | owns the graph state across redraws, the animation loop, and the pointer, wheel, focus and button handling through delegation on `#app` |
+| `graph-view.mjs` | DOM | `createGraphState`, `signatureOf`, `prepareGraph(state, brain, { reduceMotion })` (pure, runs in Node), then `attachGraph(state, root)` and `resumeGraph(state, root)` (DOM): the animation loop, and pointer, wheel, focus and button handling through delegation on `#app` |
 | `app.mjs` | DOM | calls `prepareGraph(state)` before `draw()` and `resumeGraph()` after it |
 
 Layout details (fixed so the plan has no open numbers): link rest length 70 (tag) and 110 (prerequisite), spring
@@ -71,7 +71,7 @@ positioned from that, not scaled by a group transform, which is why text and dot
 unit at `k = 1` is one pixel.
 
 Markup per node (an `<a>` inside the SVG): `data-id`, `data-near` (space-separated neighbour ids), `href`,
-`aria-label` containing the drawn text, `aria-current="true"` for the selected pattern, a transparent hit circle of
+`aria-label` containing the drawn text (a problem reads `✔ 2848 Points That Intersect With Cars, solved`, so the name contains both the short and the full label), `aria-current="true"` for the selected pattern, a transparent hit circle of
 radius 22 (a 44 px target), the dot, and the label. The label holds the short text and, for problems, a second span
 `label-full` that is hidden (`display: none`) until hover or focus. There is no `<title>` child. Links carry
 `data-a` and `data-b`.
@@ -103,6 +103,8 @@ Written before the code, run here with `node --test` (no sockets needed):
   `✔`; hit circles have radius 22; `data-near` matches the model; drafts are dashed and approved edges solid with an
   arrow; the selected pattern has `aria-current`; no `<title>` child; the three buttons exist with visible text; the
   full-title span exists only inside `label-full`; escaping of names and titles; the empty and error states.
+- `graph-view.test.mjs` (pure part): `signatureOf` ignores order and notices a new node, link or draft flag; `prepareGraph` returns positions for every node, keeps the same layout across redraws, starts a new layout from the old positions when a problem is added, and keeps fitting the view until the user has moved it.
+- `graph-view-dom.test.mjs`: the interaction layer against a small fake DOM and fake animation frames (no browser): the spotlight on pointer and on focus, click versus drag (a dragged dot follows the pointer and its click is swallowed), background pan, wheel and pinch zoom around the pointer, the three buttons, `dragstart` blocked, the animation running to rest, and a settled layout scheduling nothing. Five deliberate breakages of the code were each caught.
 - `a11y.test.mjs` (extended): graph font sizes at least 12 px; tool buttons at least 44 px high; a
   `prefers-reduced-motion` block exists; the dimming rules exist for `.has-focus`.
 
@@ -115,11 +117,13 @@ server, which already serves `public/` changes live:
 - a live update (a `brain/` change) keeps zoom and positions.
 - `scan_page` on `#/brain` and `#/brain/array`; keyboard audit (every dot reachable, focus visible, no trap).
 
-Not drivable by any available tool, so left to the user to try by hand: wheel and trackpad-pinch zoom, and
-`prefers-reduced-motion` (covered by the CSS test and by the pure `settle` test only).
+Not drivable in a real browser by any available tool, so left to the user to try by hand: wheel and trackpad-pinch zoom,
+and `prefers-reduced-motion`. The wheel handler is covered by the fake-DOM tests, and reduced motion by the CSS test and
+the pure `settle` test.
 
 ## Limits and risks
 
+- Pre-existing and out of scope: every live redraw replaces the page HTML, so keyboard focus on any element, including a graph dot, is lost when a redraw happens. The page does this on all tabs today.
 - Repulsion is O(n squared) per tick. That is fine to a few hundred nodes; beyond that the plan would add a spatial
   grid. The 300-node test pins the current budget.
 - A plain wheel over the graph zooms instead of scrolling the page (as Obsidian does). Scrolling works with the
@@ -134,9 +138,10 @@ Saving layouts across reloads, search and filters, fading labels by zoom level, 
 ## Files
 
 - Create: `public/graph-math.mjs`, `public/force-layout.mjs`, `public/graph-view.mjs`, and their tests
-  `test/graph-math.test.mjs`, `test/force-layout.test.mjs`.
+  `test/graph-math.test.mjs`, `test/force-layout.test.mjs`, `test/graph-view.test.mjs`, `test/graph-view-dom.test.mjs`.
 - Modify: `public/render-brain.mjs`, `public/app.mjs`, `public/page.mjs` (pass `state.graph` through),
-  `public/styles.css` (replace the `.graph` rules), `test/render-brain.test.mjs`, `test/a11y.test.mjs`.
+  `public/styles.css` (replace the `.graph` rules), `test/render-brain.test.mjs`, `test/a11y.test.mjs`, and
+  (a fix to two flaky file-watcher timing tests found while building this) `test/stream.test.mjs`, `test/server-reload.test.mjs`.
 - Delete: `public/graph-layout.mjs`, `test/graph-layout.test.mjs`.
 - Docs: the Folder UI bullet in `CLAUDE.md`, a note in `2026-12-31-folder-ui-design.md` pointing here, a `JOURNEY.md`
   entry, and the project memory note about the Obsidian-style graph (mark the rework done).
