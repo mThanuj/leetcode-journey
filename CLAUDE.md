@@ -29,20 +29,20 @@ This folder exists only to record the evolution of my LeetCode journey. Nothing 
 
 1. Poller: if `data/state.json` is missing or `backfill.complete` is false, run the backfill first
    with the exact allowlisted command
-   `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/sync/sync.mjs backfill`
+   `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode-journey/tools/sync/sync.mjs backfill`
    (about 1 s per submission; `watch` refuses to start before it finishes). Then, if
    `pgrep -f "tools/sync/sync.mjs watch"` finds nothing, start it in the background
    with the exact allowlisted command
-   `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/sync/sync.mjs watch`.
+   `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode-journey/tools/sync/sync.mjs watch`.
    It runs only while a session is open; its first poll picks up anything submitted since the
    last session (the newest 20 submissions).
-2. Monitor: arm it on `tail -n 0 -F /Users/mullaguri.thanuj/leetcode/data/events.log`
+2. Monitor: arm it on `tail -n 0 -F /Users/mullaguri.thanuj/leetcode-journey/data/events.log`
    (timeout 30 min). Re-arm it every time it expires.
 3. Catch up: list submissions not yet recorded in any `NOTES.md`, and tutor those first:
-   `for f in $(find /Users/mullaguri.thanuj/leetcode/data/submissions -name '*.json' 2>/dev/null); do id=$(basename "$f" .json); grep -rqsF "$id" --include=NOTES.md /Users/mullaguri.thanuj/leetcode || echo "unprocessed: $id"; done`
+   `for f in $(find /Users/mullaguri.thanuj/leetcode-journey/data/submissions -name '*.json' 2>/dev/null); do id=$(basename "$f" .json); grep -rqsF "$id" --include=NOTES.md /Users/mullaguri.thanuj/leetcode-journey || echo "unprocessed: $id"; done`
    A submission counts as processed once its id is in that problem's `NOTES.md` timeline.
 4. Health: run
-   `node -e "const s=JSON.parse(require('fs').readFileSync('/Users/mullaguri.thanuj/leetcode/data/state.json','utf8')); const age=s.lastPollAt?Math.round((Date.now()-Date.parse(s.lastPollAt))/1000):null; console.log('status='+s.status,'lastPollAgeSec='+age,'lastError='+(s.lastError?s.lastError.kind:'none'))"`.
+   `node -e "const s=JSON.parse(require('fs').readFileSync('/Users/mullaguri.thanuj/leetcode-journey/data/state.json','utf8')); const age=s.lastPollAt?Math.round((Date.now()-Date.parse(s.lastPollAt))/1000):null; console.log('status='+s.status,'lastPollAgeSec='+age,'lastError='+(s.lastError?s.lastError.kind:'none'))"`.
    Report to the user before tutoring if `status` is not `ok`, `lastError` is not `none`, or
    `lastPollAgeSec` is over 300 (a poll runs every ~45 s). A network outage shows up here as
    `lastError=network`: the poller retries silently (90 s, doubling to 15 min) and prints
@@ -71,13 +71,13 @@ Spec: `tools/docs/specs/2026-12-31-leetcode-sync-design.md`. Verified API shapes
 - New problems: create `<topic>/<difficulty>/<NNNN>-<slug>/NOTES.md` on first analysis. Synced
   problems get no `Solution.java` stub; the stub flow above is only for problems solved locally.
 - The user allowlisted `sync.mjs smoke|backfill|watch` as exact commands. Run them exactly as
-  `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/sync/sync.mjs <mode>`, with no
+  `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode-journey/tools/sync/sync.mjs <mode>`, with no
   extra pipes or flags, or they run in the no-network sandbox and appear to hang.
-- Tests: `node --test "/Users/mullaguri.thanuj/leetcode/tools/sync/test/*.test.mjs"` (77 tests after the Brain stage; 76 on
+- Tests: `node --test "/Users/mullaguri.thanuj/leetcode-journey/tools/sync/test/*.test.mjs"` (77 tests after the Brain stage; 76 on
   2026-12-31). The server-backed ones need a local listen the sandbox blocks, so ask the user to
   run it in their terminal and paste the `ℹ tests/pass/fail` lines. Never claim they pass unrun.
 - Folder UI (read-only, live, localhost only): the user starts it in a terminal with
-  `/opt/homebrew/bin/node --watch /Users/mullaguri.thanuj/leetcode/tools/ui/server.mjs` and opens
+  `/opt/homebrew/bin/node --watch /Users/mullaguri.thanuj/leetcode-journey/tools/ui/server.mjs` and opens
   `http://127.0.0.1:4173/` (`UI_PORT` overrides the port). It has three tabs: Progress, Problems (the problem
   list, and per problem the attempt replay with line diffs and the rendered `NOTES.md`) and Brain (the pattern graph,
   pattern notes and prerequisite edges). Hot reload: with `--watch`, Node restarts the server by itself when
@@ -89,14 +89,14 @@ Spec: `tools/docs/specs/2026-12-31-leetcode-sync-design.md`. Verified API shapes
   `progress.json` at the repo root, which holds the same levels, evidence, misconceptions and review queue as
   `skill-map.md` in the shape given in
   `tools/docs/specs/2026-12-31-folder-ui-design.md`. Whenever state is saved, write `progress.json` too.
-  Tests: `node --test "/Users/mullaguri.thanuj/leetcode/tools/ui/test/*.test.mjs"`; `server.test.mjs` opens a
+  Tests: `node --test "/Users/mullaguri.thanuj/leetcode-journey/tools/ui/test/*.test.mjs"`; `server.test.mjs` opens a
   port, which the sandbox blocks, so ask the user to run it and paste the `ℹ tests/pass/fail` lines.
 - Git: local repo, no remote. `data/` is git-ignored on purpose (it holds the user's code and
   submission history), so git does not back it up. At the end of each session, after updating
   `JOURNEY.md`, `skill-map.md`, `progress.json` and `NOTES.md`, rebuild the second brain (the watcher already does it when
   it syncs a problem for the first time, but it runs only while a session is open and `backfill` does not
   trigger it, so do it here as well; it is idempotent) with
-  `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/sync/brain/build-brain.mjs` (no network;
+  `/opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode-journey/tools/sync/brain/build-brain.mjs` (no network;
   writes only `brain/`, and never overwrites hand-written sections or `prerequisites.md`). Then commit
   those changes locally, `brain/` included, so git records the journey. Never commit anything under
   `data/` or the credentials file.
@@ -113,7 +113,7 @@ One step per message, with a Done / Not done check after each. Cookie values nev
    `https://leetcode.com`, copy `LEETCODE_SESSION` and `csrftoken` into a plain-text editor as two
    lines `LEETCODE_SESSION=<value>` and `csrftoken=<value>`, then copy both lines.
 2. User, in their terminal:
-   `pbpaste | /opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode/tools/sync/write-credentials.mjs`
+   `pbpaste | /opt/homebrew/bin/node /Users/mullaguri.thanuj/leetcode-journey/tools/sync/write-credentials.mjs`
    (expect `credentials written (values not shown)`), then copy something harmless.
 3. Claude checks the file mode is 600 and parses, printing no values, then runs `smoke`, then
    restarts `watch`.
