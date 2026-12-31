@@ -37,7 +37,7 @@ body {
 }
 
 h1 { margin: 0; font-size: 1.25rem; }
-h2 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+h2 { margin: 0 0 0.75rem; font-size: 1.05rem; scroll-margin-top: 4.5rem; }
 h3 { margin: 0; font-size: 1rem; }
 ul, ol { margin: 0; padding-left: 1.1rem; }
 time { font-variant-numeric: tabular-nums; }
@@ -46,6 +46,22 @@ pre { margin: 0.5rem 0 0; white-space: pre-wrap; font-size: 0.85rem; }
 
 .muted { color: var(--muted); }
 .flag { font-weight: 600; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+nav[aria-label="Sections"] { padding: 0.5rem 1.25rem 0; }
+nav[aria-label="Sections"] ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; }
+nav[aria-label="Sections"] a { color: var(--text); text-decoration: underline; }
 
 .skip-link {
   position: absolute;

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderOverview } from '../public/render.mjs';
+import { renderOverview, statusSummary } from '../public/render.mjs';
 
 const PUBLIC = new URL('../public/', import.meta.url);
 const css = readFileSync(new URL('styles.css', PUBLIC), 'utf8');
@@ -77,4 +77,54 @@ test('the skip link is the first focusable element, points at main, and shows on
 
 test('a visitor with JavaScript disabled is told that JavaScript is required', () => {
   assert.match(indexHtml, /<noscript>[^]*JavaScript[^]*<\/noscript>/);
+});
+
+const STATUS_OK = { ok: true, status: 'ok', backfillComplete: true, lastPollAt: 'x', lastPollAgeSec: 31, lastErrorKind: null, pending: 0 };
+const NO_ALERTS = { ok: true, alerts: [] };
+const FULL = {
+  generatedAt: '2026-12-31T12:00:00.000Z',
+  today: '2026-12-31',
+  status: STATUS_OK,
+  alerts: NO_ALERTS,
+  progress: { ok: true, progress: { topics: [], reviewQueue: [] } },
+  journey: { ok: true, entries: [] },
+  recent: { ok: true, items: [] },
+};
+
+test('one labelled nav landmark links to every section, and every link target exists', () => {
+  const html = renderOverview(FULL);
+  assert.equal(html.split('<nav').length - 1, 1);
+  const nav = html.match(/<nav aria-label="Sections">([^]*?)<\/nav>/);
+  assert.ok(nav, 'no <nav aria-label="Sections">');
+  const hrefs = [...nav[1].matchAll(/<a href="#([a-z-]+)">/g)].map((m) => m[1]);
+  assert.deepEqual(hrefs, ['h-progress', 'h-review', 'h-recent', 'h-journey']);
+  for (const id of hrefs) assert.ok(html.includes(`id="${id}"`), `no element with id ${id}`);
+  assert.ok(html.indexOf('</header>') < html.indexOf('<nav'));
+  assert.ok(html.indexOf('</nav>') < html.indexOf('<main'));
+});
+
+test('the visible status strip is not a live region; one fixed region in index.html announces it', () => {
+  const html = renderOverview(FULL);
+  assert.doesNotMatch(html, /role="status"|aria-live/);
+  const announcer = indexHtml.match(/<div id="status-announce"([^>]*)><\/div>/);
+  assert.ok(announcer, 'no #status-announce element');
+  for (const attr of ['role="status"', 'aria-live="polite"', 'aria-atomic="true"', 'class="sr-only"']) {
+    assert.ok(announcer[1].includes(attr), `missing ${attr}`);
+  }
+  assert.ok(indexHtml.indexOf('id="status-announce"') < indexHtml.indexOf('id="app"'));
+  assert.match(css, /\.sr-only\s*\{/);
+});
+
+test('the announcement ignores the poll age but changes when the situation does', () => {
+  const calm = (patch, alerts = NO_ALERTS, live = true) => statusSummary({ ...STATUS_OK, ...patch }, alerts, live).announce;
+  assert.equal(calm({ lastPollAgeSec: 31 }), calm({ lastPollAgeSec: 120 }));
+  assert.equal(calm({ lastPollAgeSec: 31 }), 'sync ok · 0 pending');
+  assert.equal(calm({ lastPollAgeSec: 400 }), 'sync ok · the poller may be stopped · 0 pending');
+  assert.equal(calm({ lastPollAgeSec: 700 }), calm({ lastPollAgeSec: 400 }));
+  assert.equal(calm({ lastPollAgeSec: null }), 'sync ok · no poll yet · 0 pending');
+  assert.equal(calm({ pending: 2 }), 'sync ok · 2 pending');
+  assert.equal(calm({ lastErrorKind: 'network' }), 'sync ok · 0 pending · last error: network');
+  assert.equal(calm({}, { ok: true, alerts: [{ at: 'a', type: 'BRAIN_ERROR', detail: 'd' }] }), 'sync ok · 0 pending · 1 alert');
+  assert.equal(calm({}, NO_ALERTS, false), 'sync ok · 0 pending · live updates paused');
+  assert.match(statusSummary({ ok: false, reason: 'file not found' }, NO_ALERTS, true).announce, /file not found/);
 });

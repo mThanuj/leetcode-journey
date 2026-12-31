@@ -52,7 +52,7 @@ test('escapeHtml escapes the five special characters and treats null as empty', 
 
 test('statusSummary: a healthy poller is ok', () => {
   assert.deepEqual(statusSummary(STATUS_OK, NO_ALERTS, true), {
-    tone: 'ok', symbol: '●', text: 'sync ok · last poll 31 s ago · 0 pending',
+    tone: 'ok', symbol: '●', text: 'sync ok · last poll 31 s ago · 0 pending', announce: 'sync ok · 0 pending',
   });
 });
 

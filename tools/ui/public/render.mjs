@@ -11,35 +11,47 @@ const panelError = (name, reason) => `<p class="panel-error">Couldn't read ${e(n
 
 export function statusSummary(status, alerts, live) {
   if (!status || !status.ok) {
-    return { tone: 'bad', symbol: '✖', text: `sync status unavailable: ${status?.reason ?? 'no data'}` };
+    const text = `sync status unavailable: ${status?.reason ?? 'no data'}`;
+    return { tone: 'bad', symbol: '✖', text, announce: text };
   }
   let tone = status.status === 'ok' ? 'ok' : 'bad';
   const warn = () => {
     if (tone === 'ok') tone = 'warn';
   };
   const age = status.lastPollAgeSec;
+  // `parts` is what the strip shows. `calm` is what a screen reader hears: the same facts without the poll age,
+  // which changes every few seconds and would otherwise be re-announced on every refresh.
   const parts = [`sync ${status.status}`];
+  const calm = [`sync ${status.status}`];
   if (age === null) {
     parts.push('no poll yet');
+    calm.push('no poll yet');
     warn();
   } else if (age > 300) {
     parts.push(`last poll ${age} s ago, the poller may be stopped`);
+    calm.push('the poller may be stopped');
     warn();
   } else {
     parts.push(`last poll ${age} s ago`);
   }
   parts.push(`${status.pending} pending`);
+  calm.push(`${status.pending} pending`);
   if (status.lastErrorKind) {
     parts.push(`last error: ${status.lastErrorKind}`);
+    calm.push(`last error: ${status.lastErrorKind}`);
     warn();
   }
-  if (alerts && alerts.ok && alerts.alerts.length > 0) warn();
+  if (alerts && alerts.ok && alerts.alerts.length > 0) {
+    calm.push(`${alerts.alerts.length} alert${alerts.alerts.length === 1 ? '' : 's'}`);
+    warn();
+  }
   if (!live) {
     parts.push('live updates paused');
+    calm.push('live updates paused');
     warn();
   }
   const symbol = tone === 'ok' ? '●' : tone === 'warn' ? '▲' : '✖';
-  return { tone, symbol, text: parts.join(' · ') };
+  return { tone, symbol, text: parts.join(' · '), announce: calm.join(' · ') };
 }
 
 export function renderStatusStrip(overview, live) {
@@ -48,7 +60,14 @@ export function renderStatusStrip(overview, live) {
   const list = alerts.length
     ? `<ul class="alerts">${alerts.map((a) => `<li><strong>${e(a.type)}</strong> <time>${e(a.at)}</time> ${e(a.detail)}</li>`).join('')}</ul>`
     : '';
-  return `<header class="strip strip-${s.tone}"><p role="status"><span aria-hidden="true">${s.symbol}</span> ${e(s.text)}</p>${list}</header>`;
+  return `<header class="strip strip-${s.tone}"><p><span aria-hidden="true">${s.symbol}</span> ${e(s.text)}</p>${list}</header>`;
+}
+
+const SECTIONS = [['h-progress', 'Progress'], ['h-review', 'Review queue'], ['h-recent', 'Recent submissions'], ['h-journey', 'Journey']];
+
+function renderSectionNav() {
+  const links = SECTIONS.map(([id, name]) => `<li><a href="#${id}">${e(name)}</a></li>`).join('');
+  return `<nav aria-label="Sections"><ul>${links}</ul></nav>`;
 }
 
 function renderBar(level, target) {
@@ -124,6 +143,7 @@ export function renderOverview(overview, { live = true } = {}) {
   if (!overview) return `${mainOpen}<p class="panel-error">Could not reach the server. Is it still running?</p></main>`;
   return [
     renderStatusStrip(overview, live),
+    renderSectionNav(),
     mainOpen,
     `<section class="panel wide" aria-labelledby="h-progress"><h2 id="h-progress">Progress</h2>${renderProgress(overview.progress)}</section>`,
     `<section class="panel" aria-labelledby="h-review"><h2 id="h-review">Review queue</h2>${renderReviewQueue(overview.progress, overview.today)}</section>`,

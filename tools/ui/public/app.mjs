@@ -1,11 +1,23 @@
-import { renderOverview } from './render.mjs';
+import { renderOverview, statusSummary } from './render.mjs';
 
 const root = document.getElementById('app');
+const announcer = document.getElementById('status-announce');
 let overview = null;
 let live = false;
+let settled = false; // stays false until the stream has opened or failed once, so the first paint is not announced twice
+let announced = '';
+
+function announce() {
+  if (!settled) return;
+  const text = overview ? statusSummary(overview.status, overview.alerts, live).announce : 'could not reach the server';
+  if (text === announced) return;
+  announced = text;
+  announcer.textContent = text;
+}
 
 function draw() {
   root.innerHTML = renderOverview(overview, { live });
+  announce();
 }
 
 async function load() {
@@ -22,6 +34,7 @@ function connect() {
   const source = new EventSource('/api/stream');
   source.onopen = () => {
     live = true;
+    settled = true;
     load();
   };
   source.onmessage = (event) => {
@@ -33,6 +46,7 @@ function connect() {
   };
   source.onerror = () => {
     live = false;
+    settled = true;
     draw();
   };
 }
