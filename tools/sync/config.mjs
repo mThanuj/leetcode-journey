@@ -7,7 +7,7 @@ export class ConfigError extends Error {}
 export function defaultPaths(env = process.env, home = homedir()) {
   return {
     credentialsPath: env.LEETCODE_JOURNEY_CREDENTIALS || join(home, '.config', 'leetcode-journey', 'credentials.env'),
-    journeyRoot: env.LEETCODE_JOURNEY_ROOT || join(home, 'leetcode'),
+    journeyRoot: env.LEETCODE_JOURNEY_ROOT || join(home, 'leetcode-journey'),
     baseUrl: env.LEETCODE_BASE_URL || 'https://leetcode.com',
   };
 }

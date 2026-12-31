@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chmodSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ConfigError, loadConfig, parseCredentials, readCredentials } from '../config.mjs';
+import { ConfigError, defaultPaths, loadConfig, parseCredentials, readCredentials } from '../config.mjs';
 
 function credFile(content, mode) {
   const p = join(mkdtempSync(join(tmpdir(), 'lcj-cfg-')), 'credentials.env');
@@ -44,4 +44,9 @@ test('loadConfig honours env overrides', () => {
   assert.equal(cfg.dataDir, '/tmp/jr/data');
   assert.equal(cfg.baseUrl, 'http://127.0.0.1:9');
   assert.equal(cfg.cookies.CSRFTOKEN, 'csrf-B');
+});
+
+test('the default journey root is ~/leetcode-journey when LEETCODE_JOURNEY_ROOT is not set', () => {
+  assert.equal(defaultPaths({}, '/home/tester').journeyRoot, '/home/tester/leetcode-journey');
+  assert.equal(defaultPaths({ LEETCODE_JOURNEY_ROOT: '/tmp/elsewhere' }, '/home/tester').journeyRoot, '/tmp/elsewhere');
 });
