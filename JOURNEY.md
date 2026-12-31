@@ -106,9 +106,14 @@ misconceptions and review queue in machine-readable form. Spec: `tools/docs/spec
 Plan: `tools/docs/plans/2026-12-31-folder-ui-stage-1.md`. Stages 2 (Problems replay) and 3 (Brain explorer) are
 planned in the spec and not built.
 
-**Verified here:** 52 of 55 UI tests pass in the sandbox. The 3 socket tests (`server.test.mjs`) hit
-`listen EPERM` and are unrun. The real folder renders through the page code with no panel errors. Not yet
-checked: the page in a browser, and an accessibility scan.
+**Verified here:** 58 of 61 UI tests pass in the sandbox. The 3 socket tests (`server.test.mjs`) hit
+`listen EPERM` and are unrun. The real folder renders through the page code with no panel errors. The page was
+loaded in a browser against the user's running server: every request returned 200 (only `/favicon.ico` 404s),
+and one layout bug (the badge column made the level bars misalign) was fixed. An accessibility scan scored 95/100
+(1 serious, 10 moderate); after adding an h1, a skip link, a `<noscript>` message and darker muted text it scored
+97/100 (0 serious, 2 moderate). The keyboard audit found no focus trap and a visible focus indicator on all four
+toggles. Left open for the user to decide: a `<nav>` landmark, and whether the status strip's live region should
+announce every refresh.
 
 **A mistake worth keeping:** a scripted spec edit used `String.replace` with a replacement containing a dollar
 sign and a backtick, which JavaScript expands to "the text before the match". It pasted the spec's opening
@@ -117,4 +122,4 @@ It surfaced when the next edit found an anchor twice. Fixed in 17f222a after con
 byte-identical to the real opening. Edit scripts now slice strings instead of calling `replace`, and I check a
 diff by reading it.
 
-**Pending on the user:** run `server.test.mjs` and look at the page (commands in `CLAUDE.md`).
+**Pending on the user:** run `server.test.mjs` (commands in `CLAUDE.md`).

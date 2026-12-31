@@ -120,10 +120,11 @@ export function renderRecent(recent) {
 }
 
 export function renderOverview(overview, { live = true } = {}) {
-  if (!overview) return '<p class="panel-error">Could not reach the server. Is it still running?</p>';
+  const mainOpen = '<main id="main" tabindex="-1"><h1>LeetCode journey</h1>';
+  if (!overview) return `${mainOpen}<p class="panel-error">Could not reach the server. Is it still running?</p></main>`;
   return [
     renderStatusStrip(overview, live),
-    '<main>',
+    mainOpen,
     `<section class="panel wide" aria-labelledby="h-progress"><h2 id="h-progress">Progress</h2>${renderProgress(overview.progress)}</section>`,
     `<section class="panel" aria-labelledby="h-review"><h2 id="h-review">Review queue</h2>${renderReviewQueue(overview.progress, overview.today)}</section>`,
     `<section class="panel" aria-labelledby="h-recent"><h2 id="h-recent">Recent submissions</h2>${renderRecent(overview.recent)}</section>`,
