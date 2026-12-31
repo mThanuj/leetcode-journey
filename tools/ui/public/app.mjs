@@ -1,3 +1,4 @@
+import { focusMain } from './focus.mjs';
 import { nextAction } from './live.mjs';
 import { pageTitle, renderPage } from './page.mjs';
 import { statusSummary } from './render.mjs';
@@ -87,7 +88,7 @@ window.addEventListener('hashchange', async () => {
   if (next === null || JSON.stringify(next) === JSON.stringify(route)) return;
   const viewChanged = routeKey(next) !== routeKey(route);
   route = next;
-  if ((await load()) && viewChanged) document.getElementById('main')?.focus();
+  if ((await load()) && viewChanged) focusMain();
 });
 
 // The skip link moves focus itself, so the hash (and with it the current view) is left alone.
