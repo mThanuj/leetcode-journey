@@ -1,0 +1,18 @@
+tools/ui/lib/handler.mjs
+  h_2d5efb96d9194b 5,23-24,29,60-61,73-83
+tools/ui/test/handler-problems.test.mjs
+  h_2d5efb96d9194b 1-56
+tools/ui/test/handler.test.mjs
+  h_2d5efb96d9194b 73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "449701ee3e55f70331612d6e4d51822cd98f58e0",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
