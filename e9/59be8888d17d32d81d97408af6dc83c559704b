@@ -1,0 +1,16 @@
+tools/sync/config.mjs
+  h_2d5efb96d9194b 10
+tools/sync/test/config.test.mjs
+  h_2d5efb96d9194b 6,48-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "e959be8888d17d32d81d97408af6dc83c559704b",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
