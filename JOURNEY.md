@@ -60,3 +60,39 @@ implementation (4/5), weakest constraint / overflow analysis (2/5). Details in `
   full sync suite: 76 tests, 76 pass, 0 fail. Committed.
 
 **Pending on the user:** nothing for this fix.
+
+## 2026-12-31 (second problem): LeetCode 3942, Minimum Operations to Sort a Permutation
+
+**Worked on:** `arrays/medium/3942-minimum-operations-to-sort-a-permutation`. The user asked for #3942 by
+number. I could not recall it and `leetcode.com` blocks plain requests (Cloudflare), so I fetched the
+statement from a mirror (`leetcode.doocs.org`) after the user allowed that domain in the ACC Dashboard, and the
+user confirmed the text against leetcode.com before any tutoring. Then a 38-question Socratic session: what
+the two operations do, why neighbouring pairs never change, circle direction, the two cost formulas, edge
+cases, and the cost at n = 10^5. Coded on leetcode.com (synced).
+
+**Outcome:** 5 submissions in about 6 minutes. Three Wrong Answer (607, 613 and 844 of 1001 tests), then
+Accepted on 2228882265 (1001/1001, 4 ms, 87.6th percentile), then a one-line cleanup, also Accepted
+(2228882509). Every failure was an implementation slip on something the discussion had already covered. The
+exhaustive check I ran (every permutation up to n = 9, 409,113 of them) found zero wrong answers for the
+accepted code. Skill map: overall 63%; strongest are the effect of the operations and the -1 test (4/5);
+weakest is turning the rules into code (2/5). Details in `skill-map.md`.
+
+**What was hard:**
+- Why a reverse is needed: three attempts anchored on where the 0 sits; it is the circle's direction.
+- Why `[2,0,1,3]` can never be sorted: three misses before the neighbour-pairs explanation.
+- The descending cost formula: first `n - i - 1`, found by testing on more than one example.
+- Code slips: the `n > 2` guard, the pair that ends in 0, and `+ 1` instead of `+ 2`.
+- Habit: gives a neighbouring answer or skips the requested derivation until asked again.
+
+**Revisit:**
+- Around 2027-01-03: re-derive both formulas without notes, and the duplicate-overwrite argument from Two Sum.
+- Check a formula against a brute force before submitting.
+
+**Tooling and setup this block:**
+- The second-brain hook worked live: the first #3942 submission added the problem and its `array` edge to
+  `brain/graph.json`, with no `BRAIN_ERROR`.
+- The user added `leetcode.doocs.org` to the ACC domain allowlist. It can be removed from the Dashboard's
+  Domains tab. A reference note on getting statements is in the auto-memory.
+- Hand-written pattern notes and prerequisite edges in `brain/` are still empty and are the user's to approve.
+
+**Pending on the user:** nothing.

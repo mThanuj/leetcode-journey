@@ -1,6 +1,20 @@
 {
   "nodes": [
     {
+      "id": "problem:minimum-operations-to-sort-a-permutation",
+      "type": "problem",
+      "titleSlug": "minimum-operations-to-sort-a-permutation",
+      "title": "Minimum Operations to Sort a Permutation",
+      "frontendId": "3942",
+      "difficulty": "Medium",
+      "topic": "arrays"
+    },
+    {
+      "id": "pattern:array",
+      "type": "pattern",
+      "name": "array"
+    },
+    {
       "id": "problem:two-sum",
       "type": "problem",
       "titleSlug": "two-sum",
@@ -10,17 +24,17 @@
       "topic": "arrays"
     },
     {
-      "id": "pattern:array",
-      "type": "pattern",
-      "name": "array"
-    },
-    {
       "id": "pattern:hash-table",
       "type": "pattern",
       "name": "hash-table"
     }
   ],
   "edges": [
+    {
+      "from": "problem:minimum-operations-to-sort-a-permutation",
+      "to": "pattern:array",
+      "kind": "tag"
+    },
     {
       "from": "problem:two-sum",
       "to": "pattern:array",

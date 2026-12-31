@@ -2,6 +2,7 @@
 
 <!-- GENERATED:START -->
 ## Problems (generated)
+- [[arrays/medium/3942-minimum-operations-to-sort-a-permutation/NOTES]] (Medium)
 - [[arrays/easy/0001-two-sum/NOTES]] (Easy)
 
 ## Prerequisites (generated)
