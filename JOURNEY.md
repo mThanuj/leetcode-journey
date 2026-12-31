@@ -129,3 +129,34 @@ diff by reading it.
 
 **Pending on the user:** nothing for stage 1. Stages 2 (Problems replay) and 3 (Brain explorer) need their own plan
 and approval.
+
+## 2026-12-31 (tooling): folder UI, stage 2 (Problems tab)
+
+**Built** on branch `folder-ui-stage-2` from the plan `tools/docs/plans/2026-12-31-folder-ui-stage-2.md`: three read-only
+routes (`/api/problems`, `/api/problems/<slug>`, `/api/submissions/<id>`), a problems table, and a replay page per
+problem. The replay shows every attempt, the failing case (input, your output, expected output, or the compile
+error), the code as a line diff against the previous attempt, and the rendered `NOTES.md`. Attempts step with
+links and with the left and right arrow keys. Also: a line differ, a markdown renderer that escapes everything and
+emits no raw HTML, a hash router, and a tab bar.
+
+**Verified here:** 133 of 133 non-socket UI tests pass; the plan's dry run had predicted 130, and the three
+scan-driven tests added since make 133. The user ran all 136 UI tests (the 133 plus the 3 socket tests) in their
+terminal: 136 pass, 0 fail. In the browser, against the restarted server, the list, the replay (Two Sum: five
+attempts, the diff, the notes) and the not-found state all render from real data. The accessibility scan went
+95 to 98 to 100/100 on the Problems list, the replay and the Progress page. Four findings were fixed, each with a
+test first: unchanged code lines had a whitespace-only gutter, note headings fell to 10px, the tab links and
+attempt rows were under 44px, and two links called "Progress" went to different places (the in-page one is now
+"Skill levels"). The keyboard audit found the skip link and visible focus on every control; the "focus trap" at
+step 13 is the tab order returning to the first control.
+
+**Not verified:** the arrow keys and clicking the links (the browser tool here cannot press keys or click; only the
+hash-change path was checked). Commit `e7952b7` carries the browser-facing changes; the journal and `CLAUDE.md`
+changes follow.
+
+**A slip worth keeping:** the plan's dry run had been done in a scratch copy, and the real build re-ran every step.
+A stage 1 test asserting `/api/problems` returns 404 would have failed, and the plan now includes the edit for it.
+Also, for the first browser check the page was stale (same-document navigation keeps the old script); a fresh
+query string fixed it. Future checks should load a fresh URL.
+
+**Pending on the user:** whether to merge `folder-ui-stage-2` into `main` (stage 3 is planned on top of it).
+
