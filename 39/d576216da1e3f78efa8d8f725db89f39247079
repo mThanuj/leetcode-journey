@@ -1,0 +1,16 @@
+tools/ui/lib/brain.mjs
+  h_2d5efb96d9194b 1-79
+tools/ui/test/brain.test.mjs
+  h_2d5efb96d9194b 1-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "39d576216da1e3f78efa8d8f725db89f39247079",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
