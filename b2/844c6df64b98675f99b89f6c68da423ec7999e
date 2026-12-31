@@ -1,0 +1,22 @@
+tools/ui/lib/handler.mjs
+  h_2d5efb96d9194b 1-72
+tools/ui/lib/overview.mjs
+  h_2d5efb96d9194b 1-24
+tools/ui/test/handler.test.mjs
+  h_2d5efb96d9194b 1-87
+tools/ui/test/no-writes.test.mjs
+  h_2d5efb96d9194b 1-62
+tools/ui/test/overview.test.mjs
+  h_2d5efb96d9194b 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "b2844c6df64b98675f99b89f6c68da423ec7999e",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
