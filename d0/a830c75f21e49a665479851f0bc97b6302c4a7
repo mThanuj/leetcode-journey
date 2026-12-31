@@ -1,0 +1,16 @@
+tools/ui/lib/problems.mjs
+  h_2d5efb96d9194b 1-171
+tools/ui/test/problems.test.mjs
+  h_2d5efb96d9194b 1-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "d0a830c75f21e49a665479851f0bc97b6302c4a7",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
