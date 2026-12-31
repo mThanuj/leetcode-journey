@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { assertInside } from '../../sync/store.mjs';
+import { readBrain } from './brain.mjs';
 import { readOverview } from './overview.mjs';
 import { readProblem, readProblems, readSubmission } from './problems.mjs';
 
@@ -57,7 +58,7 @@ function serveStatic(publicDir, pathname) {
   }
 }
 
-// Routes: /api/overview, /api/problems, /api/problems/<slug>, /api/submissions/<id>, /api/stream and static files.
+// Routes: /api/overview, /api/problems, /api/problems/<slug>, /api/submissions/<id>, /api/brain, /api/stream and static files.
 // Everything else under /api/ is 404. Slugs and ids are matched by pattern here and again by the readers.
 export function createHandler({ journeyRoot, publicDir, now = Date.now }) {
   return function handle({ method, url, headers = {} }) {
@@ -81,6 +82,7 @@ export function createHandler({ journeyRoot, publicDir, now = Date.now }) {
       const result = readSubmission(journeyRoot, submission[1]);
       return json(result.notFound ? 404 : 200, result);
     }
+    if (pathname === '/api/brain') return json(200, readBrain(journeyRoot));
     if (pathname === '/api/stream') return { status: 200, headers: BASE_HEADERS, body: '', stream: true };
     if (pathname.startsWith('/api/')) return reply(404, { 'Content-Type': JSON_TYPE }, JSON.stringify({ error: 'not found' }));
     return serveStatic(publicDir, pathname);
