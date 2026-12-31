@@ -1,0 +1,16 @@
+tools/ui/public/graph-math.mjs
+  h_2d5efb96d9194b 1-80
+tools/ui/test/graph-math.test.mjs
+  h_2d5efb96d9194b 1-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "3462247be9d7dae4f4f76d27e55025ab4cad06e5",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
