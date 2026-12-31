@@ -45,5 +45,11 @@ implementation (4/5), weakest constraint / overflow analysis (2/5). Details in `
   a pending entry keeps the list fields it was seen with, so an empty verdict stays pending (the first
   `watch` poll records it) and a known verdict survives the retry. 3 new tests in `inflight.test.mjs` (red
   before, green after); one assertion in `watch.test.mjs` updated to the new pending shape.
+- Second brain built for the first time: `brain/` did not exist because nothing ran
+  `tools/sync/brain/build-brain.mjs`. Now `brain/graph.json` (Two Sum plus its `array` and `hash-table`
+  pattern nodes) and `brain/patterns/*.md` exist, with an empty `prerequisites.md`. `CLAUDE.md`'s
+  end-of-session Git step now says to rebuild it before committing. Still empty: the hand-written pattern
+  sections (recognition cues, template, mistakes, mastery) and the prerequisite edges, which the user owns
+  and approves.
 
 **Pending on the user:** nothing for this fix.

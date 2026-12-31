@@ -1,0 +1,35 @@
+{
+  "nodes": [
+    {
+      "id": "problem:two-sum",
+      "type": "problem",
+      "titleSlug": "two-sum",
+      "title": "Two Sum",
+      "frontendId": "1",
+      "difficulty": "Easy",
+      "topic": "arrays"
+    },
+    {
+      "id": "pattern:array",
+      "type": "pattern",
+      "name": "array"
+    },
+    {
+      "id": "pattern:hash-table",
+      "type": "pattern",
+      "name": "hash-table"
+    }
+  ],
+  "edges": [
+    {
+      "from": "problem:two-sum",
+      "to": "pattern:array",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:two-sum",
+      "to": "pattern:hash-table",
+      "kind": "tag"
+    }
+  ]
+}
