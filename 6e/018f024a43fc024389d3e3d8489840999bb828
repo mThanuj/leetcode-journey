@@ -1,0 +1,22 @@
+JOURNEY.md
+  h_2d5efb96d9194b 42-47
+tools/docs/specs/2026-12-31-leetcode-sync-design.md
+  h_2d5efb96d9194b 78-81
+tools/sync/ingest.mjs
+  h_2d5efb96d9194b 6-8,12-13,21,26,40
+tools/sync/test/inflight.test.mjs
+  h_2d5efb96d9194b 5,9-11,35-36,39,43,45-47,52-56,64-65,69,73,79,81,104,116,121-171
+tools/sync/test/watch.test.mjs
+  h_2d5efb96d9194b 58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "6e018f024a43fc024389d3e3d8489840999bb828",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
