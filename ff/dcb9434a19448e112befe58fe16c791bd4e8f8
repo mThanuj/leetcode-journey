@@ -1,0 +1,20 @@
+tools/ui/lib/journey.mjs
+  h_2d5efb96d9194b 1-41
+tools/ui/lib/recent.mjs
+  h_2d5efb96d9194b 1-45
+tools/ui/test/journey.test.mjs
+  h_2d5efb96d9194b 1-56
+tools/ui/test/recent.test.mjs
+  h_2d5efb96d9194b 1-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "ffdcb9434a19448e112befe58fe16c791bd4e8f8",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
