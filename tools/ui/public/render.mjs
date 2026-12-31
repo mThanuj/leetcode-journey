@@ -139,7 +139,7 @@ export function renderRecent(recent) {
 }
 
 const MAIN_OPEN = '<main id="main" tabindex="-1"><h1>LeetCode journey</h1>';
-const TABS = [['progress', 'Progress', '#/'], ['problems', 'Problems', '#/problems']];
+const TABS = [['progress', 'Progress', '#/'], ['problems', 'Problems', '#/problems'], ['brain', 'Brain', '#/brain']];
 
 export function renderTabs(view) {
   const active = view === 'problem' ? 'problems' : view;
