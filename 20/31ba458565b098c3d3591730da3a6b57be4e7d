@@ -1,0 +1,24 @@
+CLAUDE.md
+  h_2d5efb96d9194b 76-80
+JOURNEY.md
+  h_2d5efb96d9194b 48-53
+brain/graph.json
+  h_2d5efb96d9194b 1-35
+brain/patterns/array.md
+  h_2d5efb96d9194b 1-15
+brain/patterns/hash-table.md
+  h_2d5efb96d9194b 1-15
+brain/prerequisites.md
+  h_2d5efb96d9194b 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "2031ba458565b098c3d3591730da3a6b57be4e7d",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
