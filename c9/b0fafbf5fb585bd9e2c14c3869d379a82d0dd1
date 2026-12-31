@@ -1,0 +1,14 @@
+CLAUDE.md
+  h_2d5efb96d9194b 75-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "c9b0fafbf5fb585bd9e2c14c3869d379a82d0dd1",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
