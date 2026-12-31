@@ -188,5 +188,7 @@ over graph lines that the scanner could not resolve, and the Brain tab's 40px wi
 The last scan reported "Not saved", so it is not in the trend history. The socket tests and the sync suite need the
 user's run.
 
-**Pending on the user:** run the UI suite (expect 176 pass) and the sync suite (expect 77 pass), paste the
-`ℹ tests/pass/fail` lines, then decide whether to merge `folder-ui-stage-3` into `main`.
+**Run by the user:** one terminal paste, 253 tests, 253 pass, 0 fail. That equals the 176 UI tests (socket tests
+included) plus the 77 sync tests, so it covers both suites.
+
+**Pending on the user:** whether to merge `folder-ui-stage-3` into `main`.
