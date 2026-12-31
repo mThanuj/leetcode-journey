@@ -30,9 +30,14 @@ implementation (4/5), weakest constraint / overflow analysis (2/5). Details in `
 - Poll interval changed from 90 s to 45 s (`WATCH_INTERVAL_MS` in `tools/sync/watch.mjs`, the matching test,
   the `CLAUDE.md` line, and the spec line). Measured gaps between polls were 46.8 s and 46.5 s. The user ran
   the sync test suite afterwards: 63 tests, 63 pass, 0 fail (including the 45 s interval test). Committed.
-- Poller gap found, not fixed: submission 2228814467 was saved with an empty verdict and `statusCode` 16,
-  emitted as `SUBMISSION ... -`, and will not be re-fetched. Suggested follow-up: treat an empty
-  `statusDisplay` as not final in `tools/sync/leetcode.mjs`, add a test, and remove the stale files so they
-  are fetched again. Waiting on the user's go-ahead.
+- Poller gap fixed: submission 2228814467 was caught mid-judging and saved with an empty verdict and
+  `statusCode` 16, emitted as `SUBMISSION ... -`, and never re-fetched. Root cause: finality was decided from
+  a numeric `statusCode` alone, and a live in-flight submission carries one (16, null runtime and memory).
+  A second defect hid behind it: `dedupeById` kept the stale `{id, titleSlug}` pending stub over the fresh
+  list entry, so a retried submission would have lost its verdict anyway. Fix in `tools/sync/ingest.mjs`:
+  an empty list verdict is pending, and later entries override earlier ones when de-duplicating. New tests
+  in `tools/sync/test/inflight.test.mjs` (4, red before the fix, green after; they use an in-process
+  client). The stale files were moved to a backup and the submission re-fetched: now Accepted, 10, 66/66.
+  The user then ran the full sync suite: 67 tests, 67 pass, 0 fail. Committed.
 
-**Pending on the user:** go-ahead on the poller follow-up (empty-verdict submissions treated as not final).
+**Pending on the user:** nothing for this fix.

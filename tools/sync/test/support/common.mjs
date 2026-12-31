@@ -15,7 +15,7 @@ export function listItem(id, titleSlug = 'two-sum') {
 }
 
 // GraphQL submissionDetails bodies. Final has a numeric statusCode.
-// UNVERIFIED: a submission still being judged has no numeric statusCode.
+// A null statusCode is only a guess at a pending body. The live in-flight body (numeric 16) is in inflight.test.mjs.
 export const finalDetail = (id) => finalDetailBody(id);
 export const PENDING_DETAIL = { statusCode: null, code: null };
 

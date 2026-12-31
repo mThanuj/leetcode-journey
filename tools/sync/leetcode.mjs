@@ -94,7 +94,8 @@ export async function listSubmissions(client, { offset, limit }) {
 // VERIFIED 2026-12-31: /submissions/detail/<id>/check/ answers {state: "PENDING"} for a finished
 // submission (Wrong Answer, statusCode 11) once the short post-submit window has passed, so it is
 // not a finality signal and is not called.
-// UNVERIFIED: a submission still being judged has no numeric statusCode. Not yet seen live.
+// VERIFIED 2026-12-31: a submission still being judged CAN carry a numeric statusCode (16, null runtime and
+// memory), so this check alone is not enough. ingest.mjs also requires a verdict text from the list.
 export async function submissionDetail(client, id) {
   const data = await client.request('/graphql', {
     method: 'POST',

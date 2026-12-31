@@ -73,8 +73,10 @@ command-line arguments, and never writes them to logs. Requests carry a generic 
   cursor in `state.json`. Emits no per-submission events, only `BACKFILL_DONE` and errors.
 - `watch`: started only after `BACKFILL_DONE`. Every 45 seconds with up to 20% jitter, reads
   the newest page of the list and fetches details for ids that have no file yet. Emits one
-  `SUBMISSION` event per new final-state submission. A submission still pending is retried
-  on the next poll.
+  `SUBMISSION` event per new final-state submission. A submission is pending while the list
+  shows no verdict text (live 2026-12-31: numeric `statusCode` 16, null runtime and memory, empty
+  verdict) or `submissionDetails` has no numeric `statusCode`. A pending submission is retried
+  on the next poll, and the fresh list entry supplies its verdict when it is final.
 
 **Problem metadata.** On first sight of a slug, fetches the question and saves
 `data/problems/<slug>.json`: `frontendId`, `title`, `difficulty`, `topicTags[{name,slug}]`,
