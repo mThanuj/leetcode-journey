@@ -117,8 +117,8 @@ ones"): a `<nav aria-label="Sections">` with four in-page links, and the status 
 fixed `#status-announce` region in `index.html` announces the status without the poll age, only when it changes,
 and not on the first paint. The scan then scored 100/100 (0 violations, 2 manual-review warnings about the
 decorative status symbol, which axe cannot test). With a fresh page load the keyboard audit found the skip link at
-step 1, activating it worked, and there was no trap. 61 non-socket UI tests pass in the sandbox; the 3 socket tests
-are unrun on this branch.
+step 1, activating it worked, and there was no trap. The user then ran all 64 UI tests in their own terminal: 64 pass, 0 fail.
+The branch was fast-forwarded into `main` (518bef3).
 
 **A mistake worth keeping:** a scripted spec edit used `String.replace` with a replacement containing a dollar
 sign and a backtick, which JavaScript expands to "the text before the match". It pasted the spec's opening
@@ -127,5 +127,5 @@ It surfaced when the next edit found an anchor twice. Fixed in 17f222a after con
 byte-identical to the real opening. Edit scripts now slice strings instead of calling `replace`, and I check a
 diff by reading it.
 
-**Pending on the user:** run `server.test.mjs` on `ui-a11y-landmarks-live-region` (commands in `CLAUDE.md`), then merge
-that branch into `main`.
+**Pending on the user:** nothing for stage 1. Stages 2 (Problems replay) and 3 (Brain explorer) need their own plan
+and approval.
