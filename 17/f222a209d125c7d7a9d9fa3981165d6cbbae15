@@ -1,0 +1,14 @@
+tools/docs/specs/2026-12-31-folder-ui-design.md
+  h_2d5efb96d9194b 112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "17f222a209d125c7d7a9d9fa3981165d6cbbae15",
+  "prompts": {},
+  "humans": {
+    "h_2d5efb96d9194b": {
+      "author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
