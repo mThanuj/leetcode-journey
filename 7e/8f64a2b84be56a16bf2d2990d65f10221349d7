@@ -1,0 +1,33 @@
+JOURNEY.md
+  s_e7956123582af6::t_3febef142cabb2 387-435
+arrays/easy/0303-range-sum-query-immutable/NOTES.md
+  s_e7956123582af6::t_ccdea80cc74dde 1-52
+brain/graph.json
+  s_e7956123582af6::t_8f87125b732a92 36-49,81-95
+brain/patterns/array.md
+  s_e7956123582af6::t_b4120eda1fb05a 7
+brain/patterns/design.md
+  s_e7956123582af6::t_2746433b3a2d67 1-15
+brain/patterns/prefix-sum.md
+  s_e7956123582af6::t_83073807f2232e 6
+progress.json
+  s_e7956123582af6::t_7370f925a640be 2,5-35,124-127
+skill-map.md
+  s_e7956123582af6::t_00405c259a980b 3-57,228-230
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "7e8f64a2b84be56a16bf2d2990d65f10221349d7",
+  "prompts": {},
+  "sessions": {
+    "s_e7956123582af6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac8dad32-36f1-4414-a426-63aa87b218ff",
+        "model": "unknown"
+      },
+      "human_author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
