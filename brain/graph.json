@@ -53,6 +53,20 @@
       "topic": "arrays"
     },
     {
+      "id": "problem:number-of-elapsed-seconds-between-two-times",
+      "type": "problem",
+      "titleSlug": "number-of-elapsed-seconds-between-two-times",
+      "title": "Number of Elapsed Seconds Between Two Times",
+      "frontendId": "3986",
+      "difficulty": "Easy",
+      "topic": "math"
+    },
+    {
+      "id": "pattern:math",
+      "type": "pattern",
+      "name": "math"
+    },
+    {
       "id": "problem:points-that-intersect-with-cars",
       "type": "problem",
       "titleSlug": "points-that-intersect-with-cars",
@@ -119,6 +133,16 @@
     {
       "from": "problem:minimum-operations-to-sort-a-permutation",
       "to": "pattern:array",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:number-of-elapsed-seconds-between-two-times",
+      "to": "pattern:math",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:number-of-elapsed-seconds-between-two-times",
+      "to": "pattern:string",
       "kind": "tag"
     },
     {

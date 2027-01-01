@@ -1,7 +1,49 @@
 # Skill map (latest)
 
-Saved: 2027-01-01, after the sixth problem (LeetCode 392). To resume, start a session in this folder and say
-`resume from:` followed by the block below. The 724, 303, 2848, 3942 and Two Sum blocks further down are the earlier problems.
+Saved: 2027-01-01, after the seventh problem (LeetCode 3986). To resume, start a session in this folder and say
+`resume from:` followed by the block below. The 392, 724, 303, 2848, 3942 and Two Sum blocks further down are the earlier problems.
+
+```
+resume from:
+Topic: LeetCode 3986, Number of Elapsed Seconds Between Two Times, saved 2027-01-01   overall: █████░░░░░ 50%
+-----------------------------------------------------------------
+Time to seconds, then subtract    [████████░░]  4/5  * independent, formula in the first answer
+Java implementation (split/parse) [██████░░░░]  3/5  Accepted first try; one check
+Per-component difference (negs)   [░░░░░░░░░░]  --   <- current focus: asked, never answered (counts as 0)
+Overflow on the constraints       [██████░░░░]  3/5  86,400 vs 2.14 * 10^9, right; limit was asked for
+-----------------------------------------------------------------
+Target level: 4/5 on every subskill. Final mixed assessment not run yet.
+```
+
+## 3986: evidence behind each level
+
+- Time to seconds, then subtract, 4/5: the first answer already had `hours * 60 * 60 + minutes * 60 + seconds`, and
+  the user switched to "converting both into seconds and subtracting them" without a hint. Accepted first try
+  (2229344239, 999/999, 4 ms); checked here against `java.time` on 1,000,000 random valid pairs, plus both examples, the
+  same time twice and the full day, 0 mismatches.
+- Java implementation, 3/5: `split(":")` and `Integer.parseInt` were right on the first submission. One independent check;
+  the conversion is written twice and was not discussed.
+- Per-component difference, not probed: the first idea was to subtract the parts separately. Asked for the three
+  differences and the result on Example 2, the user changed approach. Not counted as a pass or a miss. The version
+  works (the differences are 1, -34 and -56, which give 1504); the user never ran it.
+- Overflow on the constraints, 3/5: "24 * 60 * 60 ... fit into int which holds around 2.14 * 10^9". Right, and both
+  numbers came in the first answer with no correction. Held at 3 because the question asked for the int limit, so it
+  is not the fully unprompted check from the 303 review.
+
+## 3986: misconceptions and habits seen
+
+- Changed approach when asked to compute a concrete trace of the first idea (the three differences on Example 2), as on 724
+  (the prefix-array entries). In both cases the new idea was good, but the trace of the old one was never given, so it is
+  not known whether the first idea was understood.
+- No error in the final code. The conversion is copy-pasted for the two times; not a defect.
+
+## 3986: review queue
+
+- Around 2027-01-07: run the per-component version on Example 2 (three differences and the result).
+- Variant: what changes if `endTime` may be earlier than `startTime` (the next day)?
+- Overflow check on a fresh example with the int limit stated before being asked.
+
+## Earlier problem: 392, saved 2027-01-01
 
 ```
 resume from:

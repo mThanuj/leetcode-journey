@@ -513,3 +513,36 @@ the `SUBMISSION` event for 392 was logged at 2027-01-01T08:16:25Z. No `AUTH_EXPI
 `BRAIN_ERROR`. The brain rebuild at the end of the session is in the commit.
 
 **Pending on the user:** nothing.
+
+## 2027-01-01 (seventh problem): LeetCode 3986, Number of Elapsed Seconds Between Two Times
+
+**Worked on:** `strings/easy/3986-number-of-elapsed-seconds-between-two-times`. After the 392 save I offered 1480 and 1854;
+the user typed "3986", which is not on my list and which I did not know. I read it from the mirror `leetcode.doocs.org/en/lc/3986/`
+through a page summarizer (Easy, tags Math and String, Weekly Contest 510 Q1; the prose is a paraphrase, the title, tags and
+example values are exact). The user confirmed the statement matches leetcode.com. The link's slug was a guess from the title and
+turned out right (the synced submission uses it). The user solved it on leetcode.com (synced).
+
+**Outcome:** 1 submission, Accepted on the first try: 2229344239, 999/999, 4 ms (48th percentile), 44.3 MB (19.9th percentile).
+I compiled it here and checked it against `java.time` (`Duration.between` on two `LocalTime` values) on 1,000,000 random valid
+pairs, plus both examples, the same time twice and the full day (86399): 0 mismatches. Skill map: overall 50%; converting to
+seconds and subtracting 4/5; Java implementation and overflow 3/5; the per-component difference was asked and never answered.
+Details in `skill-map.md` and `progress.json`.
+
+**What was hard:** nothing in the solution. The first answer already had `hours * 60 * 60 + minutes * 60 + seconds`. Asked for
+the three per-component differences on Example 2, the user said "yeah, i think we can change the approach by converting both into
+seconds and subtracting them" and coded that. The first idea was never traced (it works: the differences are 1, -34 and -56,
+which give 1504), so it is not known whether the user understood it. The same thing happened on 724 (the prefix-array entries).
+The overflow check ("24 * 60 * 60 ... fits into int, around 2.14 * 10^9") was right with both numbers in one answer; the int
+limit was asked for in the question.
+
+**Revisit:**
+- Around 2027-01-07: the per-component version on Example 2; the next-day variant; an overflow check with the int limit stated
+  first.
+- Around 2027-01-06: the 392 review. Around 2027-01-05: the 724 review. Around 2027-01-04: the 303 review. Still due around
+  2027-01-03 from earlier: the 2848 merge trace and `Math.max`, the 3942 cost formulas, and the Two Sum duplicate-overwrite argument.
+
+**Tooling and setup this block:** the events monitor expired twice more (30 minutes each) and was re-armed; the `SUBMISSION` event
+for 3986 was logged at 2027-01-01T09:08:27Z. No `AUTH_EXPIRED`, `SHAPE_ERROR`, `POLL_ERROR` or `BRAIN_ERROR`. While editing the
+notes I deleted one timeline line by mistake and restored it before saving.
+
+**Pending on the user:** nothing.

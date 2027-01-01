@@ -3,6 +3,27 @@
   "goal": "pattern mastery, no deadline",
   "topics": [
     {
+      "id": "3986",
+      "slug": "number-of-elapsed-seconds-between-two-times",
+      "title": "Number of Elapsed Seconds Between Two Times",
+      "target": 4,
+      "subskills": [
+        { "name": "Time to seconds, then subtract", "level": 4, "note": "independent, formula in the first answer" },
+        { "name": "Java implementation (split, parse)", "level": 3, "note": "Accepted first try; one check" },
+        { "name": "Per-component difference (negatives)", "level": 0, "note": "asked, never answered" },
+        { "name": "Overflow on the constraints", "level": 3, "note": "86,400 vs 2.14 x 10^9, right; the limit was asked for" }
+      ],
+      "evidence": [
+        "Gave hours * 3600 + minutes * 60 + seconds in the first answer, and switched to \"convert both to seconds and subtract\" without a hint.",
+        "Accepted on the first submission (2229344239, 999/999, 4 ms); checked here against java.time on 1,000,000 random valid pairs, 0 mismatches.",
+        "Said the largest answer is 24 x 60 x 60 seconds and that it fits in an int (about 2.14 x 10^9), both numbers in the first answer."
+      ],
+      "misconceptions": [
+        "Asked for the three per-component differences on Example 2, changed approach instead; the first idea was never traced.",
+        "Same habit as on 724: a requested trace of the first idea is replaced by a new idea."
+      ]
+    },
+    {
       "id": "392",
       "slug": "is-subsequence",
       "title": "Is Subsequence",
@@ -183,6 +204,9 @@
     { "due": null, "topic": "724", "item": "Write the left and right sums at index i using only entries of a prefix array, and handle i = 0 and i = n - 1." },
     { "due": "2027-01-06", "topic": "392", "item": "Say in words why the earliest match after the previous position is enough (why 6, not 9, in [2, 6, 9] after position 5)." },
     { "due": null, "topic": "392", "item": "Re-derive the follow-up total (letters per string x steps per search x number of strings) and the extra memory, without leaving a factor out." },
-    { "due": null, "topic": "392", "item": "What to compute once from t when t is fixed and many s arrive." }
+    { "due": null, "topic": "392", "item": "What to compute once from t when t is fixed and many s arrive." },
+    { "due": "2027-01-07", "topic": "3986", "item": "Run the per-component version (subtract hours, minutes and seconds separately, then combine) on Example 2 and say the three differences and the result." },
+    { "due": null, "topic": "3986", "item": "Variant: what changes if endTime may be earlier than startTime (the next day)?" },
+    { "due": null, "topic": "3986", "item": "Overflow check on a fresh example with the int limit stated before being asked." }
   ]
 }
