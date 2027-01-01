@@ -1,0 +1,31 @@
+JOURNEY.md
+  s_e7956123582af6::t_775bb2af4f332f 516-548
+brain/graph.json
+  s_e7956123582af6::t_6764d595f57153 55-68,138-147
+brain/patterns/math.md
+  s_e7956123582af6::t_14f497d6436c60 1-15
+brain/patterns/string.md
+  s_e7956123582af6::t_fd5adb3add2e82 6
+progress.json
+  s_e7956123582af6::t_d13a1e9e5adf78 5-25,207-210
+skill-map.md
+  s_e7956123582af6::t_7ec02919adbc06 3-46
+strings/easy/3986-number-of-elapsed-seconds-between-two-times/NOTES.md
+  s_e7956123582af6::t_9d9748409f64eb 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "5d4da14a982e1f7d9ff906262891ca84310474f3",
+  "prompts": {},
+  "sessions": {
+    "s_e7956123582af6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac8dad32-36f1-4414-a426-63aa87b218ff",
+        "model": "unknown"
+      },
+      "human_author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
