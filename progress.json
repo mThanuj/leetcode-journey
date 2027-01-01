@@ -3,6 +3,32 @@
   "goal": "pattern mastery, no deadline",
   "topics": [
     {
+      "id": "392",
+      "slug": "is-subsequence",
+      "title": "Is Subsequence",
+      "target": 4,
+      "subskills": [
+        { "name": "Two pointers over s and t", "level": 4, "note": "independent, proposed unprompted" },
+        { "name": "End condition (i reaches the end)", "level": 3, "note": "traced right; empty cases not probed in chat" },
+        { "name": "Cost at the limits", "level": 3, "note": "10^4 and 10^13 right; a factor left out once" },
+        { "name": "Follow-up: precompute from t", "level": 2, "note": "idk, then followed hints; the idea was given" },
+        { "name": "Why the earliest match suffices", "level": 1, "note": "told, not tested" }
+      ],
+      "evidence": [
+        "Proposed two pointers unprompted and described the rule and the end check correctly.",
+        "Traced \"abc\" against \"ahbgdc\" in eight correct steps, with both pointers ending together.",
+        "Accepted on the first submission (2229319227, 23/23, 2 ms); checked here against a longest-common-subsequence reference on 300,000 random pairs, 0 mismatches.",
+        "Said about 10^4 comparisons with the reason (every step moves j) and about 10^13 for the follow-up with the simple approach, both right.",
+        "Given the per-letter position lists, chose the first position after the previous match and costed a binary search at about 14 steps; the final total (1.4 x 10^12, about 7 times fewer) was right after one correction."
+      ],
+      "misconceptions": [
+        "Said \"idk\" to what could be computed once from a fixed t; the per-letter position lists were given as a hint.",
+        "Left the 100 letters per string out of the follow-up total (1.4 x 10^10 first); fixed after one narrow question.",
+        "Answered \"is t[j] equal to s[i]\" when asked for the question the loop puts to t about a position and a letter.",
+        "Gave \"move forward, not backward\" as the reason for taking the first position after 5, not the reason for the earliest one."
+      ]
+    },
+    {
       "id": "724",
       "slug": "find-pivot-index",
       "title": "Find Pivot Index",
@@ -154,6 +180,9 @@
     { "due": null, "topic": "303", "item": "Link prefix sums to the difference array left unprobed on 2848." },
     { "due": "2027-01-05", "topic": "724", "item": "Without notes: say what left and right each hold at the comparison (trace [2,1,-1] at i = 0), and why the check reads left == right - nums[i]." },
     { "due": null, "topic": "724", "item": "Redo the first version (update, then compare) on [2,1,-1] and say what it returns." },
-    { "due": null, "topic": "724", "item": "Write the left and right sums at index i using only entries of a prefix array, and handle i = 0 and i = n - 1." }
+    { "due": null, "topic": "724", "item": "Write the left and right sums at index i using only entries of a prefix array, and handle i = 0 and i = n - 1." },
+    { "due": "2027-01-06", "topic": "392", "item": "Say in words why the earliest match after the previous position is enough (why 6, not 9, in [2, 6, 9] after position 5)." },
+    { "due": null, "topic": "392", "item": "Re-derive the follow-up total (letters per string x steps per search x number of strings) and the extra memory, without leaving a factor out." },
+    { "due": null, "topic": "392", "item": "What to compute once from t when t is fixed and many s arrive." }
   ]
 }

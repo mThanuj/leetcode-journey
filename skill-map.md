@@ -1,7 +1,54 @@
 # Skill map (latest)
 
-Saved: 2027-01-01, after the fifth problem (LeetCode 724). To resume, start a session in this folder and say
-`resume from:` followed by the block below. The 303, 2848, 3942 and Two Sum blocks further down are the earlier problems.
+Saved: 2027-01-01, after the sixth problem (LeetCode 392). To resume, start a session in this folder and say
+`resume from:` followed by the block below. The 724, 303, 2848, 3942 and Two Sum blocks further down are the earlier problems.
+
+```
+resume from:
+Topic: LeetCode 392, Is Subsequence, saved 2027-01-01   overall: █████░░░░░ 52%
+-----------------------------------------------------------------
+Two pointers over s and t         [████████░░]  4/5  * independent, proposed unprompted
+End condition (i reaches the end) [██████░░░░]  3/5  traced right; empty cases not probed in chat
+Cost at the limits                [██████░░░░]  3/5  10^4 and 10^13 right; a factor (100 letters) left out once
+Follow-up: precompute from t      [████░░░░░░]  2/5  "idk", then followed hints; idea was given
+Why the earliest match suffices   [██░░░░░░░░]  1/5  <- current focus (told, not tested)
+-----------------------------------------------------------------
+Target level: 4/5 on every subskill. Final mixed assessment not run yet.
+```
+
+## 392: evidence behind each level
+
+- Two pointers, 4/5: proposed unprompted ("i points to a character on s, and j is a character on t ... until either i
+  overflows or j overflows ... if i overflew return true"), traced on `"abc"` / `"ahbgdc"` in eight correct steps, and
+  the code was Accepted first try (2229319227, 23/23, 2 ms); checked here against a longest-common-subsequence
+  reference on 300,000 random pairs plus the edge cases, 0 mismatches. Three independent checks, one unprompted.
+- End condition, 3/5: in the trace both pointers ended together and the user said "since i is at end, return true".
+  Empty `s`, empty `t` and `s` longer than `t` were not discussed in chat; the code handles them.
+- Cost at the limits, 3/5: "around 10^4 comparisons. as we move through j" (right, with the reason, unprompted), and
+  10^9 x 10^4 = "about 10^13" (right). The follow-up total first left out the 100 letters per string
+  ("10^9 x 14 = 1.4 x 10^10, about 700 times fewer"); fixed after one narrow question.
+- Follow-up, 2/5: "what could you compute once from `t`" got "idk". The per-letter position lists were given as a hint.
+  After that: "check the list of positions for s[i]" (vague), "take the first position after 5" (right), "binary search,
+  about 14 steps" (right), 1.4 x 10^12 and 7 times fewer (right, after the correction).
+- Why the earliest match suffices, 1/5: the reason given for taking 6 in `[2, 6, 9]` was "we need to move forward and not
+  backward", which explains rejecting 2, not choosing 6 over 9. I told the user the reason; it was not tested.
+
+## 392: misconceptions and habits seen
+
+- Left a factor out of a total again (the 100 letters per string). The same kind of omission as the calls on 303.
+- Said "idk" on an open "what could you compute once" question about fixed data, although the same idea (the prefix
+  array) came on 303 and 724 with smaller prompts.
+- Asked for the question the loop puts to `t`, answered with the comparison ("is t[j] equal to s[i]"), not the search for
+  the next occurrence of a letter after a position.
+- Gave a partial reason for a choice (forward, not backward) and not the part that decides it (the earliest).
+
+## 392: review queue
+
+- Around 2027-01-06: say in words why the earliest match after the previous position is enough.
+- Re-derive the follow-up total (letters per string x steps per search x number of strings) and the extra memory.
+- What to compute once from `t` when `t` is fixed and many `s` arrive.
+
+## Earlier problem: 724, saved 2027-01-01
 
 ```
 resume from:

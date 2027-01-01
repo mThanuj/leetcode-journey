@@ -20,6 +20,30 @@
       "name": "prefix-sum"
     },
     {
+      "id": "problem:is-subsequence",
+      "type": "problem",
+      "titleSlug": "is-subsequence",
+      "title": "Is Subsequence",
+      "frontendId": "392",
+      "difficulty": "Easy",
+      "topic": "two-pointers"
+    },
+    {
+      "id": "pattern:two-pointers",
+      "type": "pattern",
+      "name": "two-pointers"
+    },
+    {
+      "id": "pattern:string",
+      "type": "pattern",
+      "name": "string"
+    },
+    {
+      "id": "pattern:dynamic-programming",
+      "type": "pattern",
+      "name": "dynamic-programming"
+    },
+    {
       "id": "problem:minimum-operations-to-sort-a-permutation",
       "type": "problem",
       "titleSlug": "minimum-operations-to-sort-a-permutation",
@@ -75,6 +99,21 @@
     {
       "from": "problem:find-pivot-index",
       "to": "pattern:prefix-sum",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:is-subsequence",
+      "to": "pattern:two-pointers",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:is-subsequence",
+      "to": "pattern:string",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:is-subsequence",
+      "to": "pattern:dynamic-programming",
       "kind": "tag"
     },
     {

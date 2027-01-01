@@ -476,3 +476,40 @@ single point, and return to it later in a different form.
 `BRAIN_ERROR`.
 
 **Pending on the user:** nothing.
+
+## 2027-01-01 (sixth problem): LeetCode 392, Is Subsequence
+
+**Worked on:** `strings/easy/0392-is-subsequence` (a new topic folder; the others were arrays). After 724 I suggested 1854
+and then 1480. The user started 1854, interrupted it, asked for a suggestion, answered "Something else" to my options and
+then named 392. No notes or folder were created for 1854. The statement was written from memory; the stored problem data
+holds only the tags (Two Pointers, String, Dynamic Programming; my list also had Greedy, which is not there), so the
+constraints were not checked against the live page. The user solved it on leetcode.com (synced).
+
+**Outcome:** 1 submission, Accepted on the first try: 2229319227, 23/23, 2 ms (77th percentile), 42.9 MB (5th
+percentile). I compiled it here and checked it against an independent reference (longest common subsequence length equals
+`s.length()`) on 300,000 random pairs (139,013 true, 160,987 false), plus both examples, empty `s`, both empty, empty `t`
+and `s` longer than `t`: 0 mismatches. Skill map: overall 52%; two pointers 4/5 (proposed unprompted, traced, accepted);
+end condition and cost at the limits 3/5; the follow-up 2/5; why the earliest match suffices 1/5. Details in
+`skill-map.md` and `progress.json`.
+
+**What was hard:**
+- Nothing in the main problem: the two-pointer rule, an eight-step trace with both pointers ending together, and 10^4
+  comparisons with the reason all came from the user.
+- The follow-up (10^9 strings against one `t`): "about 10^13" was right, then "idk" on what to compute once from `t`. It took
+  three narrowing questions; the per-letter position lists were given as a hint, so the idea is not the user's. The user
+  then chose "the first position after 5" (the reason given, "forward, not backward", does not explain choosing the
+  earliest, which I told them) and costed a binary search at 14 steps. The first total left out the 100 letters per
+  string (1.4 x 10^10, "700 times fewer"); after one question it was 1.4 x 10^12, "about 7 times fewer". Right.
+- The same omission (a factor left out of a total) appeared on 303 (the calls) and here (the letters).
+
+**Revisit:**
+- Around 2027-01-06: why the earliest match after the previous position is enough; re-derive the follow-up total and the
+  memory; what to compute once from `t`.
+- Around 2027-01-05: the 724 review. Around 2027-01-04: the 303 review. Still due around 2027-01-03 from earlier: the 2848
+  merge trace and `Math.max`, the 3942 cost formulas, and the Two Sum duplicate-overwrite argument.
+
+**Tooling and setup this block:** the events monitor expired three more times (30 minutes each) and was re-armed each time;
+the `SUBMISSION` event for 392 was logged at 2027-01-01T08:16:25Z. No `AUTH_EXPIRED`, `SHAPE_ERROR`, `POLL_ERROR` or
+`BRAIN_ERROR`. The brain rebuild at the end of the session is in the commit.
+
+**Pending on the user:** nothing.
