@@ -1,0 +1,33 @@
+JOURNEY.md
+  s_e7956123582af6::t_6585960496c63b 479-515
+brain/graph.json
+  s_e7956123582af6::t_6dadcbc64c9bd8 22-45,104-118
+brain/patterns/dynamic-programming.md
+  s_e7956123582af6::t_c268046836ac20 1-15
+brain/patterns/string.md
+  s_e7956123582af6::t_97b001bae305d1 1-15
+brain/patterns/two-pointers.md
+  s_e7956123582af6::t_9997ad9043272b 1-15
+progress.json
+  s_e7956123582af6::t_31b13c15e6b61e 5-30,183-186
+skill-map.md
+  s_e7956123582af6::t_1fa4577575a25a 3-51
+strings/easy/0392-is-subsequence/NOTES.md
+  s_e7956123582af6::t_ded9fe4f8c8d2d 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "55fb6b093348feaa934e10620126b9cb67d4e8ad",
+  "prompts": {},
+  "sessions": {
+    "s_e7956123582af6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ac8dad32-36f1-4414-a426-63aa87b218ff",
+        "model": "unknown"
+      },
+      "human_author": "mthanuj <mullagurithanuj0@gmail.com>"
+    }
+  }
+}
