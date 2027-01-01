@@ -384,3 +384,52 @@ line. Accessibility scan 100/100 with 0 violations (same 4 warnings as before); 
 at step 1 and activated, 0 focus-visibility issues, no trap. Non-socket UI suite: 236 of 236.
 
 **Not verified:** Safari itself (I only have Chromium). Pending the user's check in Safari.
+
+## 2027-01-01 (fourth problem): LeetCode 303, Range Sum Query - Immutable
+
+**Worked on:** `arrays/easy/0303-range-sum-query-immutable`. The user asked which problem to take next; I recommended 303
+because "difference array / prefix sum" was still at 0 on the 2848 map, and it needs a cost count at the limits (a
+weakness on 2848). The user chose it. The statement was written from memory (the stored problem data holds only the tags,
+which match), and the user reported no difference. The user solved it on leetcode.com (synced) after a short tutoring
+block before coding, then answered check questions after the Accepted.
+
+**Outcome:** 1 submission, Accepted on the first try: 2229260793, 15/15, 10 ms (20th percentile), 47.4 MB (13th
+percentile). I compiled it here and compared it with a brute-force sum on 1,000,000 random queries (20,000 arrays of 1
+to 200 values in [-10^5, 10^5]), plus the three official examples, a single element, and 10^4 values of 10^5 (largest
+prefix 10^9, fits in int): 0 mismatches. Skill map: overall 47%; all five probed subskills are at 3/5 except "why the
+subtraction works" (2/5); the link to the difference array (2848) was not probed. Details in `skill-map.md` and
+`progress.json`.
+
+**What was hard:**
+- The formula slipped twice in chat: the index-1 entry of the prefix array as 0, then `P[L] - P[R-1]` (gives 3, not -1),
+  called a typo only after being asked for the number. The first formula (`prefix[b] - prefix[a] + arr[a]`) had been right.
+- `left = 0` (`P[-1]`) was seen only when asked; the fix took three answers ("return P[0]", "R = 0", `P[R]`).
+- Cost: the constructor first as "O(N^4)" (10^4 written as a power of N), and a first total of 10^4 that left out the calls.
+- Overflow: first "fits in an int, as we can fit 2^10"; then 10^9 computed, and 10^10 for the 10^5-value variant; the int
+  limit came only when asked.
+- The padded array came as "idk, maybe ...", then was right. `P[1]`, `P[2]` and what `P[i]` holds needed asking twice or
+  more. The teach-back "remove whatever is after right and before left" was half wrong; corrected after one question and
+  one direct sentence from me.
+
+**Revisit:**
+- Around 2027-01-04: without notes, say what `P[i]` holds, why `P[right + 1] - P[left]` removes only the part before
+  `left`, and write `sumRange` with no special case.
+- Overflow check on a fresh example, with the int limit stated first.
+- Link prefix sums to the difference array left unprobed on 2848.
+- Still due around 2027-01-03 from earlier: the 2848 merge trace and `Math.max`, the 3942 cost formulas, and the Two Sum
+  duplicate-overwrite argument.
+
+**Tooling and setup this block:**
+- Session start: backfill was complete, nothing unprocessed, health clean; the watcher was not running, so I started it.
+  The events monitor expired twice (30 minutes each) and was re-armed both times; no `AUTH_EXPIRED`, `SHAPE_ERROR`,
+  `POLL_ERROR` or `BRAIN_ERROR` came. The 303 submission arrived as a `SUBMISSION` event (logged 2027-01-01T06:26:13Z); my first check, made right
+  after the user said "submitted it", had found nothing yet.
+- `progress.json`: my first write expanded the older one-line entries; I reformatted it back to the file's compact style,
+  so the diff holds only the 303 topic, five review items and the new `savedAt`.
+- The brain rebuild adds 303 and a new `design` pattern note (tag Design); see the commit.
+
+**Out of scope, noticed:** the project `CLAUDE.md` says "Git: local repo, no remote", but `origin` is
+`github.com/mThanuj/leetcode-journey.git` and `main` was level with `origin/main` at the start. That line looks out of
+date; suggested follow-up: update it (and say whether commits here should be pushed).
+
+**Pending on the user:** nothing.

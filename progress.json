@@ -1,7 +1,38 @@
 {
-  "savedAt": "2026-12-31",
+  "savedAt": "2027-01-01",
   "goal": "pattern mastery, no deadline",
   "topics": [
+    {
+      "id": "303",
+      "slug": "range-sum-query-immutable",
+      "title": "Range Sum Query - Immutable",
+      "target": 4,
+      "subskills": [
+        { "name": "Prefix array: build and query", "level": 3, "note": "Accepted first try; the formula needed two fixes in chat" },
+        { "name": "Boundary (left = 0, padded array)", "level": 3, "note": "three tries in chat, each after a narrow question; padded idea came hedged" },
+        { "name": "Cost at the limits (time and space)", "level": 3, "note": "N^4 slip; first total left out the calls" },
+        { "name": "Overflow on the constraints", "level": 3, "note": "first reason was wrong (2^10); the int limit needed asking" },
+        { "name": "Why the subtraction works", "level": 2, "note": "first answer half wrong (after right)" },
+        { "name": "Link to the difference array (2848)", "level": 0, "note": "not probed yet" }
+      ],
+      "evidence": [
+        "Said about 10^8 additions for the loop per call at the limits, unprompted and right.",
+        "Proposed a prefix array when asked what the constructor could compute once; the first formula prefix[b] - prefix[a] + arr[a] was right.",
+        "Accepted on the first submission (2229260793, 15/15); checked here against a brute force on 1,000,000 random queries, 0 mismatches.",
+        "Costed the result with numbers after two probes: about 2 x 10^4 steps in total, 10^4 ints of extra space.",
+        "Computed 10^9 for the largest entry and 10^10 for a variant with 10^5 values, and chose long for the variant; gave the int limit as about 2.14 x 10^9 when asked.",
+        "Offered the padded array (P[0] = 0, answer P[right + 1] - P[left]) after an \"idk, maybe\"."
+      ],
+      "misconceptions": [
+        "Wrote the index-1 entry of the prefix array as 0 (the value of nums[1]) instead of the running sum.",
+        "Wrote Sum(L, R) = P[L] - P[R - 1] (gives 3, not -1 on (2, 5)) after having had the right formula; called it a typo only after being asked for the number.",
+        "Did not see the left = 0 case (P[-1]) until asked; first fix was \"return P[0]\", then \"R = 0\", then P[R].",
+        "Wrote the constructor cost as O(N^4) (10^4 written as N^4), and first gave 10^4 as the total, leaving out the calls.",
+        "Said the prefix array fits in an int \"as we can fit 2^10 into an int\"; no number computed until asked.",
+        "Described the subtraction as removing what is \"after right and before left\"; P[right + 1] never held anything after right.",
+        "Skipped part of several questions (what P[i] holds in words, P[1] and P[2]) until asked again."
+      ]
+    },
     {
       "id": "2848",
       "slug": "points-that-intersect-with-cars",
@@ -90,6 +121,9 @@
     { "due": null, "topic": "1", "item": "Per-operation HashMap cost and what has to be true for it." },
     { "due": "2027-01-03", "topic": "2848", "item": "Re-solve without notes and say the merge trace in words; re-ask the Math.max question (an input where using only the second car's end is wrong)." },
     { "due": null, "topic": "2848", "item": "Difference array / prefix sum over 1..100, and edge cases: touching, nested, duplicate and single-point cars." },
-    { "due": null, "topic": "2848", "item": "Cost from what the loop actually visits (every point of every car), checked against the largest input, not from the input's shape." }
+    { "due": null, "topic": "2848", "item": "Cost from what the loop actually visits (every point of every car), checked against the largest input, not from the input's shape." },
+    { "due": "2027-01-04", "topic": "303", "item": "Without notes: say what P[i] holds, why P[right + 1] - P[left] removes only the part before left, and write sumRange with no special case." },
+    { "due": null, "topic": "303", "item": "Overflow check on a fresh example, stating the int limit (2^31 - 1, about 2.14 x 10^9) before being asked." },
+    { "due": null, "topic": "303", "item": "Link prefix sums to the difference array left unprobed on 2848." }
   ]
 }

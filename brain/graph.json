@@ -34,6 +34,20 @@
       "name": "prefix-sum"
     },
     {
+      "id": "problem:range-sum-query-immutable",
+      "type": "problem",
+      "titleSlug": "range-sum-query-immutable",
+      "title": "Range Sum Query - Immutable",
+      "frontendId": "303",
+      "difficulty": "Easy",
+      "topic": "arrays"
+    },
+    {
+      "id": "pattern:design",
+      "type": "pattern",
+      "name": "design"
+    },
+    {
       "id": "problem:two-sum",
       "type": "problem",
       "titleSlug": "two-sum",
@@ -61,6 +75,21 @@
     },
     {
       "from": "problem:points-that-intersect-with-cars",
+      "to": "pattern:prefix-sum",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:range-sum-query-immutable",
+      "to": "pattern:array",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:range-sum-query-immutable",
+      "to": "pattern:design",
+      "kind": "tag"
+    },
+    {
+      "from": "problem:range-sum-query-immutable",
       "to": "pattern:prefix-sum",
       "kind": "tag"
     },

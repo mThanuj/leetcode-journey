@@ -1,7 +1,60 @@
 # Skill map (latest)
 
-Saved: 2026-12-31, after the third problem (LeetCode 2848). To resume, start a session in this folder and say
-`resume from:` followed by the block below. The 3942 and Two Sum blocks further down are the earlier problems.
+Saved: 2027-01-01, after the fourth problem (LeetCode 303). To resume, start a session in this folder and say
+`resume from:` followed by the block below. The 2848, 3942 and Two Sum blocks further down are the earlier problems.
+
+```
+resume from:
+Topic: LeetCode 303, Range Sum Query - Immutable, saved 2027-01-01   overall: ████░░░░░░ 47%
+-----------------------------------------------------------------
+Prefix array: build and query     [██████░░░░]  3/5  Accepted first try; formula needed two fixes in chat
+Boundary (left = 0, padded array) [██████░░░░]  3/5  three tries in chat, each after a narrow question
+Cost at the limits (time, space)  [██████░░░░]  3/5  N^4 slip; first total left out the calls
+Overflow on the constraints       [██████░░░░]  3/5  first reason "2^10"; the int limit needed asking
+Why the subtraction works         [████░░░░░░]  2/5  <- current focus (first answer half wrong)
+Link to difference array (2848)   [░░░░░░░░░░]  --   not probed yet (counts as 0 in the overall)
+-----------------------------------------------------------------
+Target level: 4/5 on every subskill. Final mixed assessment not run yet.
+```
+
+## 303: evidence behind each level
+
+- Prefix array, build and query, 3/5: "about 10^8 additions" for the loop per call was right and unprompted, and "we can
+  create a prefix array" came when asked what the constructor could compute once. The first formula
+  (`prefix[b] - prefix[a] + arr[a]`) was right, but the index-1 entry was written as 0, and the next formula
+  (`P[L] - P[R-1]`) was wrong until the number it gave (3, not -1) was asked for. Submitted and Accepted first try
+  (2229260793, 15/15, 10 ms); checked here on 1,000,000 random queries, 0 mismatches. Held at 3 because the formula
+  slips happened in chat, and one independent success is not two checks.
+- Boundary, 3/5: `P[-1]` for `left = 0` was seen only when asked. The fix took three answers ("return P[0]", "R = 0",
+  then `P[R]`), each after a narrow question that asked for the number. The padded array came as "idk, maybe ...", then
+  `P[0] = 0` and `P[right + 1] - P[left]` were right. `P[1]` and `P[2]` were given only when asked a second time.
+- Cost at the limits, 3/5: the constructor was first "O(N^4)" (10^16 at N = 10^4), then 10^4 after one question. The
+  first total was "10^4" (the constructor only); "2 x 10^4 ... still doable" came after the probe. Space 10^4 extra ints.
+- Overflow on the constraints, 3/5: first "it would fit in an int, as we can fit 2^10" (no number, wrong reason). Then
+  10^4 x 10^5 = 10^9, and for 10^5 values "10^10 doesn't fit, so use long". The int limit ("roughly 2.14 * 10^9") came
+  only when asked. Better than Two Sum's 2/5 (no explanation was needed), but not yet independent.
+- Why the subtraction works, 2/5: "P[i] means sum of first i elements" came after three asks. The teach-back "remove
+  whatever is after right and before left" was half wrong; "the elements before left" came after one narrow question.
+- Link to the difference array: not probed yet.
+
+## 303: misconceptions and habits seen
+
+- Writes a formula with the wrong indices and calls it a typo once asked for the number it gives; the right version was
+  already on the table one message earlier.
+- Does not look for the boundary case (`left = 0`) until asked.
+- Writes a magnitude as a power of N (`N^4` for 10^4), and leaves out a term of a total (the calls) until asked.
+- Answers part of a multi-part question (`P[1]`, `P[2]` and what `P[i]` holds; the int limit) and skips the rest.
+- Reasons about fitting in an int from an unrelated number ("2^10") before computing the worst case.
+- Thinks the subtraction removes elements on both sides; `P[right + 1]` already has nothing after `right`.
+
+## 303: review queue
+
+- Around 2027-01-04: without notes, say what `P[i]` holds, why `P[right + 1] - P[left]` removes only the part before
+  `left`, and write `sumRange` with no special case.
+- Overflow check on a fresh example, with the int limit stated before being asked.
+- Link prefix sums to the difference array left unprobed on 2848.
+
+## Earlier problem: 2848, saved 2026-12-31
 
 ```
 resume from:
@@ -172,5 +225,6 @@ Target level: 4/5 on every subskill (default). Final mixed assessment not run ye
 
 ## Not yet decided
 
-- Next problem: not chosen. 3942 was picked by the user from outside the arrays/hashing track, so the order
-  of patterns is still open; the prerequisite edges in `brain/prerequisites.md` are the user's to approve.
+- Next problem: 1854 Maximum Population Year (Easy) is the suggestion (counting over ranges, like 2848, now with the
+  prefix-sum idea in hand), then 1094 Car Pooling (Medium). Not started; the user picks. The order of patterns is
+  still open, and the prerequisite edges in `brain/prerequisites.md` are the user's to approve.

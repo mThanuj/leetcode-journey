@@ -3,6 +3,7 @@
 <!-- GENERATED:START -->
 ## Problems (generated)
 - [[arrays/easy/2848-points-that-intersect-with-cars/NOTES]] (Easy)
+- [[arrays/easy/0303-range-sum-query-immutable/NOTES]] (Easy)
 
 ## Prerequisites (generated)
 - none yet
