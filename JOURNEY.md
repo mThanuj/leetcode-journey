@@ -433,3 +433,46 @@ subtraction works" (2/5); the link to the difference array (2848) was not probed
 date; suggested follow-up: update it (and say whether commits here should be pushed).
 
 **Pending on the user:** nothing.
+
+## 2027-01-01 (fifth problem): LeetCode 724, Find Pivot Index
+
+**Worked on:** `arrays/easy/0724-find-pivot-index`. I recommended 724 as the next problem, in place of the 1854 I had
+suggested at the end of 303, because prefix sum was not at 4/5 yet and 303's weakest subskill ("why the subtraction
+works", 2/5) needs a problem where the user has to say what each side holds. The statement was written from memory (the
+stored problem data holds only the tags, which match: Array, Prefix Sum); the constraints were not checked against the
+live page. The user solved it on leetcode.com (synced) after a short tutoring block.
+
+**Outcome:** 1 submission, Accepted on the first try: 2229284225, 747/747, 1 ms (100th percentile), 47.3 MB (10.7th
+percentile). I compiled it here and compared it with an O(n^2) brute force on 200,000 random arrays (lengths 1 to 60,
+values in [-1000, 1000], and [-3, 3] on every third case to force ties), plus the three official examples and 10^4
+values of 1000: 0 mismatches. Skill map: overall 43%; running sums, the empty side and cost are at 3/5; what each sum
+holds at the check and writing the prefix array as entries are at 2/5; overflow was not probed. Details in
+`skill-map.md` and `progress.json`.
+
+**What was hard:**
+- Asked how to avoid the 10^8 simple approach, the user said "a prefix array again" (a transfer from 303) but wrote the
+  left and right sums as `sumPrefix(0, i - 1)` and `sumPrefix(i + 1, n - 1)`. Asked for entries only, the user changed
+  approach ("bro maybe we change our approach") and proposed the two-variable idea, which is a good one.
+- That idea's first description put the update before the comparison (wrong). The next message had the comparison first
+  (`l == r - arr[i]`) with no word on why. Four narrow questions on the first version got the corrected version each time,
+  then "just forget the first approach ffs". I dropped it and recorded it as unresolved.
+- After the Accepted, `left` was explained correctly ("existing left which doesnt have our current arr[i]"). `right` was
+  described as "the remaining elements other than left and current arr[i]. so we subtract arr[i] from it", which
+  contradicts itself. The trace at `i = 0` got "bro just finish it up". Not counted as a pass.
+
+**Revisit:**
+- Around 2027-01-05: without notes, say what `left` and `right` each hold at the comparison (trace `[2,1,-1]` at
+  `i = 0`), and why the check reads `left == right - nums[i]`.
+- Redo the first version (update, then compare) on `[2,1,-1]`; write the sums from prefix-array entries only.
+- Around 2027-01-04: the 303 review. Still due around 2027-01-03 from earlier: the 2848 merge trace and `Math.max`, the
+  3942 cost formulas, and the Two Sum duplicate-overwrite argument.
+
+**Tutoring note:** the user asked twice to drop a thread ("just forget the first approach ffs", "bro just finish it up").
+Both times I dropped it and recorded the point as unresolved, not as a pass. In the next session, ask fewer probes on a
+single point, and return to it later in a different form.
+
+**Tooling and setup this block:** the events monitor expired again (30 minutes, no events) and was re-armed; the
+`SUBMISSION` event for 724 was logged at 2027-01-01T07:07:00Z. No `AUTH_EXPIRED`, `SHAPE_ERROR`, `POLL_ERROR` or
+`BRAIN_ERROR`.
+
+**Pending on the user:** nothing.

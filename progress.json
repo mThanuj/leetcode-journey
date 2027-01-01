@@ -3,6 +3,33 @@
   "goal": "pattern mastery, no deadline",
   "topics": [
     {
+      "id": "724",
+      "slug": "find-pivot-index",
+      "title": "Find Pivot Index",
+      "target": 4,
+      "subskills": [
+        { "name": "Running sums (left / right)", "level": 3, "note": "own idea; Accepted first try" },
+        { "name": "Empty side and boundaries", "level": 3, "note": "one check (index 0); last index not probed" },
+        { "name": "Cost at the limits", "level": 3, "note": "10^8 right and unprompted; final cost never stated" },
+        { "name": "What each sum holds at the check", "level": 2, "note": "right described two ways" },
+        { "name": "Prefix array as entries", "level": 2, "note": "named it, never wrote left/right from entries" },
+        { "name": "Overflow on the constraints", "level": 0, "note": "not probed yet" }
+      ],
+      "evidence": [
+        "Found the pivot of [2,1,-1] by hand and gave the empty left side as 0 with a reason, unprompted.",
+        "Said about 10^8 additions for the simple approach at N = 10^4, unprompted and right.",
+        "Proposed the two-variable idea (total in right, move each element into left) after the prefix-array question went unanswered.",
+        "Accepted on the first submission (2229284225, 747/747, 1 ms); checked here against a brute force on 200,000 random arrays, 0 mismatches.",
+        "Said left must hold only what is left of index i, and that it does not yet hold arr[i] at the comparison."
+      ],
+      "misconceptions": [
+        "Wrote the left and right sums as sumPrefix(0, i - 1) and sumPrefix(i + 1, n - 1), range sums, when asked for entries of the prefix array.",
+        "First described the update before the comparison (wrong); changed to compare first in the next message without saying why.",
+        "Described right at the comparison as excluding arr[i] and also as needing arr[i] subtracted from it.",
+        "Ended the thread when asked to trace a number (right at i = 0): \"just forget the first approach\", then \"just finish it up\". Neither point counted as a pass."
+      ]
+    },
+    {
       "id": "303",
       "slug": "range-sum-query-immutable",
       "title": "Range Sum Query - Immutable",
@@ -124,6 +151,9 @@
     { "due": null, "topic": "2848", "item": "Cost from what the loop actually visits (every point of every car), checked against the largest input, not from the input's shape." },
     { "due": "2027-01-04", "topic": "303", "item": "Without notes: say what P[i] holds, why P[right + 1] - P[left] removes only the part before left, and write sumRange with no special case." },
     { "due": null, "topic": "303", "item": "Overflow check on a fresh example, stating the int limit (2^31 - 1, about 2.14 x 10^9) before being asked." },
-    { "due": null, "topic": "303", "item": "Link prefix sums to the difference array left unprobed on 2848." }
+    { "due": null, "topic": "303", "item": "Link prefix sums to the difference array left unprobed on 2848." },
+    { "due": "2027-01-05", "topic": "724", "item": "Without notes: say what left and right each hold at the comparison (trace [2,1,-1] at i = 0), and why the check reads left == right - nums[i]." },
+    { "due": null, "topic": "724", "item": "Redo the first version (update, then compare) on [2,1,-1] and say what it returns." },
+    { "due": null, "topic": "724", "item": "Write the left and right sums at index i using only entries of a prefix array, and handle i = 0 and i = n - 1." }
   ]
 }

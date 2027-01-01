@@ -1,7 +1,62 @@
 # Skill map (latest)
 
-Saved: 2027-01-01, after the fourth problem (LeetCode 303). To resume, start a session in this folder and say
-`resume from:` followed by the block below. The 2848, 3942 and Two Sum blocks further down are the earlier problems.
+Saved: 2027-01-01, after the fifth problem (LeetCode 724). To resume, start a session in this folder and say
+`resume from:` followed by the block below. The 303, 2848, 3942 and Two Sum blocks further down are the earlier problems.
+
+```
+resume from:
+Topic: LeetCode 724, Find Pivot Index, saved 2027-01-01   overall: ████░░░░░░ 43%
+-----------------------------------------------------------------
+Running sums (left / right)       [██████░░░░]  3/5  the user's own idea; Accepted first try
+Empty side and boundaries         [██████░░░░]  3/5  one check (index 0); last index not probed
+Cost at the limits                [██████░░░░]  3/5  10^8 right, unprompted; the final cost was never stated
+What each sum holds at the check  [████░░░░░░]  2/5  <- current focus (right described two ways)
+Prefix array as entries           [████░░░░░░]  2/5  named it, never wrote left/right from entries
+Overflow on the constraints       [░░░░░░░░░░]  --   not probed yet (counts as 0 in the overall)
+-----------------------------------------------------------------
+Target level: 4/5 on every subskill. Final mixed assessment not run yet.
+```
+
+## 724: evidence behind each level
+
+- Running sums, 3/5: the two-variable idea (`right` = total, move `nums[i]` from `right` into `left`) was the user's own
+  after the prefix-array question went unanswered. Its first description put the update before the comparison, which is
+  wrong; the next message had the comparison first (`l == r - arr[i]`) with no word on why. Submitted and Accepted first
+  try (2229284225, 747/747, 1 ms); checked here on 200,000 random arrays, 0 mismatches. Held at 3: one independent
+  success, and the first version was never traced.
+- Empty side and boundaries, 3/5: at index 0 on `[2,1,-1]` the user gave "Left sum = 0 (no elements to the left of
+  index 0)" unprompted. The statement says an empty side is 0, and the last index was not probed.
+- Cost at the limits, 3/5: the simple approach was "around 10^8 additions", right and unprompted (as on 303). The cost of
+  the submitted approach (O(n) time, O(1) space) was not asked for.
+- What each sum holds at the check, 2/5: `left` was right ("the sum of all elements that are on the left of 'i'", and
+  "existing left which doesnt have our current arr[i]"). `right` was described as "the remaining elements other than
+  left and current arr[i]. so we subtract arr[i] from it", which contradicts itself. The trace at `i = 0` (where
+  `right` is 2) was not answered. The first version's trace was dropped at the user's request. Neither counts as a pass.
+- Prefix array as entries, 2/5: "a prefix array again" came without prompting (a transfer from 303), but the left and
+  right sums were written as `sumPrefix(0, i - 1)` and `sumPrefix(i + 1, n - 1)`, range sums and not entries. Asked for
+  entries only, the user changed approach. 303's "why the subtraction works" (2/5) is not raised by this.
+- Overflow: not probed yet (values are at most 1000 in size, so it is likely a weak test here).
+
+## 724: misconceptions and habits seen
+
+- Wrote a range-sum function (`sumPrefix(a, b)`) where an array entry was asked for, the same gap as in 303 (a formula
+  that is not built from array entries).
+- Changed the order of update and comparison between two messages without saying so or why; asked about it, answered
+  about the corrected version instead.
+- Described `right` at the comparison as excluding `arr[i]` while also subtracting `arr[i]` from it.
+- Asked to trace a number (`right` at `i = 0`), the user ended the thread instead. Same pattern as before: a requested
+  derivation is dropped when it gets narrow. This session I asked four narrow questions in a row on the order of the
+  update and comparison; the user said "just forget the first approach ffs" and then "bro just finish it up". Next
+  time, ask fewer probes on one point and come back to it later.
+
+## 724: review queue
+
+- Around 2027-01-05: without notes, say what `left` and `right` each hold at the comparison (trace `[2,1,-1]` at
+  `i = 0`), and why the check reads `left == right - nums[i]`.
+- Redo the first version (update, then compare) on `[2,1,-1]` and say what it returns.
+- Write the left and right sums at index `i` using only entries of a prefix array, and handle `i = 0` and `i = n - 1`.
+
+## Earlier problem: 303, saved 2027-01-01
 
 ```
 resume from:
@@ -225,6 +280,8 @@ Target level: 4/5 on every subskill (default). Final mixed assessment not run ye
 
 ## Not yet decided
 
-- Next problem: 1854 Maximum Population Year (Easy) is the suggestion (counting over ranges, like 2848, now with the
+- Next problem: 1854 Maximum Population Year (Easy) is the suggestion (counting over ranges, like 2848, with the
   prefix-sum idea in hand), then 1094 Car Pooling (Medium). Not started; the user picks. The order of patterns is
-  still open, and the prerequisite edges in `brain/prerequisites.md` are the user's to approve.
+  still open, and the prerequisite edges in `brain/prerequisites.md` are the user's to approve. Prefix sum is not at
+  4/5 yet (303 and 724 are mostly 3/5, with 2/5 on the explanations), so a prefix-sum problem with a written
+  explanation is also a fair pick.
